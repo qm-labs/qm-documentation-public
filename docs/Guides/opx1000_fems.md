@@ -181,14 +181,38 @@ If using both inputs, ensure the downconverters' frequencies differ by at least 
 
 ### Output Power
 
-The analog output power is defined using the field `full_scale_power_dbm`.
-Starting from {{ requirement("QOP","3.7") }}, it can be set between `-11` and `18` dBm with a 1 dB granularity.
-In earlier QOP 3.x releases, the upper limit is `16` dBm.
-Note that output power above `16` dBm is not guaranteed across the entire frequency range.
-This will set the power delivered to a 50 Ω load when the waveform is set to full scale (`{-1, 1}`; the largest positive sample is `1 - 2^-15`). 
-The amplitude is linear in voltage, not power. For example, `full_scale_power_dbm = 10 dBm` and `wf_amplitude=0.1` outputs (to 50 Ohm) `100 mV`, thus keeping
-the same `full_scale_power_dbm` value and setting `wf_amplitude=0.2` outputs (to 50 Ohm) `200 mV`.
-Therefore, for a given waveform, its voltage-shape should be identical between the LF-FEMs and the MW-FEMs (and OPX+) up to a gain factor.
+`full_scale_power_dbm` sets the maximum analog output power: the power delivered to a 50 Ω load when the
+waveform is at full scale (`{-1, 1}`; the largest positive sample is `1 - 2^-15`).
+
+**Allowed range** (1 dB granularity):
+
+* Starting from {{ requirement("QOP","3.7") }}: `-11` to `18` dBm.
+* Earlier QOP 3.x releases: `-11` to `16` dBm.
+
+Output power above `16` dBm is not guaranteed across the entire frequency range.
+
+**Waveform amplitude scales voltage, not power.** For example, with `full_scale_power_dbm = 10` (1 V amplitude into 50 Ω):
+
+* `wf_amplitude = 0.1` outputs a `100 mV` amplitude.
+* `wf_amplitude = 0.2` outputs a `200 mV` amplitude.
+
+Voltages in this section are amplitudes (peak voltage), not peak-to-peak or RMS values.
+
+As a result, a waveform's voltage shape is identical between the LF-FEM, the MW-FEM and the OPX+, up to a gain factor.
+
+!!! Note "Converting to volts"
+    To calculate the voltage amplitude that will be seen on a scope set to 50 Ω, first convert the power to voltage:
+
+    \begin{eqnarray}
+    x_{mw} = 10^{\frac{x_{dbm}}{10}} \\
+    x_v = \sqrt{\frac{2 \cdot 50 \cdot x_{mw}}{1000}}
+    \end{eqnarray}
+
+    Where $x_{dbm}$ is the value written in the config. This is then multiplied by the waveform amplitude and any
+    real-time modification done in QUA.
+
+    For example, `full_scale_power_dbm = 10` gives $x_{mw} = 10$ and
+    $x_v = \sqrt{\frac{2 \cdot 50 \cdot 10}{1000}} = 1$ V.
 
 !!! Note
     For best analog performance, it is recommended to set `full_scale_power_dbm` to a value between 1 and 10 dBm.
@@ -201,6 +225,9 @@ Therefore, for a given waveform, its voltage-shape should be identical between t
 
     This keeps the digital-to-analog converter operating near full scale, where its signal-to-noise ratio is highest,
     and limits the analog output power to only what the experiment requires.
+
+    Driving the DAC near full scale with a low `full_scale_power_dbm` can increase higher-order harmonics.
+    If harmonics matter for the experiment, check the output spectrum and lower the waveform amplitude if needed.
 
     If this approach drives `full_scale_power_dbm` below 1 dBm, consider adding external room-temperature
     attenuators instead of further reducing the full-scale power, so the DAC stays within its optimal operating range.
@@ -219,16 +246,3 @@ Therefore, for a given waveform, its voltage-shape should be identical between t
     upconverter 1's frequency is applied to the whole port. As a result, pulses played through upconverter 2 may have
     a slightly different output power than when upconverter 2 is used on its own. Calibrate pulse amplitudes with the
     same upconverter assignment and the same set of elements that the experiment uses.
-
-!!! Note
-    To calculate the amplitude-voltage that will be seen on a scope set to 50 Ω, first convert the power to voltage:
-
-    \begin{eqnarray}
-    x_{mw} = 10^{\frac{x_{dbm}}{10}} \\
-    x_v = \sqrt{\frac{2 \cdot 50 \cdot x_{mw}}{1000}}
-    \end{eqnarray}
-
-    Where $x_{dbm}$ is the value written in the config. This is then multiplied by the waveform amplitude and any
-    real-time modification done in QUA.
-
-    For example, given `full_scale_power_dbm = 10 dBm`, leads to x_{mw} = 10 and x_v = \sqrt{\frac{2 \cdot 50 \cdot 10}{1000}} = 1 (Volt)

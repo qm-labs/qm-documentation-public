@@ -15,7 +15,7 @@ Note that the admin was taken out of the QOP package and is a separate package s
 
 **Added**
 
-- Added support for QOP3.9.x
+- Added support for QOP 3.9.x
 - Added a QOP upload progress indicator to an empty device.
 - Added a banner that shows running cluster operations.
 
@@ -27,7 +27,7 @@ Note that the admin was taken out of the QOP package and is a separate package s
 **Fixed**
 
 - Fixed QOPA installation on OPX+, which did not work in QOPA 2.1.0.
-- Fixed the external clock frequency configuration not being displayed correctly for OPX+ clusters with Octave on QOP2.5.0 and later.
+- Fixed the external clock frequency configuration not being displayed correctly for OPX+ clusters with Octave on QOP 2.5.0 and later.
 
 ## QOPA 2.1.0
 
@@ -87,7 +87,7 @@ Note that the admin was taken out of the QOP package and is a separate package s
 
 **Added**
 
-- Added support for QOP3.8.x
+- Added support for QOP 3.8.x
 
 **Changed**
 
@@ -100,7 +100,7 @@ Note that the admin was taken out of the QOP package and is a separate package s
 
 **Removed**
 
-- Discontinued Octave support for clusters >= QOP3.8.x
+- Discontinued Octave support for clusters >= QOP 3.8.x
 
 ## QOPA 2.0.0
 
@@ -236,7 +236,7 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 - Support for installing the Quantum Operation Platform Firmware (QOPF) package for OPX1000
   - Added the QOPF package with specialized installation process, for a robust and safe firmware upgrades.
   - Added safeguard to prevent cluster booting when at least one FEM does not comply with QOPF version 1.1.0.
-- Added BSP compatibility check to all QOP3.x.x package installation procedures.
+- Added BSP compatibility check to all QOP 3.x.x package installation procedures.
 
 **Changed**
 
@@ -246,7 +246,7 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 
 **Fixed**
 
-- Fixed downgrades to <= QOP3.4.x from >= QOP3.5.0.
+- Fixed downgrades to <= QOP 3.4.x from >= QOP 3.5.0.
 - Fixed streaming results cleanup for OPX+ devices preventing a full disk.
 - Fixed streaming and compiler files cleanup for OPX1000 devices preventing a full disk.
 - Fixed administrative component installation on Octaves.

@@ -10,7 +10,7 @@ both of which can be supplied with magnetic shielding.
 
 === "QCage.24"
 
-    - [QCage.24 User Manual (v2.20)](../assets/QCage.24%20User%20Manual.pdf)
+    - [QCage.24 User Manual (v2.22)](../assets/QCage.24%20User%20Manual.pdf)
 
 === "QCage.64"
 

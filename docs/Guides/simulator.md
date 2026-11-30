@@ -114,13 +114,15 @@ job = qmm.simulate(config,prog,SimulationConfig(duration=1000, controller_connec
 
 ### Simulating Multi-Chassis OPX1000 Clusters
 
+{{ requirement("QOP", "3.7") }}
+
 {{f("qm.quantum_machines_manager.QuantumMachinesManager.simulate")}} supports clusters with multiple OPX1000 chassis.
 Call it as usual, for example `qmm.simulate(config, prog, SimulationConfig(duration))`.
 The simulated cluster is built from the controllers and FEMs defined in the QUA configuration.
 The simulator applies the default inter-chassis connections, so no connectivity needs to be specified in the {{f("qm.simulate.interface.SimulationConfig")}} object.
 
-Use `qmm.simulate(config, prog, ...)` rather than opening a quantum machine and calling `qm.simulate(prog, ...)` ({{f("qm.api.v2.qm_api.QmApi.simulate")}}).
-It simulates the inter-chassis timing, such as the latency of feedback between chassis, more accurately.
+Use [`qmm.simulate(config, prog, ...)`][qm.quantum_machines_manager.QuantumMachinesManager.simulate] rather than opening a quantum machine and calling [`qm.simulate(prog, ...)`][qm.api.v2.qm_api.QmApi.simulate].
+Opening a quantum machine validates the configuration against the hardware of the server, so `qm.simulate()` can only simulate configurations that match that hardware.
 
 ## API
 
