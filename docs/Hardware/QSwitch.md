@@ -3,19 +3,19 @@
 The QSwitch is a low-leakage signal switching unit for cryogenic measurement setups.
 See the user manual for the full description of channels, contact configurations, and electrical specifications.
 
-## Manuals and firmware
+## Manuals and Firmware
 
 
 ### QSwitch User Manual
 
 - [QSwitch User Manual (D22019-B00)](assets/QSwitch%20User%20Manual.pdf)
 
-### Firmware update version 2.0
+### Firmware Update Version 2.0
 
 **Release Notes**
 
 - [Firmware release notes](assets/QSwitch%20Firmware%20Release%20Notes.pdf)
-- [Firmware 2.0 extended release notes](assets/QSwitch%20FW2.0%20Extended%20Release%20Notes.pdf) — introduces a new Ethernet communication protocol.
+- [Firmware 2.0 extended release notes](assets/QSwitch%20FW2.0%20Extended%20Release%20Notes.pdf)—introduces a new Ethernet communication protocol.
 
 **Download**
 
@@ -27,7 +27,7 @@ See the user manual for the full description of channels, contact configurations
     On Windows, you may need to confirm that it is safe to run the updater executable.
 
 
-## Drivers and code examples
+## Drivers and Code Examples
 
 - A QCoDeS driver is available in [qcodes_contrib_drivers](https://github.com/QCoDeS/Qcodes_contrib_drivers/tree/main/src/qcodes_contrib_drivers/drivers/QDevil).
 - A Python wrapper is available in the [qdac2-tools](https://github.com/QDevil/qdac2-tools) repository.

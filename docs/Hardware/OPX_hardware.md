@@ -4,13 +4,13 @@
 This page describes the hardware components of the OPX & OPX+.
 
 
-## Technical specifications
+## Technical Specifications
 
 The table below groups the main characteristics of the OPX & OPX+ .
 
 {{ read_csv("docs/Hardware/assets/technical_connectivity.csv") }}
 
-## Port specifications
+## Port Specifications
 
 The table below groups the main characteristics of the OPX & OPX+ ports.
 
@@ -29,10 +29,10 @@ The simplified block diagram model for the OPX+ can be seen below.
 ## Analog Input Stage
 
 The signals acquired by the OPX using the analog input channels are first passed through an analog
-input stage and then digitized. Here we discuss the voltage limits, gain and offset calibrations
+input stage and then digitized. Here we discuss the voltage limits and the gain and offset calibrations
 that can be applied to the signal to be digitized.
 
-### Acquiring analog signals with the OPX & OPX+
+### Acquiring Analog Signals with the OPX & OPX+
 
 ![analog_input](assets/analog_input.png)
 
@@ -55,7 +55,7 @@ The signal source can be either AC or DC coupled:
 !!! important
     The OPX & OPX+ input has a common-mode voltage of 0.25 V when measured with 50 Ω.
 
-### Setting the voltage gain
+### Setting the Voltage Gain
 
 The voltage gain can be set by adding a `"gain_db"` field to the `"analog_inputs"` field
 of the controller in the config.
@@ -86,7 +86,7 @@ config = {
 
 ## Back Panel Description
 
-The back panel of the OPX is the interface for control, power and connectivity to other devices.
+The back panel of the OPX is the interface for control, power, and connectivity to other devices.
 The following section details the back panel of the OPX and the OPX+ controllers. Click on the relavnt
 
 === "OPX+"

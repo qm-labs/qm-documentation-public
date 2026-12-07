@@ -101,7 +101,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 **Changed**
 
 - The default `host` has changed. The previous default `sim_host` would still work by redirecting to the new one.
-- BREAKING CHANGE - Removed the `sim` prefix from many class properties, e.g. `sim_host` -> `host`.
+- BREAKING CHANGE - Removed the `sim` prefix from many class properties, for example, `sim_host` -> `host`.
 - BREAKING CHANGE - Renamed the `spawned` property to `is_spawned`.
 - Updated the API to communicate with the SaaS server to v2:
   - Using a single proxy instead of one proxy per instance

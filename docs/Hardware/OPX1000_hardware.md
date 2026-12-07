@@ -70,7 +70,7 @@ The values it can take, in 1 dB granularity, are:
 
 ## Back Panel Description
 
-The back panel of the OPX1000 is the interface for control, power and connectivity to other devices.
+The back panel of the OPX1000 is the interface for control, power, and connectivity to other devices.
 The following section details the back panel of the OPX1000 chassis.
 
 ![OPX1000_back_panel](assets/OPX1000_back.png)

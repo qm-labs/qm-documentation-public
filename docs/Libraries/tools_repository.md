@@ -1,4 +1,4 @@
-# QUA tools repository
+# QUA Tools Repository
 
 In the [QUA tools repository](https://github.com/qua-platform/py-qua-tools), you can find various tools useful while writing QUA programs and performing experiments.
 
@@ -21,7 +21,7 @@ Have an idea for another tool? A way to improve an existing one? Found a bug in 
 
 We'll be happy if you could let us know by opening an [issue](https://github.com/qua-platform/py-qua-tools/issues) on the [GitHub repository](https://github.com/qua-platform/py-qua-tools).
 
-Feel like contributing code to this library? We're thrilled! Please follow [this guide](https://github.com/qua-platform/py-qua-tools/blob/main/CONTRIBUTING.md) and feel free to contact us if you need any help, you can do it by opening an [issue](https://github.com/qua-platform/py-qua-tools/issues) :)
+If you want to contribute code to this library, please follow [this guide](https://github.com/qua-platform/py-qua-tools/blob/main/CONTRIBUTING.md). If you need help, open an [issue](https://github.com/qua-platform/py-qua-tools/issues).
 
 ## Usage
 

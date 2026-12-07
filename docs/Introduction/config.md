@@ -20,8 +20,8 @@ In the following tutorial, we describe the configuration components and the prin
 
     {{ requirement("QOP", "3.5") }}
     
-    The configuration is a crucial piece of the QOP which enables writing advanced QUA protocols simply and intuitively,
-    using 'human language.'
+    The configuration is a crucial piece of the QOP that lets you write advanced QUA protocols
+    in 'human language.'
     
     The configuration is divided into two parts: the controller config and the logical config.
     
@@ -48,7 +48,7 @@ In the following tutorial, we describe the configuration components and the prin
 
 === "OPX+"
 
-    The configuration is a crucial part of the QOP, enabling the writing of advanced QUA protocols simply and intuitively using 'human language.'
+    The configuration is a crucial part of the QOP, letting you write advanced QUA protocols in 'human language.'
 
     As described in the [conceptual overview](./qop_overview.md), the configuration is
     where we define our 'Quantum machine' with its elements and their operations.
@@ -83,11 +83,11 @@ In the following tutorial, we describe the configuration components and the prin
 As we can see, the configuration is essentially a Python dictionary of dictionaries, each defining a subsection of the
 Quantum Machine.
     
-When performing an operation (e.g., a pi pulse on the qubit), the relevant waveform will be sent out of the associated
+When performing an operation (for example, a pi pulse on the qubit), the relevant waveform will be sent out of the associated
 analog outputs, adjusted to the required length and amplitude, modulated by the qubit's frequency.
 All within a simple, single line of code.
 
-This is an example of the powerful 'set and forget' approach of QUA.
+This is an example of QUA's 'set and forget' approach.
 
 !!! Note
     Time values in the configuration are in units of ns, and some are required to be divisible by 4.
@@ -101,7 +101,7 @@ This is an example of the powerful 'set and forget' approach of QUA.
 
     === "LF-FEM"
 
-        The controller's dictionary sets the input and output ports of the control hardware (i.e., your OPX).
+        The controller's dictionary sets the input and output ports of the control hardware (that is, your OPX).
         We define and configure the ports that participate in the quantum machine for every controller and Front End Module (FEM).
         In the example below, we use 1 analog outputs, 1 analog inputs, and 1 digital output of an LF-FEM situated in slot 1 of the controller.
 
@@ -151,7 +151,7 @@ This is an example of the powerful 'set and forget' approach of QUA.
 
     === "MW-FEM"
     
-        The controller's dictionary sets the input and output ports of the control hardware (i.e., your OPX).
+        The controller's dictionary sets the input and output ports of the control hardware (that is, your OPX).
         We define and configure the ports that participate in the quantum machine for every controller and Front End Module (FEM).
         In the example below, we use 1 analog output, 1 analog input, and 1 digital output of an MW-FEM situated in slot 2 of the controller.
         
@@ -207,7 +207,7 @@ This is an example of the powerful 'set and forget' approach of QUA.
 
 === "OPX+"
     
-    The controller's dictionary sets the input and output ports of the control hardware (i.e., your OPX).
+    The controller's dictionary sets the input and output ports of the control hardware (that is, your OPX).
     We define the ports that participate in the quantum machine for every controller and can correct for DC offsets.
     In the example below, an OPX serves as one controller with 4 analog outputs, 2 analog inputs, and 1 digital output.
     
@@ -304,7 +304,7 @@ The `'intermediate_frequency'` key defines the frequency at which the waveform s
 [waveforms section](#waveforms), will be modulated with. We can get a DC pulse by setting this frequency to zero.
 
 In the `'operations'` dictionary we map between the abstract operations relevant to the element
-(i.e., pi, saturation, measurement, etc.) and their respective pulse instance, as defined in the
+(that is, pi, saturation, measurement, etc.) and their respective pulse instance, as defined in the
 [pulses section](#pulses).
 This mapping between an `abstract` operation and a pulse allows keeping QUA codes simple and readable while accounting
 for the many possible variations, as no two qubits are the same.
@@ -343,7 +343,7 @@ explained in the [Guide on demodulation, section on timing of measurement](../Gu
 In the `'singleInput'` dictionary, we configure which hardware port is connected to the `flux_line` element, as "seen" from
 the flux line's perspective. In this case analog output port 9 from controller 1 is connected to the flux line.
 
-#### Octave-using Element
+#### Octave-Using Element
 
 ```python
 'resonator': {
@@ -361,7 +361,7 @@ the flux line's perspective. In this case analog output port 9 from controller 1
 Similarly to the case of the readout resonator from above, however, here we define the element's ports as used in the octave.
 To see how the internal mapping from OPX I&Q ports ot the relevant RF outputs of the octave is done, see the [octave guide](../Guides/octave.md#opx-octave-connectivity)
 
-#### OPX1000 FEM-using Element
+#### OPX1000 FEM-Using Element
 
 In the OPX1000, each port receives an address point in the format `(controller name, FEM number, port number)`. 
 For example, `("con1", 1, 2)` refers to port 2 on the FEM in slot 1 of controller 1 (chassis number 1).
@@ -452,7 +452,7 @@ You can read more about the integration weights usage in the [Guide on measure s
 ### Waveforms
 
 In this section we define the waveforms to be used in the pulses. We can define either a constant value waveform or an arbitrary one.
-An arbitrary waveform needs to be provided with a list of samples with length which is equal to the pulse duration, e.g. a Gaussian.
+An arbitrary waveform needs to be provided with a list of samples with length which is equal to the pulse duration, for example, a Gaussian.
 Note that in both cases, we define the envelope of the pulse before the modulation by the IF frequency.
 For example, in the code below we define a constant 0.4 amplitude waveform and an arbitrary waveform.
 
@@ -487,7 +487,7 @@ For a MW-FEM using the waveform, the sample values give the output amplitude as 
     It is possible to compress the pulse memory by using two parameters: `max_allowed_error` and `sampling_rate`. For further information see [Pulse Memory Compression](../Guides/features.md#pulse-memory-compression)
 
 !!! tip
-    In the [QUA tools section](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools) you can find a lot of useful tools for writing QUA programs. In particular, [Config tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/) which include [Waveform Tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/waveform_tools.py) package that provides tools for easy waveform creation and manipulation.
+    In the [QUA tools section](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools) you can find many tools for writing QUA programs. In particular, [Config tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/), which include the [Waveform Tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/waveform_tools.py) package for waveform creation and manipulation.
 
 !!! Note
     When using I and Q waveforms, after upconversion the output signal is:
@@ -533,7 +533,7 @@ Read more about [the usage of integration weights](../Guides/demod.md#demodulati
 ```
 
 !!! tip
-    In the [QUA tools repository](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools) you can find a lot of useful tools for writing QUA programs. In particular, [Config tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/) which include [Integration Weights Tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/integration_weights_tools.py) package that allows for easy conversion and compression of the integration weights.
+    In the [QUA tools repository](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools) you can find many tools for writing QUA programs. In particular, [Config tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/), which include the [Integration Weights Tools](https://github.com/qua-platform/py-qua-tools/tree/main/qualang_tools/config/integration_weights_tools.py) package for converting and compressing integration weights.
 
 ### Mixers
 
@@ -593,6 +593,6 @@ instead of declaring an `intermediate_frequency`. For example:
     'operations': {...}
 ```
 
-## Further details
+## Further Details
 
 You can find [the complete config specification here](../API_references/config_spec.md).

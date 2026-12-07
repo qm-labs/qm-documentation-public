@@ -2,7 +2,7 @@
 
 The following section describe how to manage the outputted level of messages to the console, as well as common runtime errors.
 
-## Messages control
+## Messages Control
 
 As part of the normal program flow, there are messages which are outputted into the python console. There are four
 different level of messages:
@@ -83,7 +83,7 @@ Runtime errors can be indicated in one of two ways:
 
 Below we outline different runtime error types and what do they mean.
 
-### Analog output overflow
+### Analog Output Overflow
 
 Indicates if the value played to an analog output at any sample is outside the output's range, which is $-A$ to $A \cdot (1 - 2^{-15})$ for a full scale $A$
 (for example, -0.5 to $0.5 - 2^{-16}$ for the OPX+ and the LF-FEM in `direct` mode), which causes an output overflow.
@@ -92,7 +92,7 @@ Indicates if the value played to an analog output at any sample is outside the o
     It is possible for an overflow to occur with no indication. Therefore when in doubt, it always smart to double check
     using a scope or a simulation.
 
-### Error code 10201
+### Error Code 10201
 
 The error message says: "General error in inter-controller communication detected on the sending/receiving side in controller XXX - please gather logs and report to QM"
 This is a known false error and can be ignored. If you encounter in addition any data integrity issues, please report to us.

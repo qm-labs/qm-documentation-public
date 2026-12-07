@@ -2,8 +2,12 @@
 
 ## Introduction
 
-The octave is a complementary solution for enhancing the OPX capabilities by up- and down-converting its analog outputs,
-creating a seamless RF front-end OPX. With the octave, one can have up to five RF outputs and two combined RF inputs operating in a frequency band of 2GHz to 18GHz. The following page serves as a user manual for the octave. For port specifications and block diagram, see the [octave hardware section](../Hardware/octave.md#octave).
+<!-- vale QM.Marketing = NO -->
+
+The Octave is a complementary solution for enhancing the OPX capabilities by up- and down-converting its analog outputs,
+creating a seamless RF front end for the OPX. With the Octave, one can have up to five RF outputs and two combined RF inputs operating in a frequency band of 2 GHz to 18 GHz. The following page serves as a user manual for the Octave. For port specifications and block diagram, see the [Octave hardware section](../Hardware/octave.md#octave).
+
+<!-- vale QM.Marketing = YES -->
 
 ![octopx](assets/octopx.png "OPX+ & Octave")
 
@@ -12,7 +16,7 @@ creating a seamless RF front-end OPX. With the octave, one can have up to five R
 To work with an octave, one needs to initiate communication through the {{f("qm.quantum_machines_manager.QuantumMachinesManager")}}.
 This is done using the following steps: 
 
-1. After creating the cluster with the Octaves, the Octaves will be named in ascending order: `oct1`, `oct2`...
+1. After creating the cluster with the Octaves, the Octaves will be named in ascending order: `oct1`, `oct2`, and so on.
    The name of the Octaves is shown under the `cluster` page in the Admin Panel. 
 2. Create a file for Calibration parameters by setting its path in the qmm object:
 
@@ -28,7 +32,7 @@ See [the calibration section](../Guides/octave.md#automatic-calibration) for mor
 ??? Tip
     - One can save `calibration_db.json` file at the current working directory by setting `path=os.getcwd()`
     - Different users of the same octave can have different calibration databases.
-    - Multiple users can share the same calibration database file by either using the same path for it or simply sharing it with each other after calibration.
+    - Multiple users can share the same calibration database file by either using the same path for it or by sharing it with each other after calibration.
     - Instead of using our built-in calibration database (and providing a path for it), It is also possible to supply your own calibration database and supply it (as an object) instead. To do so, the calibration database must implement `AbstractCalibrationDB` which can be imported from `qm.octave`. Please see its docstrings for more information.
 
 !!! Note
@@ -39,7 +43,7 @@ See [the calibration section](../Guides/octave.md#automatic-calibration) for mor
 
 ## Configuring the Octave
 
-Configuring the Octave is done using a `"octaves"` key in the [configuration dictionary](../Introduction/config.md#the-configuration), as can be seen below. In this key, you can configure the connectivity between the OPX and the Octave, as well as its up and down converter modules. 
+Configuring the Octave is done using a `"octaves"` key in the [configuration dictionary](../Introduction/config.md#the-configuration), as can be seen below. In this key, you can configure the connectivity between the OPX and the Octave and the Octave's up and down converter modules. 
 
 !!! success "Update parameters using API commands"
     It is also possible to change some Octave parameters after opening a quantum machine using the relevant API commands as can be seen [here](../Guides/octave.md#api-commands-for-octave-configuration).
@@ -436,7 +440,7 @@ plt.show()
 ```
 
 !!! success " "
-    * If one doesn't specify LO and IF, i.e. 
+    * If one doesn't specify LO and IF, that is: 
 
         ```py
         qm.calibrate_element(element) 
@@ -444,7 +448,7 @@ plt.show()
 
     the calibration will be done for the LO, IF pair that is written in the configuration.
 
-    * The user can provide multiple LO keys and multiple IFs per each key. i.e.,
+    * The user can provide multiple LO keys and multiple IFs per each key. That is,
 
         ```py
         qm.calibrate_element(element, {LO1: (IF1, IF2), LO2: (IF3, IF4)})  
@@ -548,4 +552,4 @@ This code snippet sends all the commands in one message and can at some cases, e
     it is recommended to set the analog LO value at a frequency >= 50 MHz than the 0-1 frequency of the transmon. That is, the drive frequency will be attained with a negative value of `intermediate frequency`. In relation
     to superconducting resonators, it can be customary to place the analog LO below all the resonators' frequencies as long as the `intermediate frequency` bandwidth allows the user to address all of the needed resonators.
 
-Take a look at the octave tutorial in our [GitHub repository](https://github.com/qua-platform/qua-libs/tree/main/Tutorials/intro-to-octave), where you can find a template for integrating the octave within your experiments! 
+Take a look at the octave tutorial in our [GitHub repository](https://github.com/qua-platform/qua-libs/tree/main/Tutorials/intro-to-octave), where you can find a template for integrating the octave within your experiments.

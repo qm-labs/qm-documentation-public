@@ -4,7 +4,7 @@ This section describes standard syntax rules for classical computations in QUA.
 
 ## Arithmetic Expressions
 
-Multiplication, addition and subtraction are supported between two `fixed` variables or between two `int` variables.
+Multiplication, addition, and subtraction are supported between two `fixed` variables or between two `int` variables.
 
 Division is supported between two `fixed` variables and between two `int` variables. The result type will match the type of the variable it is assigned to:
 
@@ -48,7 +48,7 @@ with program() as prog:
 ```
 
 The evaluation of each operator takes only a few clock cycles. For example, the addition (+) and subtraction (-) operations
-each take 1 clock cycle to evaluate, i.e. 4 ns.
+each take 1 clock cycle to evaluate, that is, 4 ns.
 However, the compiler parallelize operations, resulting in a much reduced effective calculation time which will often be zero.
 
 ## Bitwise Operations
@@ -131,7 +131,7 @@ a2 = declare(int, value=[1,2,3])
 !!! Important
     Array length is fixed and cannot be changed after declaration.
 
-#### Access cell in array
+#### Access Cell in Array
 
 ```python
 # syntax and examples
@@ -144,7 +144,7 @@ save(a1[2], "v1_2")
 !!! Warning
     No validation is performed for reading/writing out of bounds.
 
-#### Get array length
+#### Get Array Length
 
 ```python
 # syntax and examples
@@ -152,7 +152,7 @@ length = declare(int)
 assign(length, v1.length())
 ```
 
-#### More examples:
+#### More Examples:
 
 ```python
 with program() as arrays_use:
@@ -178,7 +178,7 @@ with program() as arrays_use:
         save(v3[i], "v3")
 ```
 
-## Computational library functions
+## Computational Library Functions
 
 QUA allows the user the real time evaluation of several mathematical operators and functions.
 Besides the standard mathematical operators (+, -, \*, /) the user can access various libraries including
@@ -192,7 +192,7 @@ Besides the standard mathematical operators (+, -, \*, /) the user can access va
 
 For a full description, please see the [Math library reference page](../API_references/qua/math.md#math-functions).
 
-#### Trigonometric functions
+#### Trigonometric Functions
 
 - `Math.cos(x)` : Takes the cosine of a fixed in radians
 - `Math.sin(x)` : Takes the sine of a fixed in radians
@@ -200,7 +200,7 @@ For a full description, please see the [Math library reference page](../API_refe
 - `Math.sin2pi(x)` : Takes the cosine of a fixed in 2pi radians
 
 `cos2pi(x)` and `sin2pi(x)` are equivalent to `cos(2*pi*x)` and `sin(2*pi*x)` but saves a few clock cycles as the extra multiplication
-stage required to calculate `2*pi` are removed by simply having `2*pi` stored in memory.
+stage required to calculate `2*pi` are removed by having `2*pi` stored in memory.
 Moreover, these functions are immune to overflows.
 So whenever working with radians we suggest using the former. The usage is straightforward, for example:
 
@@ -217,7 +217,7 @@ with for_(time, 0, time<100, time+1):
 This program will play `pulse_1` for 100 iterations, where for each iteration the amplitude will be modulated by the envelope function `cos(2pi * frequency * time)`.
 For evaluation of non-real time mathematical expressions one can always use standard python libraries such as numpy.
 
-#### Array reduction
+#### Array Reduction
 
 QUA provides several function to reduce arrays. These functions run more efficiently (with less latency) when compared to a manual implementing in QUA, as they use hardware optimizations.
 
@@ -230,7 +230,7 @@ QUA provides several function to reduce arrays. These functions run more efficie
 
 - `Math.abs(x)` : absolute value of a QUA variable
 
-### Random number generator
+### Random Number Generator
 
 For a full description, please see the [Random library reference page](../API_references/qua/random.md#random-numbers).
 
@@ -261,9 +261,9 @@ For a full description, please see the [Casting library reference page](../API_r
 
 - `Cast.mul_fixed_by_int(x,y)`: Multiplies a fixed x by an int y, returning a fixed
 - `Cast.mul_int_by_fixed(x,y)`:  Multiplies an int x by a fixed y, returning an int
-- `Cast.to_int(x)`: Casts a variable to int. Supports int, fixed or bool
-- `Cast.to_fixed(x)`:  Casts a variable to fixed. Supports int, fixed or bool
-- `Cast.to_bool(x)`:  Casts a variable to bool. Supports int, fixed or bool
+- `Cast.to_int(x)`: Casts a variable to int. Supports int, fixed, or bool
+- `Cast.to_fixed(x)`:  Casts a variable to fixed. Supports int, fixed, or bool
+- `Cast.to_bool(x)`:  Casts a variable to bool. Supports int, fixed, or bool
 
 ### Util
 
@@ -271,8 +271,7 @@ For a full description, please see the [Utility library reference page](../API_r
 
 - `Util.cond(a,b,c)` : Quick conditional operation.
 
-This is equivalent to a ternary operator available in some languages:
-i.e. a ? b : c, meaning 'b' if 'a' is true, or 'c' if 'a' is false.
+This is equivalent to the ternary operator `a ? b : c` available in some languages, meaning 'b' if 'a' is true, or 'c' if 'a' is false.
 There is less computation overhead (less latency) when running this operation relative to the `if_` conditional
 
 ```python

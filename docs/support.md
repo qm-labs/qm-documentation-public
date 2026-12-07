@@ -1,8 +1,8 @@
-# Feedback and support
+# Feedback and Support
 
 <!-- % For bug reports, technical support and feature requests, please use `the support website <https://quantum-machines.atlassian.net/servicedesk/customer/portals>`_. -->
 
-Join us in our QUA Discord server {{ discord }}. You are welcome to ask questions, suggest features and share your experience!
+Join us in our QUA Discord server {{ discord }}. You are welcome to ask questions, suggest features, and share your experience.
 
 ## Serializing QUA Programs
 

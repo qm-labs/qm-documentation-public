@@ -32,7 +32,7 @@ in parallel to OPX experimental runs.
 
 ## Basic Syntax and Examples
 
-To use the server processing feature, a *stream* must be defined. A stream consists of a *stream variable*, a *pipeline*
+To use the server processing feature, a *stream* must be defined. A stream consists of a *stream variable*, a *pipeline*,
 and a *terminal*. The processed stream items can be accessed on the client PC, where they are referred to as *results*,
 by creating *result handles* on the client PC.
 In what follows, we introduce each of these components and explain how they are used.
@@ -50,7 +50,7 @@ This creates a data transfer path through which *stream items* are processed and
 a permanent or overriding storage (see [Glossary](#glossary) for more details).
 
 To illustrate how pipelines and terminals are created and used, we show below a full QUA program which saves data to a stream,
-manipulates it and stores the results to terminals. In addition, you can take a look at a few examples in our [GitHub library](https://github.com/qua-platform/qua-libs/tree/main/Tutorials/intro-to-streams)
+manipulates it, and stores the results to terminals. In addition, you can take a look at a few examples in our [GitHub library](https://github.com/qua-platform/qua-libs/tree/main/Tutorials/intro-to-streams)
 
 ```python
 with program() as prog:
@@ -71,7 +71,7 @@ The second, `my_stream2`, is used to stream the value of the QUA variable `a`.
 The pipelines and terminals are defined under the `with stream_processing()` context. Pipelines initiate with a
 stream variable and terminate with a {{f("qm.qua._dsl.stream_processing.stream_processing.ResultStream.save")}} or {{f("qm.qua._dsl.stream_processing.stream_processing.ResultStream.save_all")}}
 function, which acts as a *terminal*. In this example the pipelines are
-simple: The first selects only the data from analog input1 and adds timestamps to it. The second is immediately terminated.
+simple: the first selects only the data from analog input1 and adds timestamps to it. The second is immediately terminated.
 
 The terminal used for the pipeline initiated with `my_stream1` is a *save terminal*.
 This is a memory-less terminal that holds only the last value transferred - this can result in data loss if data
@@ -205,7 +205,7 @@ Saving results in numpy format to a local variable is done using the `fetch` and
 methods as specified below.
 
 
-### fetch and fetch_all
+### `fetch` and `fetch_all`
 
 To transfer the results from the server PC to the client PC, {{f("qm.BaseSingleStreamFetcher.fetch")}} and {{f("qm.BaseSingleStreamFetcher.fetch_all")}} commands are called on a result
 handle, for example:
@@ -229,7 +229,7 @@ For example, say your result stream contains \[0,1,2,3,4,5,6,7,8,9\].
     Moreover, the streams are a-synchronous. For example, the availability of the result I\[j\] might be a few moments before Q\[j\]. If you fetch the data before the data is available at the Q stream, you will end up with a mixed data point I\[j\],Q\[j-1\].
     That means that it is better to use the {{f("qm.qua._dsl.stream_processing.stream_processing.ResultStream.save_all")}} command and fetch the desired data.
 
-### Multiple streams fetching with fetch_results
+### Multiple Streams Fetching with `fetch_results`
 
 {{ requirement("QOP", "3.5") }}
 
@@ -292,7 +292,7 @@ The default values for `fetch_results` are:
 
 ## Using Stream Operators
 
-### Data Restructuring with buffer()
+### Data Restructuring with `buffer()`
 
 The buffer method allows reshaping of the incoming stream items using the {{f("qm.qua._dsl.stream_processing.stream_processing.ResultStream.buffer")}} operator. 
 For example:
@@ -318,7 +318,7 @@ my_stream.buffer(2,2).average().save()
 
 This allows us to collect the resulting matrix and observe how the average evolved with the subsequent runs in real-time.
 
-#### Buffer limitations
+#### Buffer Limitations
 
 It is not possible to process more than 100e6 buffered variables at the same time. This is true for total number of variable
 streamed at the same time.
@@ -335,7 +335,7 @@ my_stream2.buffer(int(3e5)).save()
     streaming a buffered variable with time stamps is akin to streaming double the amount of variable. When using
     {{f("qm.qua.type_hints.ResultStreamSource.with_timestamps")}}, each variable should be calculated as two variables when considering this limitation.
 
-### Combining streams using the `zip` operator
+### Combining Streams Using the `zip` Operator
 
 Streams can be zipped together into tuples of results using the {{f("qm.qua._dsl.stream_processing.stream_processing.ResultStream.zip")}} stream operator. 
 This is similar to creating a buffer but combines data from two separate streams rather than reshaping a single one. 
@@ -496,7 +496,7 @@ zipped = job.result_handles.zipped_tuple.fetch_all()
 
 % -->
 
-## Mapping operations over streams with the `map` function
+## Mapping Operations over Streams with the `map` Function
 
 The `map` function allows you to perform an operation on each element in a stream. It becomes especially useful when combined with the `buffer` function because then operations can be
 performed on each filled buffer. For example, one can generate a buffer of size 3, and average over the samples in each triplet of numbers in the buffer. This is done as follows:
@@ -506,10 +506,10 @@ A_stream.buffer(3).map(FUNCTIONS.average()).save_all('averaged_stream')
 ```
 
 There are multiple FUNCTIONS that can be used in this way. For example, `FUNCTIONS.dot_product()`, `FUNCTIONS.multiply_by(scalar_or_vector)`. Both these have
-shortcut operators, so you can simply use `.multiply_by` as an operator in a stream pipeline.  However, not all function have a shortcut, and it's useful to learn what the options are.
+shortcut operators, so you can use `.multiply_by` as an operator in a stream pipeline. However, not all functions have a shortcut, and it's useful to learn what the options are.
 Some of these functions are: `demod`, `boolean_to_int`,\`fft\`,\`tuple_convolution\`, `convolution`,\`tuple_multiply\` but there are others. You can use Python's introspection to see what is available.
 
-### Average on axis
+### Average on Axis
 
 When working with two-dimensional buffers, one can specify over which axis to average. For example, in the following three-dimensional buffer,
 averaging is done on the first (zero-eth) axis with the following syntax:
@@ -524,7 +524,7 @@ A list of axis can also be passed, in which case averaging is done on all passed
 A_stream[i].buffer(axis2_size).buffer(axis1_size).buffer(axis0_size).map(FUNCTIONS.average([0, 1, 2])).save_all(f"avg_axis012")
 ```
 
-## Flat data structure option
+## Flat Data Structure Option
 
 The data structure returned by calling `fetch_all` is a numpy [structured array](https://numpy.org/doc/stable/user/basics.rec.html). In simple cases, where buffering is not used, the shape of this array is exactly given by the number of saved items. If time stamps are also included, there is a single column of values and a second column with timestamps.
 If, however the data is buffered or manipulated in some way, the number of items in the output array will be the number of filled (or partially filled) buffers. For example, consider the following buffered stream
@@ -627,33 +627,33 @@ only_timestamps = result["timestamp"]
 ```
 
 !!! Warning
-    Legacy save is a convenience intended for quick debugging. Internally it is equivalent to `declare_output_stream().with_timestamps().save_all(tag)`, which means every saved value carries a timestamp and all results are accumulated in server memory for the lifetime of the job. Both effects add measurable overhead — larger payloads, higher memory usage, and slower fetching — compared to an explicit stream pipeline. For anything beyond ad-hoc inspection, prefer:
+    Legacy save is a convenience intended for quick debugging. Internally it is equivalent to `declare_output_stream().with_timestamps().save_all(tag)`, which means every saved value carries a timestamp and all results are accumulated in server memory for the lifetime of the job. Both effects add measurable overhead—larger payloads, higher memory usage, and slower fetching—compared to an explicit stream pipeline. For anything beyond ad-hoc inspection, prefer:
 
     ```python
     # Recommended: auto-buffers from enclosing named QUA loops, no timestamp overhead
     x = declare_with_stream(fixed, "x")
     ```
 
-    Note that `declare_with_stream` is loop-aware — it derives buffering from the enclosing named QUA loops. For variables saved outside a loop, use `declare_output_stream` directly.
+    Note that `declare_with_stream` is loop-aware—it derives buffering from the enclosing named QUA loops. For variables saved outside a loop, use `declare_output_stream` directly.
 
-## Server PC storage and data limitations
+## Server PC Storage and Data Limitations
 
 A `save_all` terminal will store in the all of the stream items created during the execution
 of a QUA program as results in the permanent memory of the server PC.
 The permanent memory of the server PC is large but not unlimited, and therefore it is possible in some cases
 to create more results than can be stored at the server PC.
-The server PC permanent memory can store up to 100GB of result data without danger of data-loss.
+The server PC permanent memory can store up to 100 GB of result data without danger of data-loss.
 
 !!! Warning
-    If more than 100GB are stored in the permanent memory, the data may be erased after a short time to ensure
+    If more than 100 GB are stored in the permanent memory, the data may be erased after a short time to ensure
     the permanent storage is not overfilled. To ensure that job results are not erased, always make sure that no more
-    than 100GB of data are generated by the QUA program without being fetched.
+    than 100 GB of data are generated by the QUA program without being fetched.
 
 The results will not be immediately erased from the server once they are fetched.
-To clear the permanent storage and ensure that all of the 100GB are available, use the
+To clear the permanent storage and ensure that all of the 100 GB are available, use the
 {{f("qm.quantum_machines_manager.QuantumMachinesManager.clear_all_job_results")}} method.
 
-## Data loss notification
+## Data Loss Notification
 
 When collecting results from a stream, the system can usually estimate how much data is expected to be received.
 For example, if the `measure` command plays a pulse with a duration of 1000 samples, we expect to collect
@@ -668,42 +668,42 @@ res.my_stream.has_data_loss()
 ## Video Tutorials
 
 
-### Stream processing - introduction
+### Stream Processing - Introduction
 <!-- (https://www.loom.com/share/fbe949bf290042609e9cc65ac089e7be?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/fbe949bf290042609e9cc65ac089e7be" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream processing - save and save_all
+### Stream Processing - `save` and `save_all`
 <!-- ](https://www.loom.com/share/c9bb081a5643463286b21d305cdd3d25?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/c9bb081a5643463286b21d305cdd3d25" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream processing - buffer
+### Stream Processing - Buffer
 <!-- ](https://www.loom.com/share/07271d78366f47239ca22e8f089c89bf?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/07271d78366f47239ca22e8f089c89bf" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream processing - averaging
+### Stream Processing - Averaging
 <!-- ](https://www.loom.com/share/297223832daa450d9a1707ec5e50099c?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/297223832daa450d9a1707ec5e50099c" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream processing - average within a buffer
+### Stream Processing - Average Within a Buffer
 <!-- ](https://www.loom.com/share/4afb71590cb14945b02763bfd9ebfeeb?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/4afb71590cb14945b02763bfd9ebfeeb" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream processing - buffer.average.buffer
+### Stream Processing - `buffer.average.buffer`
 <!-- ](https://www.loom.com/share/b1b0185c99ae434f91a6f5087f2795a9?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/b1b0185c99ae434f91a6f5087f2795a9" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream_processing - advance example (part 1)
+### Stream Processing - Advanced Example (Part 1)
 <!-- - (https://www.loom.com/share/333227ffbba6445a873567c6b184b2e5?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/333227ffbba6445a873567c6b184b2e5" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
 
-### Stream_processing - advanced example (part 2)
+### Stream Processing - Advanced Example (Part 2)
 <!-- ](https://www.loom.com/share/5a8c5035a2a9401694c4fb9de97fce22?sharedAppSource=personal_library) -->
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0;"><iframe src="https://www.loom.com/embed/5a8c5035a2a9401694c4fb9de97fce22" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>
@@ -712,7 +712,7 @@ res.my_stream.has_data_loss()
 
 ### Stream Variable
 
-:   A source (or start point) of a pipeline, receives values of QUA variables or raw input samples as input.
+:   A source (or start point) of a pipeline. It receives values of QUA variables or raw input samples as input.
 
 ### Save Terminal
 
@@ -745,7 +745,7 @@ res.my_stream.has_data_loss()
   A stream is set up when a QUA program is started and is torn down when it is
   finished.
 
-### Stream item
+### Stream Item
 
 : A single discrete unit of data of a stream.
 :  Can be one of the following:
@@ -756,7 +756,7 @@ res.my_stream.has_data_loss()
 
 :  It is possible to augment the timestamp to each item using `with_timestamp()`
 
-### Stream timestamp
+### Stream Timestamp
 
 : A timestamp associated with a `Stream item`.
 

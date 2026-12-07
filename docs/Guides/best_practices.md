@@ -9,7 +9,7 @@ Therefore, we would be happy to receive any comments or suggestions.
 ## General
 
 - Pulse amplitude and duration should be set in the configuration whenever possible. 
-  The reason being that modifying pulses in the program (i.e., `* amp()` and
+  The reason is that modifying pulses in the program (that is, `* amp()` and
   `duration`) requires real-time computation, which can introduce time gaps in the program's execution. 
   For example, if you require two different amplitudes, define two different operations.
   Ideally, real-time modification of pulses should only be used when sweeping parameters, either dynamically in QUA or manually.
@@ -38,7 +38,7 @@ Therefore, we would be happy to receive any comments or suggestions.
 
 - When several elements play to the same output port at the same time, their waveforms are
   [summed at the output](../Introduction/qua_overview.md#analog-waveform-manipulations). Keep the
-  combined signal within the port's output range — if the sum of the simultaneous amplitudes exceeds
+  combined signal within the port's output range—if the sum of the simultaneous amplitudes exceeds
   full scale, the output overflows and is clipped.
 
 - Beware of accumulated errors when using [sticky elements](features.md#sticky-element) and when using [frame rotations](../Introduction/qua_overview.md#updating-the-frame-phase) (both phase and amplitude). Make sure to reset the
@@ -49,7 +49,7 @@ Therefore, we would be happy to receive any comments or suggestions.
 - Always simulate your program to make sure that you are getting the correct behavior. If added gaps are problematic,
   the simulator can also be used to check the exact timing of pulses.
   
-- The key QUA commands ({{f("qm.qua.play")}}, {{f("qm.qua.measure")}}, {{f("qm.qua.wait")}} anchor auxiliary commands such as {{f("qm.qua.update_frequency")}} or {{f("qm.qua.reset_frame")}}. These auxiliary commands will only be applied upon e.g. {{f("qm.qua.play")}} and should not be used as standalone commands.
+- The key QUA commands ({{f("qm.qua.play")}}, {{f("qm.qua.measure")}}, {{f("qm.qua.wait")}} anchor auxiliary commands such as {{f("qm.qua.update_frequency")}} or {{f("qm.qua.reset_frame")}}. These auxiliary commands will only be applied upon, for example, {{f("qm.qua.play")}} and should not be used as standalone commands.
 
 - There are issues that can occur in real time and produce unexpected output from the OPX, for example:
 

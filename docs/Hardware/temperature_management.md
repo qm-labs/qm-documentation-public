@@ -2,7 +2,7 @@
 
 This page summarizes temperature management, monitoring, and routine maintenance recommendations for QOP systems based on OPX+, OPX1000, and Octave devices.
 
-## General recommendations
+## General Recommendations
 
 - Install and operate the system in a temperature-controlled environment.
 - Keep all air inlets and outlets unobstructed.
@@ -14,13 +14,13 @@ Choose the relevant hardware tab below.
 
 === "OPX+"
 
-    ### Airflow and maintenance
+    ### Airflow and Maintenance
 
     The OPX+ includes two rear fans that operate at a fixed speed and direct air out of the unit. Fresh air enters from the left side panel, as viewed from the front, through fixed filters.
 
     Under typical dust conditions, it is recommended to clean the air filters every six months as part of routine maintenance. Clean the filters externally with a vacuum cleaner using low suction power.
 
-    ### Monitoring and thermal protection
+    ### Monitoring and Thermal Protection
 
     The OPX+ monitors several internal temperatures and provides warning messages before thermal protection thresholds are reached.
 
@@ -49,7 +49,7 @@ Choose the relevant hardware tab below.
 
 === "OPX1000"
 
-    ### Airflow and thermal protection
+    ### Airflow and Thermal Protection
 
     The OPX1000 chassis is designed to minimize maintenance requirements. It does not use dense meshes or air filters, and its mechanical structure is designed to allow free airflow while limiting dust accumulation.
 
@@ -59,9 +59,9 @@ Choose the relevant hardware tab below.
 
     You can query the controller temperatures and resource-usage metrics from the QMM API. See [Controller Monitoring](OPX1000_hardware.md#controller-monitoring).
 
-    ### Scenarios that affect thermal performance
+    ### Scenarios That Affect Thermal Performance
 
-    #### Blocked airflow
+    #### Blocked Airflow
 
     Blocked airflow on either side of the system can reduce thermal performance.
 
@@ -70,7 +70,7 @@ Choose the relevant hardware tab below.
     - Route cables up or down outside the system frame before routing them to the side.
     - Do not operate the chassis with a missing FEM or a missing blank FEM, since open slots can disturb airflow, increase fan speed, and lead to thermal shutdown.
 
-    #### Fan failure
+    #### Fan Failure
 
     Fan failure is reported in the QOPA web interface.
 
@@ -105,7 +105,7 @@ Choose the relevant hardware tab below.
     - There is no need to remove FEM modules to inspect for dust contamination.
     - Do not tamper with any connectors during cleaning.
 
-    ### Fan noise and fan control
+    ### Fan Noise and Fan Control
 
     The OPX1000 automatically controls fan speed to balance acoustic noise with safe and stable system operation. No user fan control is available in standard operation.
 
@@ -115,7 +115,7 @@ Choose the relevant hardware tab below.
 
 === "Octave"
 
-    ### Airflow guidelines
+    ### Airflow Guidelines
 
     The Octave uses two software-controlled rear fans that draw air into the unit. Warm air exits through the front panel near the center of the chassis, in front of the up-converters.
 
@@ -123,7 +123,7 @@ Choose the relevant hardware tab below.
     - Leave clearance above the unit to allow the warm air to exit. One rack unit of free space is recommended.
     - Maintain a clear flow of cool air into the rear of the system.
 
-    ### Monitoring and fan control
+    ### Monitoring and Fan Control
 
     The Octave monitors multiple internal temperatures, including the CPU, FPGA, synthesizers, and up-converters.
 

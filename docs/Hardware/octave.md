@@ -1,7 +1,11 @@
 # Octave
 
+<!-- vale QM.Marketing = NO -->
+
 The Octave is a complementary solution for enhancing the OPX capabilities by up- and down-converting its analog outputs,
-creating a seamless RF front-end OPX. With the Octave, one can have up to five RF outputs and two combined RF inputs operating in a frequency band of 2GHz to 18GHz. The following page describes Octave's block diagram and port specifications. For a detailed user manual, see the [Octave guide](../Guides/octave.md)
+creating a seamless RF front end for the OPX. With the Octave, one can have up to five RF outputs and two combined RF inputs operating in a frequency band of 2 GHz to 18 GHz. The following page describes Octave's block diagram and port specifications. For a detailed user manual, see the [Octave guide](../Guides/octave.md)
+
+<!-- vale QM.Marketing = YES -->
 
 ![Octave_Diagram](assets/OCTAVE_diagram.png "OPX+ & Octave")
 

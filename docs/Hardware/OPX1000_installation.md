@@ -1,7 +1,7 @@
 # OPX1000 Installation Guide
 
 The following page describes the installation procedure of an OPX1000 system, and for systems with Octaves.
-It covers network configuration, OPX1000 connectivity, rack scheme and more.
+It covers network configuration, OPX1000 connectivity, rack scheme, and more.
 
 ## System Installation Requirements
 
@@ -55,7 +55,7 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address in you
         !!! Note
             When connecting an external reference clock, only one clock input can be active at a time.
             On chassis revision E and later, any unused clock input must be terminated with a 50 Ω SMA
-            terminator or connected to a non-transmitting source — it must not be left floating.
+            terminator or connected to a non-transmitting source—it must not be left floating.
             See [Connecting External Clock](../Guides/qop_clock.md#connecting-external-clock) for details.
 
     4. Connect the OPX1000 and Octaves Ethernet cables according to your preferred [network configuration](network_and_router.md#network-overview-and-configuration), selected in point 4.
@@ -86,9 +86,9 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address in you
 
 ## Extra Topics
 
-### OPX1000 power requirements
+### OPX1000 Power Requirements
 
-#### Power consumption
+#### Power Consumption
 
 The chassis draws approximately 400W, and each FEM adds approximately 100-150W.
 A fully populated chassis draws up to 1.6kW.
@@ -99,13 +99,13 @@ There is no high-power phase during boot.
 
 When multiple PSUs are installed, the load is shared approximately equally between them (within ~10%).
 
-#### PSU current rating
+#### PSU Current Rating
 
 The per-PSU current ratings below (13A at 100-127VAC, 10A at 200-240VAC) are the maximum input current of each PSU, which is rated for 2kW.
 They are not the normal operating draw: a PSU only reaches its rated current in case of a catastrophic failure, such as an internal short circuit.
 We recommend sizing each circuit for the full PSU rating and protecting it with an upstream circuit breaker or PDU fuse, so that such a failure does not affect other instruments on the same AC supply.
 
-#### PSU configuration
+#### PSU Configuration
 
 PSU power cables can be connected or disconnected while the system is running.
 
@@ -116,7 +116,7 @@ PSU power cables can be connected or disconnected while the system is running.
     With up to 4 FEMs, a single PSU is sufficient, so the two installed PSUs already provide PSU redundancy.
     If more than 4 FEMs are used, two PSUs must be used simultaneously to provide the system with sufficient power.
     They must be connected to separate wall outlets, as each PSU is rated for up to 13A.
-    A 3rd power supply can be added to achieve PSU redundancy.
+    A third power supply can be added to achieve PSU redundancy.
 
 === "Main electricity 200-240VAC (Europe and most of the world)"
 
@@ -133,11 +133,15 @@ PSU power cables can be connected or disconnected while the system is running.
     The system has a dedicated ground post that should be tightened to the infrastructure ground post.
     An unconnected ground cable may cause permanent system damage.
 
+<!-- vale Google.Exclamation = NO -->
+
 !!! Important Safety Information
     CAUTION! Shock hazard. The system has multiple AC power sources; disconnect all power sources before servicing the system!
 
+<!-- vale Google.Exclamation = YES -->
 
-### Required components for the installation
+
+### Required Components for the Installation
 
 The network infrastructure is provided by the customer, with one Ethernet port per chassis.
 See the [network overview page](network_and_router.md#network-overview-and-configuration) for the available network configurations.
@@ -178,7 +182,7 @@ The clock signal is distributed by the *main* OPX1000 with an SMA cable to each 
 The *main* OPX1000 can be connected to an external reference clock.
 A single OPX1000 can distribute the clock for up to four additional OPX1000 and/or Octaves.
 
-If more than five OPX1000 are used, a tree-like connectivity is needed: The *main* OPX1000 distributes the clock to OPX1000 2-5.
+If more than five OPX1000 are used, a tree-like connectivity is needed: the *main* OPX1000 distributes the clock to OPX1000 2-5.
 OPX1000 2-5 distributes the clock to additional OPX1000 units, etc. 
 See the tables below for more details.
 
@@ -191,7 +195,7 @@ If Octaves are used, please first connect the OPX1000 according to the table bel
 
 The QSync signal is passed between the OPX1000 via the supplied unshielded Cat6 RJ45 (Ethernet) cables.
 A single OPX1000 can sync with up to four additional OPX1000s.
-If more than five OPX1000 are used, a tree-like connectivity is needed: The *main* OPX1000 syncs OPX1000 2-5.
+If more than five OPX1000 are used, a tree-like connectivity is needed: the *main* OPX1000 syncs OPX1000 2-5.
 OPX1000 2-5 syncs the next OPX1000, etc.
 See the tables below for more details.
 
@@ -358,7 +362,7 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
     An Optical Switch is needed for the communication connections.
 
-    If using less than 9 OPX1000, simply omit the cables that are not needed.
+    If using fewer than 9 OPX1000, omit the cables that are not needed.
 
     Note that the illustration below does not show all 9 controllers.
 
@@ -423,7 +427,7 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
     An Optical Switch is needed for the communication connections.
 
-    If using less than 32 OPX1000, simply omit the cables that are not needed.
+    If using fewer than 32 OPX1000, omit the cables that are not needed.
 
     <strong style="color: #b8860b;">Clock</strong>
 
@@ -438,7 +442,7 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     | 2       | 3              | 8       | 1             |
     | 2       | 4              | 9       | 1             |
     | 3       | 1              | 10      | 1             |
-    | ...     | ...            | ...     | ...           |
+    | ⋮       | ⋮              | ⋮       | ⋮             |
 
     <strong style="color: #8b0000;">QSync</strong>
 
@@ -452,7 +456,7 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     | 2       | 3          | 7       | 1          |
     | 2       | 4          | 8       | 1          |
     | 3       | 2          | 9       | 1          |
-    | ...     | ...        | ...     | ...        |
+    | ⋮       | ⋮          | ⋮       | ⋮          |
 
     <strong style="color: #1e3a8a;">Communication</strong>
 
@@ -478,14 +482,16 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
     It is possible to change the IP addresses of the devices. If it is needed, please contact QM for assistance.
 
+    When choosing a static IP, do not use the link-local range `169.254.0.0/16`; see [Recovering Access via a Link-Local Address](network_and_router.md#recovering-access-via-a-link-local-address).
+
 ??? Information "Recovering access if the IP is unreachable"
 
-    If a device becomes unreachable — because DHCP failed, or (from QOPA 2.1.0) because a static IP was misconfigured — the OPX1000 can still be reached over a link-local address. See [Recovering Access via a Link-Local Address](network_and_router.md#recovering-access-via-a-link-local-address).
+    If a device becomes unreachable—because DHCP failed, or (from QOPA 2.1.0) because a static IP was misconfigured—the OPX1000 can still be reached over a link-local address. See [Recovering Access via a Link-Local Address](network_and_router.md#recovering-access-via-a-link-local-address).
 
 ??? Information "Cluster Devices"
 
     Follow the steps in [this video](https://www.youtube.com/watch?v=ZVuvnJkSbDA)
 
-### Configuring the QM router
+### Configuring the QM Router
 
 If your system includes a QM router, see [this page](network_and_router.md#configuring-the-qm-router).

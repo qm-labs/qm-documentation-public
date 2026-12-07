@@ -7,7 +7,7 @@ tens of pA, and three switchable low-pass filters (10 Hz, 10 kHz, 300 kHz).
 
 ![QDAC-II Compact image](assets/QDAC II compact product.png "QDAC-II Compact")
 
-## Manuals and firmware
+## Manuals and Firmware
 
 Below are links to the manuals and firmware updates for the QDAC-II, QDAC-II Compact, and QDAC-I.
 
@@ -58,7 +58,7 @@ Below are links to the manuals and firmware updates for the QDAC-II, QDAC-II Com
         - [Linux 7-0.17.5 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-7-0.17.5/1790165373-qlllme/qdac2-fw-update-linux_7-0.17.5)
 
 
-## Drivers and code examples
+## Drivers and Code Examples
 
 === "QDAC-II / QDAC-II Compact"
     

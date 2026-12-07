@@ -18,7 +18,7 @@ but would like to share the QOP. For example, it can be helpful when several set
 
 In that case, each setup will have its unique configuration, and define its own `qm`.
 
-Once the multiple `qms` are open, the users can simultaneously and seamlessly execute programs on their `qm`, as long as there are enough resources.
+Once the multiple `qms` are open, the users can execute programs on their `qm` simultaneously, as long as there are enough resources.
 That means, for example, that the total number of [cores](features.md#cores-and-oscillators) in use across all programs can't exceed the total number of cores in the system.
 
 To use multiple `qms` simultaneously, each `qm` needs to have a unique configuration and they should not share ports.
@@ -45,7 +45,7 @@ qm2.close()
 !!! Note
     If the users work on different client computers, each script will open its own `qm`.
 
-### Multi-QMs with shared ports
+### Multi-QMs with Shared Ports
 
 In {{ requirement("QOP", "2") }}{{ requirement("QOP", "3") }}, multiple `qms` are allowed to share ports. The port sharing must be explicitly defined in **both** configurations.
 Sharing ports between `qms` allows two users (or two experiments) to access the resources, which

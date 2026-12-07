@@ -86,7 +86,7 @@ The phase continuity results in a change to the global phase, $\phi_G$.
 
 ## Frame Phase
 
-The frame phase is constant in relation to the element's global phase, i.e., the phase in the rotating frame.
+The frame phase is constant in relation to the element's global phase, that is, the phase in the rotating frame.
 At the beginning of a sequence, the frame phase is defined as $\phi_F=0$, and using the commands {{f("qm.qua.frame_rotation")}}
 and {{f("qm.qua.frame_rotation_2pi")}}, we can control $\phi_F$. The frame phase is separate from the global phase and is
 not affected by the element's frequency. Using the command {{f("qm.qua.reset_frame")}} we set the frame phase back to zero, $\phi_F=0$.

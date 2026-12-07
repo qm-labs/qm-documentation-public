@@ -14,28 +14,48 @@ If you are looking for the hardware installation guides, please follow the follo
 1. Open a web browser on a computer that has network access to the device you wish to update.
 1. In the address bar, enter the IP address typically used to connect to your device.
 This should open the Admin Panel.
-1. Based on your QOPA version and OPX type, refer to the instructions below and install each intermediate version until
+1. Refer to the instructions below for your QOPA version and OPX type, and install each intermediate version until
 you reach the desired release.
 
+### OPX1000
+
+#### Check the Current QOP Version
+
+??? info "How to check the QOP version"
+
+    === "QOPA 2.0.0 and higher"
+
+        Select the cluster from the **Clusters Overview** page or from the sidebar. The current QOP version appears in the left sidebar.
+
+    === "QOPA 1.x"
+
+        The current QOP version appears in the upper-right corner of the Admin Panel.
+
+#### Check the Current BSP Version
+
+??? info "How to check the BSP version"
+
+    === "QOPA 2.0.0 and higher"
+
+        Open **Devices** from the left sidebar. The **BSP** column shows the BSP version for each device.
+
+        ![BSP column on the Devices page in QOPA 2.x](../../hidden_pages/assets/bsp_qopa2.png)
+
+    === "QOPA 1.x"
+
+        On the topology page, click the controller icon in the upper-right corner. The controller details show the BSP version.
+
+        ![BSP version in the controller details in QOPA 1.x](assets/BSP_132.png)
+
+#### Find Your Upgrade Steps
+
+Select your current QOP and QOPA versions and the QOP version you want to install. The tool lists the packages to install in order.
+
+QOP_INSTALL_TOOL_OPX1000
+
+#### Updating QOP, QOPA, or QOPF
+
 === "QOPA 2.0.0 and higher"
-
-    Select the desired cluster on the Cluster Overview page or from the sidebar. The current QOP version is displayed in the sidebar on the left.
-
-    ### OPX1000
-
-    Please use the following selector tool to determine the correct steps for installing the latest QOP version.
-    For information on how to install each specific package, please refer to the detailed instructions below.
-
-    QOP_INSTALL_TOOL_OPX1000
-
-    #### Check the current BSP version
-
-    ??? info "How to check BSP version"
-        Navigate to the **Devices** section in the leftmost part of the sidebar. The BSP version for each device is displayed in the right-most column.
-
-        ![BSP_qopa2](../../hidden_pages/assets/bsp_qopa2.png)
-
-    #### Updating QOP, QOPA, or QOPF
 
     The update flow is the same for all packages:
 
@@ -44,11 +64,33 @@ you reach the desired release.
     1. Click the **Upload Version** button in the top right corner.
     1. Follow the on-screen instructions to upload the desired package. It will be automatically detected as QOP, QOPA, or QOPF.
     1. Once the version is uploaded, hover over the newly uploaded version and click `Install`.
+    1. If installing QOPF, read the instructions in the pop-up window before proceeding.
 
-    !!! Note
-        For QOPF instalation please carefully read the instructions in the pop-up window before proceeding.
+=== "QOPA 1.x"
 
-    ### OPX+
+    === "QOP"
+        1. In the Admin Panel, navigate to `Preferences > QOP`.
+        1. Click the blue `Upload` button and follow the on-screen instructions to upload the desired QOP package.
+        1. Once the version is uploaded, select the target cluster (if applicable) from the drop-down menu.
+        1. Hover over the newly uploaded version and click `Install`.
+    === "QOPA"
+        1. In the Admin Panel, navigate to `Preferences > QOPA`.
+        1. Click the blue `Upload` button and follow the on-screen instructions to upload the desired QOPA package.
+        1. Once the version is uploaded, select the target cluster (if applicable) from the drop-down menu.
+        1. Hover over the newly uploaded version and click `Install`.
+    === "QOPF"
+        1. In the Admin Panel, navigate to `Preferences > QOPF`.
+        1. Click the blue `Upload` button and follow the on-screen instructions to upload the desired QOPF package.
+        1. Once the version is uploaded, select the target cluster (if applicable) from the drop-down menu.
+        1. Select the desired devices according to their hostnames.
+        1. Hover over the newly uploaded version and click `Install`.
+        1. Carefully read the instructions in the pop-up window. Once ready, follow the on screen instructions to start the installation.
+
+### OPX+
+
+=== "QOPA 2.0.0 and higher"
+
+    Select the cluster from the **Clusters Overview** page or from the sidebar. The current QOP version appears in the left sidebar.
 
     === "QOP>=2.5.0"
         ![QOP_Versions_Flowchart](assets/QOP_Upgrade_flowchart_250_and_above.png)
@@ -75,41 +117,7 @@ you reach the desired release.
 
 === "QOPA 1.x"
 
-    You can find your current QOP version displayed in the top right corner of the screen.
-
-    ### OPX1000
-
-    Please use the following selector tool to determine the correct steps for installing the latest QOP version.
-    For information on how to install each specific package, please refer to the detailed instructions below.
-
-    QOP_INSTALL_TOOL_OPX1000
-
-    #### Check the current BSP version
-
-    ??? info "How to check BSP version"
-        In the admin panel click on the controller icon at the top right of the page in the topology page
-
-        ![BSP](assets/BSP_132.png)
-
-    === "QOP"
-        1. In the Admin Panel, navigate to `Preferences > QOP`.
-        1. Click the blue `Upload` button and follow the on-screen instructions to upload the desired QOP package.
-        1. Once the version is uploaded, select the target cluster (if applicable) from the drop-down menu.
-        1. Hover over the newly uploaded version and click `Install`.
-    === "QOPA"
-        1. In the Admin Panel, navigate to `Preferences > QOPA`.
-        1. Click the blue `Upload` button and follow the on-screen instructions to upload the desired QOPA package.
-        1. Once the version is uploaded, select the target cluster (if applicable) from the drop-down menu.
-        1. Hover over the newly uploaded version and click `Install`.
-    === "QOPF"
-        1. In the Admin Panel, navigate to `Preferences > QOPF`.
-        1. Click the blue `Upload` button and follow the on-screen instructions to upload the desired QOPF package.
-        1. Once the version is uploaded, select the target cluster (if applicable) from the drop-down menu.
-        1. Select the desired device(s) according to their hostnames.
-        1. Hover over the newly uploaded version and click `Install`.
-        1. Carefully read the instructions in the pop-up window. Once ready, follow the on screen instructions to start the installation.
-
-    ### OPX+
+    The current QOP version appears in the upper-right corner of the Admin Panel.
 
     === "QOP>=2.5.0"
         ![QOP_Versions_Flowchart](assets/QOP_Upgrade_flowchart_250_and_above.png)

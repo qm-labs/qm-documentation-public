@@ -1,4 +1,4 @@
-# QUA libraries repository
+# QUA Libraries Repository
 
 In [QUA libraries repository](https://github.com/qua-platform/qua-libs) you can find many relevant tutorials and a lot of examples that will boost your QUA expertise and help you realize your experiments.
 
@@ -12,12 +12,11 @@ The repository consists of two sections:
 
 !!! Note
     
-    Many of the scripts and examples in the repository use the [QUA tools repository](tools_repository.md), which makes the QUA program more efficient and easy to write.
+    Many of the scripts and examples in the repository use the [QUA tools repository](tools_repository.md), which makes the QUA program more efficient and faster to write.
     It is thus advised to download the last version.
 
 ## Support and Contribution
-This is a beta version of the repo, and thus, if you see quirks and inaccuracies please tell us! 
-Love to see some example that's not yet included? tell us! Have a request for a general purpose procedure? tell us! 
-Already have something cool that others could use? Open a pull request! You can follow [this guide](https://github.com/qua-platform/qua-libs/blob/main/CONTRIBUTING.md) and feel free to contact us if you need any help.
-Issue reporting and requests should be done via the [GitHub issues system](https://github.com/qua-platform/qua-libs/issues), that should give a transparent experience where all users can see what's coming and which issues are already known.
-We hope this repo becomes a useful resource, giving real contribution to the community, and we'd love to see your ideas and contributions too!
+This is a beta version of the repo, so if you see quirks or inaccuracies, please tell us.
+If there is an example that is not yet included, or if you have a request for a general-purpose procedure, open an issue in the [GitHub issues system](https://github.com/qua-platform/qua-libs/issues), which gives users a transparent place to see what is planned and which issues are already known.
+If you already have something that others could use, open a pull request. You can follow [this guide](https://github.com/qua-platform/qua-libs/blob/main/CONTRIBUTING.md) and contact us if you need help.
+We hope this repo becomes a useful resource for the community, and we welcome ideas and contributions.

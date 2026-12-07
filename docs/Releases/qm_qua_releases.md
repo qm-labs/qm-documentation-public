@@ -6,13 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## 1.6.0 - 2026-11-27
+- Requires Python >=3.10, <3.15
+- Tested against QOP 3.10.x, 3.9.x, 3.8.x, 3.7.x, 2.6.x
+
+**Added**
+
+- QOP 3.10 - Added support for non-blocking receives from OPNIC streams: `receive_from_stream` now accepts the `is_valid` and `duration` arguments, to receive a packet within a fixed, deterministic number of cycles instead of blocking indefinitely.
+- QOP 3.10 - Added support for limiting the output voltage of LF-FEM analog output ports with the `min_voltage_limit` and `max_voltage_limit` keys.
+
+**Fixed**
+
+- Fixed the gateway redirection check, which always used plain HTTP even when `credentials` were given to `QuantumMachinesManager`, so connecting to a TLS-only gateway failed unless `follow_gateway_redirections=False` was set.
+- Fixed sending messages larger than 100 MiB (for example, a large program or configuration), which failed on the client side with `RESOURCE_EXHAUSTED`. The SDK no longer limits the gRPC message size; only the server's limit applies.
+- Fixed the error raised when the `metrics` property of `ControllerOPX1000` (returned by `qmm.get_devices()`) is used with a QOP version that does not support it: the message now says it is supported from QOP 3.9, instead of QOP 3.8.
+- Fixed the error raised when the `min_voltage_limit` and `max_voltage_limit` keys of LF-FEM analog output ports are used with a QOP version that does not support them: the message now says they are supported from QOP 3.10, instead of QOP 3.7.
+- Fixed `generate_qua_script()` for programs with compiler options, which placed struct and stream declarations before `with program()`, so the generated script could not run.
+
+**Removed**
+
+- Removed `qm.octave_sdk.octave_async_thread.ConnectionDetails`, an unused public dataclass.
+
 ## 1.5.0 - 2026-11-01
 - Requires Python >=3.10, <3.15
 - Tested against QOP 3.9.x, 3.8.x, 3.7.x, 3.6.x, 2.6.x
 
 **Added**
 
-- QOP 3.9 — Added the `persistent` key to the element configuration. A persistent element is kept across jobs until the quantum machine is closed, instead of being reset at the start of each job. Combined with `sticky`, it keeps an idle tone playing between programs.
+- QOP 3.9 - Added the `persistent` key to the element configuration. A persistent element is kept across jobs until the quantum machine is closed, instead of being reset at the start of each job. Combined with `sticky`, it keeps an idle tone playing between programs.
 - Added a typed configuration model (importable from `qm.config`) as an object-oriented alternative to the dict-based configuration:
     - Elements, pulses, ports, waveforms, oscillators, and other configuration entries are built as typed objects instead of nested `dict`s with string keys, with editor autocompletion, static type checking, and validation at construction time.
     - Model objects can be converted to the dict-based configuration.
@@ -20,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `qmm.simulate(program, simulation_config)` can derive the configuration from the program.
 - Added the `creation_length` property to `QuaArrayVariable`, which returns the declared array length as a Python `int` (unlike `length()`, which returns a QUA expression).
 - Added `QmQuaDeprecationWarning` (importable from `qm.utils.deprecation_utils`), a `DeprecationWarning` subclass used for all qm-qua deprecation warnings, so they can be filtered separately from those raised by other libraries.
-- Added static-analysis deprecation markers to many deprecated functions, methods, and classes, so IDEs display them as deprecated (e.g. strikethrough) and mypy/pyright report their use.
+- Added static-analysis deprecation markers to many deprecated functions, methods, and classes, so IDEs display them as deprecated (for example, strikethrough) and mypy/pyright report their use.
 
 **Changed**
 
@@ -56,7 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added support for the `metrics` property for the `ControllerOPX1000` (returned by `qmm.get_devices()`) exposing per-controller OS metrics. Requires a supporting QOP version.
 - Added `assert_programs_are_equal` to the top-level `qm` namespace exports; the public serialization functions (`generate_qua_script`, `assert_programs_are_equal`) now have docstrings.
 - Added `client_cert_path` and `client_key_path` to `CredentialOverrides`, and `QuantumMachinesManager` now accepts a `CredentialOverrides` for its `credentials` argument, enabling connections that use a custom root CA and mutual TLS (mTLS) by passing PEM file paths.
-- Added the `overrides` argument to `add_to_queue`, allowing analog waveforms of a precompiled program to be overridden when it is queued (e.g. `qm.add_to_queue(program_id, overrides={"waveforms": {"my_wf": [0.1, 0.2]}})`).
+- Added the `overrides` argument to `add_to_queue`, allowing analog waveforms of a precompiled program to be overridden when it is queued (for example, `qm.add_to_queue(program_id, overrides={"waveforms": {"my_wf": [0.1, 0.2]}})`).
 - Added an `amplitude_scale` keyword argument to the `play` and `measure` commands that multiplies the waveform. This is similar to the `*amp()` option, and the two cannot be used together.
 
 **Fixed**
@@ -65,18 +86,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed a bug where providing a client certificate without its matching key (or vice versa) crashed the entire process; invalid or incomplete TLS credentials now raise a clear `InvalidCredentialsError`.
 - Fixed a bug where passing a non-integer value to the deprecated `execute()` arguments `duration_limit`, `data_limit`, `force_execution`, or `dry_run` was silently ignored instead of raising an error.
 - Fixed an ambiguous error when using an IO variable (`IO1`, `IO2`) where it is not allowed; it now raises a clear `IoVariableImproperUsage` advising the user to assign it to a regular QUA variable first.
-- QOP 3 — Fixed a bug where `queue.add_compiled()` raised a `TypeError` when passing the `overrides` argument; overriding analog waveforms of a precompiled program now works again.
+- QOP 3 - Fixed a bug where `queue.add_compiled()` raised a `TypeError` when passing the `overrides` argument; overriding analog waveforms of a precompiled program now works again.
 - Fixed a bug where the new `declare_input_stream("client", ...)` API did not accept the `value=` keyword argument.
-- Fixed a bug where `declare_input_stream` raised `IndexError` when all arguments were passed by keyword (e.g. `declare_input_stream(source="client", stream_id="tau", dtype=int)`).
+- Fixed a bug where `declare_input_stream` raised `IndexError` when all arguments were passed by keyword (for example, `declare_input_stream(source="client", stream_id="tau", dtype=int)`).
 - Standardized log and deprecation-warning message style across the SDK to a single convention (capitalized first word, no trailing period).
 - Fixed a bug in generate_qua_script where an output stream was incorrectly declared inside a for_/if_ block despite being shared across multiple blocks.
 - Fixed a bug where a custom `stream_id` on `declare_output_stream` was dropped from the serialized script, causing "SERIALIZATION WAS NOT COMPLETE" on round-trip.
 - Fixed a bug where the `digital_marker` key was silently dropped when deconverting a pulse config from its protobuf representation.
-- Fixed a bug where comparing a QUA array with `==`/`!=` (e.g. `assign(b, a == 3)`) silently evaluated to `False`/`True` instead of raising an error; it now raises a clear `NotAllowedOperationArrayComparison`, since comparison is not defined for QUA arrays.
+- Fixed a bug where comparing a QUA array with `==`/`!=` (for example, `assign(b, a == 3)`) silently evaluated to `False`/`True` instead of raising an error; it now raises a clear `NotAllowedOperationArrayComparison`, since comparison is not defined for QUA arrays.
 - Fixed a bug where the 4-tuple `RawInterface` simulation connection `(from_controller, from_fem, from_port, to_samples)` incorrectly required `from_port` to be a string; it is now correctly validated as an integer.
 - Fixed the type hints of `Math.div` so that calling it with two `int` arguments no longer forces a mypy error when the result is assigned to an `int` variable; the QUA compiler can produce either an `int` or a `fixed` result for `int`/`int` division depending on the assignment target.
 - Fixed a bug where `Math.inv_sqrt(x)` computed `sqrt(x)` instead of `1/sqrt(x)`; it now correctly returns the inverse square root.
-- Fixed a bug where `generate_qua_script` produced invalid Python for stream-processing arithmetic with a scalar on the left-hand side (e.g. `1 - stream`).
+- Fixed a bug where `generate_qua_script` produced invalid Python for stream-processing arithmetic with a scalar on the left-hand side (for example, `1 - stream`).
 - Fixed a bug where the waveform report plot did not zoom its x-axes together on the initial render, despite `Shared` mode being selected; previously this required toggling `Distinct` then `Shared`.
 
 **Deprecated**
@@ -90,7 +111,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Added**
 
-- QOP 3.7 — Added key `lo_mode` to the MW-FEM analog input port configuration, with the options `"auto"` and `"always_on"`.
+- QOP 3.7 - Added key `lo_mode` to the MW-FEM analog input port configuration, with the options `"auto"` and `"always_on"`.
 - Added support for Python 3.13 and Python 3.14.
 - Added support for protobuf 7.
 - Added support for plotly 6 (changed requirement to `>=5` instead of `^5.13.0`).
@@ -98,7 +119,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Introduced the `wait_for_execution_timeout` argument to the `execute` method.
 - Introduced the `declare_with_stream` API to create QUA variables with built-in implicit stream processing.
 - Added `PythonIterable`, `PythonIterableRange`, `QuaIterable`, and `QuaIterableRange` (importable from `qm.qua.extensions`) to simplify writing QUA programs containing loops. `PythonIterable`, `PythonIterableRange` were first named `NativeIterable`, `NativeIterableRange` in 1.3.0a1. They are now deprecated.
-- Exposed `STREAM_NAME_SEPARATOR` in the `qm.qua` namespace — the separator that `declare_with_stream` uses to join a stream name with its Python loop-context values.
+- Exposed `STREAM_NAME_SEPARATOR` in the `qm.qua` namespace: the separator that `declare_with_stream` uses to join a stream name with its Python loop-context values.
 - Added `QOP` to the `DevicesVersion` string representation returned by `qmm.version()`.
 - Improved safeguards in `generate_qua_script` to prevent unintended or arbitrary code execution.
 
@@ -120,11 +141,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Fixed**
 
 - Fixed a bug where configuring Octave ports that share a synthesizer (upconverters 2 & 3, upconverters 4 & 5, and upconverter 1 / downconverter 1) with internal LO source and different LO frequencies was silently accepted; this now raises `OctaveLoFrequencyConflict`.
-- Fixed a bug in config validation — an element with RF inputs or outputs but no Octave did not raise an error.
+- Fixed a bug in config validation: an element with RF inputs or outputs but no Octave did not raise an error.
 - Fixed a bug that made an element named `""` (empty string) appear in the waveform report.
 - Fixed a bug when opening a QM with `"validate_with_protobuf"=True` and the config had string keys.
 - Fixed a bug in `job.get_simulated_samples()` when using OPX+ with NumPy 2.
-- `wait_until()` on a specific state now also returns if a following state is reached (e.g. `wait_until("RUNNING")` returns if the state is "PROCESSING" or "DONE").
+- `wait_until()` on a specific state now also returns if a following state is reached (for example, `wait_until("RUNNING")` returns if the state is "PROCESSING" or "DONE").
 - `declare_input_stream()` and `declare_output_stream()` now raise `QmQuaException` when given a type other than the supported numeric types, instead of failing later (Changed from 1.3.0a1).
 - Declaring an input or output stream with an unsupported target now raises a clear `QmQuaException` listing the supported targets (Changed from 1.3.0a1).
 - Fixed a bug where sending a `bool` value to an `int` stream was silently accepted; it now raises `QmQuaException` (QUA treats `bool` as distinct from `int`), while sending `fixed` to a `float` stream remains valid (bug introduced in 1.3.0a1).
@@ -179,11 +200,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - QOP 3.7 - Added keys `min_voltage_limit` and `max_voltage_limit` to the LF-FEM analog output port configuration.
 - Added info-level log when a job is successfully enqueued.
 - Added info-level log when a QM instance is successfully opened.
-- Using an in-place operator on a QUA variable or QUA array cell (e.g. `I += i`) will now return an error instead of causing unwanted behavior. Note that doing `I = I + 1` is not caught and will cause unwanted behavior.
+- Using an in-place operator on a QUA variable or QUA array cell (for example, `I += i`) will now return an error instead of causing unwanted behavior. Note that doing `I = I + 1` is not caught and will cause unwanted behavior.
 
 **Changed**
 
-- Attempting to resume a job in an error state will no longer return an error, but will simply return without doing anything.
+- Attempting to resume a job in an error state will no longer return an error, but will return without doing anything.
 
 **Fixed**
 
@@ -383,7 +404,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Setting `close_other_qm=True` when opening a qm will no longer close **all** qms, it will only close those that are blocking the new qm (Using the same ports). If you wish to close **all** qms, please use `qmm.close_all_qms()` before.
 - After calibration, dc offsets are set only if found LO *and* IF frequencies that match the current element state.
 - QuantumMachinesManager API
-    - `qmm.get_controllers()` - returns also the types of the FEMs they contain.  For QOP2.x (OPX+) it returns single FEM.
+    - `qmm.get_controllers()` - returns also the types of the FEMs they contain. For QOP 2.x (OPX+) it returns single FEM.
     - QOP 3.x (OPX1000) users will get a new object based return when calling `qmm.version()`. For QOP 2.x (OPX+) users the returned object stays the same.
 - QuantumMachine API
     - When closing a QM with `qm.close()`, `None` will be returned instead of `True`.
@@ -515,7 +536,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added the option to receive Octaves with the cluster when opening a QuantumMachinesManager, instead of manually giving their addresses using `OctaveConfig`. This requires QOP 2.4.0 or above.
 - Added `program.to_protobuf(config)` and `program.to_file('my_program.pb', config)` to save a program to memory or to disk.
 - Added `Program.from_protobuf(config)` and `Program.from_file('my_program.pb', config)` to load a serialized program from memory or to disk.
-- Added support for OPX1000 – The config controller seciotn now accepts a controller of type "OPX1000", and the element’s input and output ports can now indicate which FEM is to be used.
+- Added support for OPX1000: the config controller section now accepts a controller of type "OPX1000", and the element’s input and output ports can now indicate which FEM is to be used.
 - `Variable` class is now exported to allow type checking.
 - Connections’ headers are now forwarded to the Octaves.
 - Connections’ headers are now indicating to which device the message belongs to.
@@ -778,7 +799,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Changed**
 
-- set_dc_offset - 2nd input for function was renamed from `input_reference` to `element_input`
+- set_dc_offset - second input for function was renamed from `input_reference` to `element_input`
 - QuantumMachineManager will try to connect to ports 9510 and 80 if the user did not specify a port.
 - set_output_dc_offset_by_element - can now accept a tuple of ports and offsets
 - `signalPolarity` in the timetagging parameters (`outputPulseParameters` in configuration) now accept `Above` and `Below` instead of `Rising` and `Falling`, which better represent it's meaning.

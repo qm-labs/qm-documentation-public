@@ -20,8 +20,8 @@ not requiring access to the hardware.
 To use the simulator, you need to have the `qm-saas` client Python package in your Python environment
 (alongside [qm-qua](../Releases/qm_qua_releases.md)
 and an access token to a cloud service provided by QM.
-The client package is [available on PyPi](https://pypi.org/project/qm-saas/) and can simply be installed via
-pip or any other package manager with access to the PyPi repository.
+The client package is [available on PyPI](https://pypi.org/project/qm-saas/) and can be installed via
+pip or any other package manager with access to the PyPI repository.
 
 ```bash
 pip install -U qm-saas
@@ -99,11 +99,11 @@ old simulator instance objects are not available anymore.
 client.close_all()
 ```
 
-#### Reusing opened Simulator Instances
-The instance object can be reused across multiple simulations by simply reusing the object. 
+#### Reusing Opened Simulator Instances
+The instance object can be reused across multiple simulations by reusing the object.
 This is simple within the same Python interpreter execution, as the object is stored in memory and can be reused.
 However, it is also possible to do so between different Python interpreter executions by serializing and storing the instance object, allowing it to be loaded in subsequent executions.
-This can be particularly useful, as it saves time by allowing multiple simulations to be run in succession from an IDE, e.g., for sweeping a parameter space, by avoiding the need to spawn a new simulator instance for each simulation. 
+This can be particularly useful, as it saves time by allowing multiple simulations to be run in succession from an IDE, for example, when sweeping a parameter space, by avoiding the need to spawn a new simulator instance for each simulation.
 Serialization and saving can be handled by the `pickle` module in Python.
 
 Within the first Python interpreter execution, the instance object can be serialized and stored to a file:
@@ -136,9 +136,9 @@ The saving and loading saves the time that it takes to spawn a new instance in t
 Note that the use of `instance.spawn()` will not create a new instance if there is already an instance opened with the same id.
 Therefore, the command can be used to ensure that an instance is opened in case another Python interpreter has closed it in the meantime, or if it has expired.
 
-### Simulation options
+### Simulation Options
 
-#### Simulation of different QOP versions
+#### Simulation of Different QOP Versions
 
 The QM SaaS supports the simulation of multiple versions of both OPX+ and OPX1000. 
 This is handled by the `QOPVersion` object, which accepts a string in the format `vX_Y_Z`.
@@ -146,10 +146,10 @@ To see all available versions, use `client.versions()`.
 It is also possible to get on the latest QOP version by using `client.latest_version()`.
 
 !!! Note
-    The latest version will be the one with the highest version number, e.g. `v3_8_1` is higher than `v2_6_0`.
+    The latest version will be the one with the highest version number, for example, `v3_8_1` is higher than `v2_6_0`.
     This implies that it will always give the latest OPX1000 version.
 
-e.g.
+For example:
 ```python
 print("Supported versions:")
 for version in client.versions():
@@ -157,7 +157,7 @@ for version in client.versions():
 ```
 
 The `QOPVersion` object is then passed to the `simulator` method when creating an instance.
-e.g. `QOPVersion("v2_6_0")` will give an instance of an OPX+ simulator with QOP version `2.6.0` and `QOPVersion("v3_8_1")` will give an instance of an OPX1000 simulator with QOP version `3.8.1`.
+For example, `QOPVersion("v2_6_0")` will give an instance of an OPX+ simulator with QOP version `2.6.0` and `QOPVersion("v3_8_1")` will give an instance of an OPX1000 simulator with QOP version `3.8.1`.
 
 ```python
 from qm_saas import QOPVersion
@@ -169,11 +169,11 @@ with client.simulator(QOPVersion("v3_8_1")) as instance:
     # Continue as usual with opening a quantum machine and simulation of a qua program
 ```
 
-#### Simulation of different OPX+ hardware configurations
+#### Simulation of Different OPX+ Hardware Configurations
 
 For details about simulating different OPX+ hardware configurations, see the [QOP simulator guide](simulator.md#simulating-multiple-opx-controllers). 
 
-#### Simulation of different OPX1000 hardware configurations
+#### Simulation of Different OPX1000 Hardware Configurations
 
 To simulate an OPX1000 cluster, including multi-chassis clusters, call `qmm.simulate(config, prog, ...)` as usual.
 The simulated cluster is built from the controllers and FEMs defined in the QUA configuration.

@@ -5,7 +5,11 @@
 
 The **OPNIC** (OP-Network Interface Card) connects QM's low-latency data network to classical compute resources based on an industry-standard PCIe interface.
 
-Low latency RDMA communication enables the materialization of state-of-the-art algorithms running on powerful accelerators (CPU/GPU/FPGA) for controlling and reading scalable quantum operations.
+<!-- vale QM.Marketing = NO -->
+
+Low latency RDMA communication enables state-of-the-art algorithms running on accelerators (CPU/GPU/FPGA) to control and read scalable quantum operations.
+
+<!-- vale QM.Marketing = YES -->
 
 **OPNIC** Hybrid Link is part of the **QM Open Acceleration Stack** and supports a comprehensive range of classical‑computing capabilities, spanning high‑level frameworks to low‑level software‑stack tools. It enables the integration of custom classical algorithms and machine‑learning implementations in languages such as C++, CUDA, or Python.
 
@@ -13,7 +17,7 @@ The quantum-classical interconnect architecture is **NVQLink compatible** and in
 
 ## Components
 
-- **Server**: Server hosting the OPNIC, supported GPU and CPU
+- **Server**: Server hosting the OPNIC (requires a supported GPU and CPU)
 - **OPX1000**: Ultra low latency Quantum control and readout controller
 - **OPNIC**: OP Network Interface Card, installed in the server
 
@@ -133,7 +137,7 @@ For both sides (OPX1000 and SERVER) we are required to:
 
     There can be more than one stream using the same packet structure.
 
-### Packet declaration example
+### Packet Declaration Example
 Use {{f("qm.qua.qua_struct")}} to define the packet schema carried by the OPNIC stream.
 Each field must be declared as a `QuaArray[type, size]`, even when the packet contains only one value.
 Inside the QUA program, create packet variables with {{f("qm.qua.declare_struct")}}.
@@ -162,7 +166,7 @@ argument of {{f("qm.qua.receive_from_stream")}}.
     };
     ```
 
-### Stream declaration example
+### Stream Declaration Example
 The preferred QUA API uses {{f("qm.qua.declare_input_stream")}} and {{f("qm.qua.declare_output_stream")}} with the `"opnic"` endpoint.
 The older `declare_external_stream()`, `send_to_external_stream()`, and `receive_from_external_stream()` functions are deprecated aliases.
 
@@ -177,7 +181,7 @@ The older `declare_external_stream()`, `send_to_external_stream()`, and `receive
     using outgoing_stream = qm::OutgoingStream<MyPacket, BUFFER_SIZE, qm::StreamType::CPU>;
     ```
 
-### Stream Initialization example
+### Stream Initialization Example
 
 - QUA Struct:
     ```python
@@ -201,7 +205,7 @@ until it receives the handshake back from the server.
 qm::sync(); // blocking call, will wait for the OPX1000 to initialize the streams and send the handshake
 ```
 
-### Send and Receive packets
+### Send and Receive Packets
 - QUA
     ```python
     send_to_stream(outgoing_stream, outgoing_pkt)

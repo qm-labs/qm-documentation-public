@@ -239,7 +239,7 @@ print(waveform_dict["adc_acquisitions"][0])
 
 #### To visualize the Waveform Report:
 
-The waveform report visualizer is a powerful tool that helps the user to analyze the compiler behavior and design his quantum circuits.
+The waveform report visualizer helps the user analyze the compiler behavior and design quantum circuits.
 It is generated in an *.html file that can be opened in any browser (see the GitHub repo for a concrete example).
 ```python
 waveform_report.create_plot(samples, plot=True, save_path="./")

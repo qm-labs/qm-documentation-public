@@ -1,6 +1,6 @@
 # Real-Time Communication and Feedback
 
-The OPX makes it seamless to pass data between different controllers/FEM (Front End Module in the OPX1000), and to perform feedback based on that information.
+The OPX supports passing data between different controllers/FEM (Front End Module in the OPX1000), and performing feedback based on that information.
 
 ## Variables
 
@@ -26,7 +26,7 @@ The OPX makes it seamless to pass data between different controllers/FEM (Front 
     !!! warning
 
         Broadcast operations (and any feedback variable accessed by a different core than the one that measured it)
-        trigger an **implicit align** of all cores involved. This alignment **cannot be suppressed** — it is a
+        trigger an **implicit align** of all cores involved. This alignment **cannot be suppressed**—it is a
         hardware requirement of the data transfer.
         See [The Implicit Align](timing_in_qua.md#the-implicit-align) for details.
 

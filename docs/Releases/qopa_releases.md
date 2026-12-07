@@ -234,7 +234,7 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 **Added**
 
 - Support for installing the Quantum Operation Platform Firmware (QOPF) package for OPX1000
-  - Added the QOPF package with specialized installation process, for a robust and safe firmware upgrades.
+  - Added the QOPF package with a specialized installation process for safe firmware upgrades.
   - Added safeguard to prevent cluster booting when at least one FEM does not comply with QOPF version 1.1.0.
 - Added BSP compatibility check to all QOP 3.x.x package installation procedures.
 

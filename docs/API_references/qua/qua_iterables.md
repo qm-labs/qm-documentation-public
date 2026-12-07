@@ -5,7 +5,7 @@ search:
 
 # Iterables & Auto-Streaming API
 
-## Import paths
+## Import Paths
 
 ```python
 from qm.qua import declare_with_stream
@@ -19,13 +19,13 @@ from qm.qua.extensions import (
 )
 ```
 
-## Automatic streaming
+## Automatic Streaming
 
 ::: qm.qua.declare_with_stream
     options:
         heading_level: 3
 
-## Iterator helpers
+## Iterator Helpers
 
 ::: qm.qua.extensions.qua_iterators
     options:

@@ -2,11 +2,11 @@
 
 Each analog output port of the OPX is outfitted with a digital filter, which is applied digitally before the analog output.
 This feature allows mitigation of the channel response between the output and the pulse destination.
-Using the output filter, we can attend to the unwanted effects of the different electrical components of the setup, e.g.,
+Using the output filter, we can attend to the unwanted effects of the different electrical components of the setup, for example,
 mixers, amplifiers, bias-tees, etc., and do so without altering our waveforms. Furthermore, multiple waveforms can be
 played continuously with the filter operating on them as a single pulse.
 Once the filter is calibrated, we are free to design pulses without considering the channel setup,
-allowing for a more convenient workflow and seamless transfer of pulses between setups.
+allowing for a more convenient workflow and transfer of pulses between setups.
 
 !!! note "Hardware scope"
 
@@ -33,7 +33,7 @@ In our case, $x[n]$ and $y[n]$ are the waveform and the output of the OPX, respe
 
 !!! Note
 
-    In the field of Digital Signal Processing (DSP), a *tap* is simply a filter coefficient.
+    In the field of Digital Signal Processing (DSP), a *tap* is a filter coefficient.
 
 In the frequency domain, the output/input relation is given by the filter's transfer function.
 
@@ -80,8 +80,8 @@ Where $\tau_\text{hp}$ is the time constant of the filter.
     {{ requirement("QOP", "3.5") }}
     The OPX1000 allows the user to configure an ideal high-pass compensation filter, which is inherently **not** a BIBO filter (Bounded Input, Bounded Output).
     In the general form, this ideal high-pass case is obtained when $A_{dc}=0$.
-    It would lead to an overflow eventually unless the signal is "net-zero" (i.e., the average of the signal is zero).
-    Even slight variations from "net-zero", e.g. due to fixed-point signal manipulation in the Pulse Processor before the exponential filters, can accumulate, and would result in an accumulating error.
+    It would lead to an overflow eventually unless the signal is "net-zero" (that is, the average of the signal is zero).
+    Even slight variations from "net-zero", for example, due to fixed-point signal manipulation in the Pulse Processor before the exponential filters, can accumulate, and would result in an accumulating error.
     In addition, the filter will keep its state between different pulses and or programs, which could lead to a drifting "DC offset".
     It is possible to reset the filter state between programs using the {{f("qm.api.v2.qm_api.QmApi.reset_digital_filters")}} command (see [Resetting Digital Filter State](#resetting-digital-filter-state)).
 
@@ -110,13 +110,13 @@ $$s(t) = \left(e^{-\frac{t}{\tau_{hp}}} + A_2e^{-\frac{t}{\tau_2}} + A_3e^{-\fra
     Due to the nature of the ideal high-pass filter ($A_{dc}=0$, $A_{1}=1$, $\tau_1=\tau_{hp}$), which would diverge for any signal that is not "net-zero", we recommend using it with care. See [High-Pass Compensation Filter](#high-pass-compensation-filter) and [Resetting Digital Filter State](#resetting-digital-filter-state).
     
     In most cases, it is better to set $A_{dc}$ to a small non-zero value, and $A_{1}=1-A_{dc}$, which would lead to a long decay with a time constant of $\frac{\tau_{hp}}{A_{dc}}$.
-    e.g. if $A_{dc}=\frac{\tau_{hp}}{0.5 s}$, the decay time will be 0.5 seconds.
+    For example, if $A_{dc}=\frac{\tau_{hp}}{0.5 s}$, the decay time will be 0.5 seconds.
 
     This filter does not fully compensate the high-pass filter. The voltage error at the output of the high-pass filter is the deviation from net-zero weighted by an exponential decay with the chosen time constant:
     
     $e(t) = \frac{A_{dc}}{\tau_\text{hp}} \cdot \int_{-\infty}^t x(\tilde{t})e^{-A_{dc} \frac{t-\tilde{t}}{\tau_\text{hp}}} \,d\tilde{t}$
 
-## Using The Filters
+## Using the Filters
 
 === "OPX1000"
 
@@ -168,7 +168,7 @@ $$s(t) = \left(e^{-\frac{t}{\tau_{hp}}} + A_2e^{-\frac{t}{\tau_2}} + A_3e^{-\fra
     }
     ```
 
-    To disable a filter, we simply omit it from the configuration or set it to an empty list/None in the following way:
+    To disable a filter, omit it from the configuration or set it to an empty list/None in the following way:
 
     ```python
     'controllers': {
@@ -188,7 +188,7 @@ $$s(t) = \left(e^{-\frac{t}{\tau_{hp}}} + A_2e^{-\frac{t}{\tau_2}} + A_3e^{-\fra
         
     !!! Note
         
-        It is relatively easy to design a filter which will cause the output to exceed the maximum allowed output range of the OPX1000.
+        A filter can easily cause the output to exceed the maximum allowed output range of the OPX1000.
         If the output is outside the allowed range, it is clipped to the nearest allowed value according to its sign.
         We recommended that the absolute gain of the feedforward taps, defined as $\sum_{k=0}^K |b_k|$, will be below $1$.
 
@@ -215,7 +215,7 @@ $$s(t) = \left(e^{-\frac{t}{\tau_{hp}}} + A_2e^{-\frac{t}{\tau_2}} + A_3e^{-\fra
     
     ```
 
-    To disable a filter, we simply omit it from the configuration or set it to an empty list in the following way:
+    To disable a filter, omit it from the configuration or set it to an empty list in the following way:
 
     ```python
     'controllers': {
@@ -272,7 +272,7 @@ $$s(t) = \left(e^{-\frac{t}{\tau_{hp}}} + A_2e^{-\frac{t}{\tau_2}} + A_3e^{-\fra
     }
     ```
 
-    To disable a filter, we simply omit it from the configuration or set it to an empty list in the following way:
+    To disable a filter, omit it from the configuration or set it to an empty list in the following way:
 
     ```python
     'controllers': {
@@ -304,7 +304,7 @@ $$s(t) = \left(e^{-\frac{t}{\tau_{hp}}} + A_2e^{-\frac{t}{\tau_2}} + A_3e^{-\fra
     Additionally, we recommended the following guidelines:
 
      - Set the feedback taps such that the received filter is stable. A simple method to verify this is to check that the roots
-       of the polynomial $p(z) = z^M + \sum_{m=1}^M a_m z^{M-m}$ are inside the unit circle, i.e., have a magnitude of less than $1$.
+       of the polynomial $p(z) = z^M + \sum_{m=1}^M a_m z^{M-m}$ are inside the unit circle, that is, have a magnitude of less than $1$.
      - Set the absolute gain of the feedforward taps, defined to be $\sum_{k=0}^K |b_k|$, to be below $1$.
 
 ## Delay Consequences

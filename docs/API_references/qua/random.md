@@ -3,6 +3,6 @@ search:
   boost: 2.0
 ---
 
-# Random numbers
+# Random Numbers
 
 ::: qm.qua.lib.Random

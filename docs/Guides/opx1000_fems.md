@@ -1,6 +1,6 @@
 # OPX1000 Front End Modules (FEMs)
 
-## QUA & Config changes compared to OPX+
+## QUA & Config Changes Compared to OPX+
 
 Using the OPX1000 requires minimal changes to QUA and the config relative to the OPX+: 
 
@@ -62,8 +62,8 @@ In both modes, the positive end of the range is excluded; see [Waveforms](../Int
 
 The usable output bandwidth depends on the output mode:
 
-* **Direct mode** (1 Vpp): DC – 750 MHz
-* **Amplified mode** (5 Vpp): DC – 330 MHz
+* **Direct mode** (1 Vpp): DC to 750 MHz
+* **Amplified mode** (5 Vpp): DC to 330 MHz
 
 ## Microwave FEM (MW-FEM)
 The MW-FEM module features 8 analog outputs at a quadrature sampling rate of 1 GSa/s, covering **50 MHz to 10.5 GHz**, which are digitally upconverted to
@@ -140,9 +140,9 @@ a `upconverters` field, with up to 2 upconverters per port:
 !!! Note
     The settable frequency range per band is:
 
-    * Band 1: 0 – 5.5 GHz
-    * Band 2: 4.5 – 7.5 GHz
-    * Band 3: 6.5 – 11 GHz
+    * Band 1: 0 to 5.5 GHz
+    * Band 2: 4.5 to 7.5 GHz
+    * Band 3: 6.5 to 11 GHz
 
     Values outside the band's specified range (see [Bands](#bands) above) will not meet the performance specification.
 
@@ -165,7 +165,7 @@ Starting from {{ requirement("QOP","3.7") }}, MW-FEM analog inputs also support 
     In `auto` mode, the ADC trace includes a short 5 MHz ringing transient. This is only an artifact on the ADC trace and not an output signal from the MW-FEM.
 
 !!! Note
-    The IQ demodulation math for MW-FEM — including dual demodulation and the Q-sign convention — follows the same principles as for OPX+ with IQ mixers. See [Demodulation and Measurement](demod.md) for details.
+    The IQ demodulation math for MW-FEM—including dual demodulation and the Q-sign convention—follows the same principles as for OPX+ with IQ mixers. See [Demodulation and Measurement](demod.md) for details.
 
 ### Optimized Readout
 
@@ -232,8 +232,8 @@ As a result, a waveform's voltage shape is identical between the LF-FEM, the MW-
     If this approach drives `full_scale_power_dbm` below 1 dBm, consider adding external room-temperature
     attenuators instead of further reducing the full-scale power, so the DAC stays within its optimal operating range.
 
-    When a single output port carries multiple frequencies — whether from multiple upconverters, multiple
-    intermediate-frequency oscillators within a single upconverter, or both — the rule of thumb becomes:
+    When a single output port carries multiple frequencies—whether from multiple upconverters, multiple
+    intermediate-frequency oscillators within a single upconverter, or both—the rule of thumb becomes:
     maximize the **sum** of the waveform amplitudes across all frequencies on that port while minimizing
     `full_scale_power_dbm`.
 

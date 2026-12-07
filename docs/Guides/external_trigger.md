@@ -34,7 +34,7 @@ The pulse 'wait_pulse' will be played continuously until the arrival of the trig
 
 ## Triggering Multiple Elements
 
-When we want to trigger multiple elements in the same controller, (i.e., same trigger signal), we can simply write multiple
+When we want to trigger multiple elements in the same controller, that is, with the same trigger signal, we can write multiple
 {{f("qm.qua.wait_for_trigger")}} commands. For example:
 
 ```python
@@ -67,7 +67,7 @@ The program will be paused at this point until the trigger signal arrives.
 ## Trigger in Multiple OPX's
 
 In a system with $N$ OPX's, there are essentially $N$ trigger ports that can accommodate $N$ separate trigger signals.
-However, each trigger signal can only trigger elements that are configured in the same OPX, i.e., where the elements have their inputs.
+However, each trigger signal can only trigger elements configured in the same OPX, that is, elements whose inputs are connected to that OPX.
 If we want a trigger signal to trigger elements in multiple controllers we can either use the align method.
 Alternatively, a digital output of one OPX can be used to trigger another OPX by directly connecting it to the other's trigger port.
 

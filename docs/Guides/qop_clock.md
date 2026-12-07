@@ -13,7 +13,7 @@ When we want to synchronize two or more OPX modules to one clock or use a clock 
     The main OPX1000 can either use its own internal clock, or it can receieve an external clock.
     Setting the clock to be internal or external is done through the QM-APP exclusively on the cluster level.
 
-    A single OPX1000 can distribute the clock to up to four other systems. For clusters larger than five systems, the OPX1000 chassis must be connected in a tree topology — see the [Connectivity Scheme](../Hardware/OPX1000_installation.md#connectivity-scheme) in the OPX1000 installation guide for the connection details and diagrams.
+    A single OPX1000 can distribute the clock to up to four other systems. For clusters larger than five systems, the OPX1000 chassis must be connected in a tree topology—see the [Connectivity Scheme](../Hardware/OPX1000_installation.md#connectivity-scheme) in the OPX1000 installation guide for the connection details and diagrams.
     
     If octaves are present in the cluster, connect their clock inputs to any OPX1000's clock outputs. If all OPX1000es' clock outputs have been used, and there are still unconnected Octaves, 
     then connect the Octave's clock input to other Octave's clock outputs.
@@ -178,7 +178,7 @@ When we want to synchronize two or more OPX modules to one clock or use a clock 
     {{ read_csv('docs/Guides/assets/ExternalClkCharOPTout.csv') | add_indentation(spaces=4) }}
 
 !!! Note
-    **Min** is the minimum input level. **Recommended Min** is the threshold for best phase noise performance — operating between Min and Recommended Min is functional but might result in degraded phase noise. **Max** is the absolute maximum rating.
+    **Min** is the minimum input level. **Recommended Min** is the threshold for best phase noise performance—operating between Min and Recommended Min is functional but might result in degraded phase noise. **Max** is the absolute maximum rating.
 
 ## Clock Configuration
 
@@ -250,11 +250,11 @@ When we want to synchronize two or more OPX modules to one clock or use a clock 
     !!! Note
         Changing clock frequency will result in a system reboot
 
-## Switch between external clock sources on OPX1000
+## Switch Between External Clock Sources on OPX1000
 
 This guide describes the recommended procedure for changing your OPX1000 cluster from one external clock source to another (for example, from a 2 GHz external clock to a 10 MHz external clock). When switching, make sure the physical cable is connected to the same clock input port specified in the admin panel.
 
-### Option 1 — Safer
+### Option 1: Safer
 This method uses the internal clock as an intermediate step and involves two restarts.
 
 1. In the admin panel, change the clock configuration to Internal and click Apply.
@@ -265,7 +265,7 @@ This method uses the internal clock as an intermediate step and involves two res
 3. In the admin panel, select the new External clock configuration and click Apply.
 (The cluster will restart again and boot with the new external clock settings.)
 
-### Option 2 — Faster (Time-sensitive)
+### Option 2: Faster (Time-Sensitive)
 This method completes the switch in a single restart cycle but requires you to act within a defined time window.
 
 1. In the admin panel, select the new external clock configuration and click Apply.
@@ -276,4 +276,4 @@ This method completes the switch in a single restart cycle but requires you to a
 
 3. The cluster will detect the new clock signal and complete the boot with the updated settings.
 
-4. If the timing window is missed: The cluster may fail to boot. Perform a software restart from the admin panel to recover the cluster to a healthy state.
+4. If the timing window is missed, the cluster may fail to boot. Perform a software restart from the admin panel to recover the cluster to a healthy state.

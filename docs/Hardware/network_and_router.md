@@ -35,6 +35,7 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
    
     1. Determine the IP requirements of your network, and set the devices' IPs accordingly. Contact QM support for assistance with changing IP addresses.
        If a static IP is required, it must be provided by the institution's IT department.
+       Do not assign a static IP in the link-local range `169.254.0.0/16`. This range is reserved for automatic self-assignment. If an OPX1000 has a static IP in this range, the Admin Panel may still be reachable, but other operations, such as connecting from Python and running programs, fail. See [Recovering Access via a Link-Local Address](#recovering-access-via-a-link-local-address).
        Note that this frequently requires whitelisting the MAC addresses of all QM devices in advance.
    
     Accessing the Admin Panel and connecting to the cluster using Python can be done in the following way:  
@@ -112,9 +113,9 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
       2. Connect the other ports to the PC and QM devices.  
     
     !!! Note
-        If your PC is connected to another network (e.g., for internet) with a proxy server, this may result in conflicts and may require excluding the QM router network (192.168.88.xxx) from the proxy. 
+        If your PC is connected to another network (for example, for internet access) with a proxy server, this may result in conflicts and may require excluding the QM router network (192.168.88.xxx) from the proxy. 
         To accomplish this, you can follow [this guide](network_and_router.md#proxy-settings) and ask for assistance from the institution's IT personnel.
-        It is recommended to set all QM devices (e.g., OPXes and Octaves) to static IP addresses.  
+        It is recommended to set all QM devices (for example, OPXes and Octaves) to static IP addresses. Do not use the link-local range `169.254.0.0/16` for these addresses.  
 
     Accessing the Admin Panel and connecting to the cluster using Python can be done in the following way:  
 
@@ -136,7 +137,7 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
 If an OPX1000 is set to DHCP but no DHCP server responds, the device falls back to a **link-local** address in the `169.254.0.0/16` range. This lets you regain access to the device without performing a factory reset.
 
 !!! Note
-    Link-local access is intended for **recovery and management access only**. You can reach the Admin Panel through a web browser over the link-local address, but full system functionality is not guaranteed. After regaining access, restore a valid IP address for normal operation.
+    Link-local access is intended for **recovery and management access only**. You can reach the Admin Panel through a web browser over the link-local address, but full system functionality is not guaranteed. After regaining access, restore a valid IP address for normal operation. Do not set the device's primary static IP to a `169.254.x.x` address.
 
 To connect to an OPX1000 over its link-local address:
 
@@ -151,11 +152,11 @@ To connect to an OPX1000 over its link-local address:
 !!! Note
     From QOPA 2.1.0, the DHCP-failure link-local fallback can be turned off, for environments where a link-local address is not desired.
 
-### Recovery IP (configurable secondary static address)
+### Recovery IP (Configurable Secondary Static Address)
 
 {{ requirement("OPX1000", 3) }} {{ requirement("QOPA", "2.1.0") }}
 
-Starting from QOPA 2.1.0, the OPX1000 can keep a permanent **secondary static IP** in the `169.254.0.0/16` link-local range, in addition to its primary IP (DHCP or static). This is called **Recovery IP** in the Admin Panel — like the link-local fallback above, it's intended for recovery and management access only, not normal use — and provides a known, always-available recovery address, so you no longer need to discover a self-assigned link-local address as described above, even when the primary IP is a static address rather than a failed DHCP lease.
+Starting from QOPA 2.1.0, the OPX1000 can keep a permanent **secondary static IP** in the `169.254.0.0/16` link-local range, in addition to its primary IP (DHCP or static). This is called **Recovery IP** in the Admin Panel—like the link-local fallback above, it's intended for recovery and management access only, not normal use—and provides a known, always-available recovery address, so you no longer need to discover a self-assigned link-local address as described above, even when the primary IP is a static address rather than a failed DHCP lease.
 
 Starting from {{ requirement("BSP", "1.4.0") }}, Recovery IP is enabled by default, and its default octets are derived automatically from the device's MAC address (see below). On earlier BSP versions, Recovery IP must be enabled and configured manually, with no MAC-derived default.
 
@@ -163,7 +164,7 @@ The secondary address is configurable:
 
 - The first two octets are fixed at `169.254`. The **third and fourth octets** can be changed.
 - The **netmask** is configurable; the default is `255.255.0.0` (a `/16`), with the first two octets fixed at `255.255`.
-- {{ requirement("BSP", "1.4.0") }} The default third and fourth octets are derived deterministically from the **5th and 6th bytes** of the interface MAC address (converted from hexadecimal to decimal), so they are predictable per device while minimizing address collisions when multiple OPX1000 devices share a network. If a resulting octet would be a reserved link-local value (`0`, `1`, or `255`), it is incremented by 4, wrapping within the octet range — so `0` becomes `4`, `1` becomes `5`, and `255` becomes `3`.
+- {{ requirement("BSP", "1.4.0") }} The default third and fourth octets are derived deterministically from the **fifth and sixth bytes** of the interface MAC address (converted from hexadecimal to decimal), so they are predictable per device while minimizing address collisions when multiple OPX1000 devices share a network. If a resulting octet would be a reserved link-local value (`0`, `1`, or `255`), it is incremented by 4, wrapping within the octet range—so `0` becomes `4`, `1` becomes `5`, and `255` becomes `3`.
 
 For example, an OPX1000 with the MAC address `fa:00:e7:01:04:a0` is assigned the default secondary static IP `169.254.4.160` (`0x04` → `4`, `0xa0` → `160`). A MAC ending in `00:01` instead yields `169.254.4.5`, because the reserved values `0` and `1` are each incremented by 4.
 
@@ -175,9 +176,9 @@ This applies to both the 1 GbE and the 100 GbE interfaces.
 !!! Note
     Recovery IP can be turned off independently of the link-local fallback, for example, in enterprise networks that do not permit a device to hold more than one IP address.
 
-## Configuring the QM router
+## Configuring the QM Router
 
-This section applies to the QM router only, which is shipped pre-configured with the default password, IP address and network described below.
+This section applies to the QM router only, which is shipped pre-configured with the default password, IP address, and network described below.
 It does not apply to a router provided by the customer, which must be configured according to the vendor's own instructions.
 
 ??? Router password
@@ -246,7 +247,7 @@ This guide provides instructions for configuring the proxy settings on the PC, b
 These settings ensure uninterrupted communication with the OPX for both HTTP (Admin Panel) and gRPC protocols (Python job execution).
 
 !!! Note
-    All of the values that are written below (e.g. `192.168.88`, `192.168.88.0/24`) are for the default MikroTik network, as appears in [Option D](#possible-network-configurations).
+    All of the values that are written below (for example, `192.168.88`, `192.168.88.0/24`) are for the default MikroTik network, as appears in [Option D](#possible-network-configurations).
     Please adjust these values according to your network configuration.
 
 ---
@@ -264,7 +265,7 @@ These settings ensure uninterrupted communication with the OPX for both HTTP (Ad
         - Click **OK**.
         - [![Proxy settings](assets/proxy_http_windows.png)](assets/proxy_http_windows.png)
     
-    ### Job Execution Through Python
+    ### Job Execution through Python
     
     1. Open the Start menu, search for **Environment Variables**, and click **Edit the system environment variables**.
     2. Click on  **Environment Variables**:
@@ -275,7 +276,7 @@ These settings ensure uninterrupted communication with the OPX for both HTTP (Ad
     
     ### Command Line Tools (Advanced Usage)
     
-    For connecting with a terminal (e.g., PowerShell, CMD), set environment variables temporarily for the session:
+    For connecting with a terminal (for example, PowerShell, CMD), set environment variables temporarily for the session:
     
     ```powershell
     $env:NO_PROXY = "192.168.88.0/24"
@@ -287,15 +288,15 @@ These settings ensure uninterrupted communication with the OPX for both HTTP (Ad
     ### Browser Access to the Admin Panel
     
     1. Open **System Preferences > Network**.
-    2. Select the active network interface (e.g., Wi-Fi or Ethernet) and click **Advanced**.
+    2. Select the active network interface (for example, Wi-Fi or Ethernet) and click **Advanced**.
     3. Go to the **Proxies** tab.
     4. If a proxy is enabled:
         - Uncheck the **Use Passive FTP Mode (PASV)** box.
-        - Add your system’s LAN addresses to the **Bypass proxy settings for these Hosts & Domains** field (e.g., `192.168.88.*` or `192.168.88.0/24`).
+        - Add your system’s LAN addresses to the **Bypass proxy settings for these Hosts & Domains** field (for example, `192.168.88.*` or `192.168.88.0/24`).
     
-    ### Job Execution Through Python
+    ### Job Execution through Python
     
-    1. Open the Terminal and edit the shell configuration file (e.g., `.zshrc` or `.bash_profile`).
+    1. Open the Terminal and edit the shell configuration file (for example, `.zshrc` or `.bash_profile`).
     2. Add the following lines:
     
         ```bash
@@ -315,11 +316,11 @@ These settings ensure uninterrupted communication with the OPX for both HTTP (Ad
         - **GNOME**: Open **Settings > Network > Network Proxy**.
         - **KDE**: Open **System Settings > Network Settings > Proxy**.
     2. Set the **Proxy Method** to **Manual** if a proxy is enabled.
-    3. Add your system’s LAN addresses to the **Ignore Hosts** or **No Proxy for** field (e.g., `192.168.88.*` or `192.168.88.0/24`).
+    3. Add your system’s LAN addresses to the **Ignore Hosts** or **No Proxy for** field (for example, `192.168.88.*` or `192.168.88.0/24`).
 
-    ### Job Execution Through Python
+    ### Job Execution through Python
     
-    1. Open a terminal and edit the shell configuration file (e.g., `~/.bashrc`, `~/.bash_profile`, or `/etc/environment` for system-wide settings).
+    1. Open a terminal and edit the shell configuration file (for example, `~/.bashrc`, `~/.bash_profile`, or `/etc/environment` for system-wide settings).
     2. Add the following lines:
 
         ```bash
@@ -337,4 +338,4 @@ These settings ensure uninterrupted communication with the OPX for both HTTP (Ad
     It is also possible to set `no_grpc_proxy` in case Python (gRPC) related issues persist; when both are defined, `no_grpc_proxy` takes precedence for Python-based gRPC clients.
     
 !!! Note
-    It is also possible to force the python client to ignore the proxy set by the environment variables by setting the `async_trust_env` parameter of the `QuantumMachinesManager` to `False`.
+    It is also possible to force the Python client to ignore the proxy set by the environment variables by setting the `async_trust_env` parameter of the `QuantumMachinesManager` to `False`.

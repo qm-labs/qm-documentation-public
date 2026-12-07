@@ -60,7 +60,7 @@ rotates the Bloch vector of the qubit at a rate $A$ around the axis which is on 
   <figcaption>Qubit rotation</figcaption>
 </figure>
 
-If the parameters $A(t)$ and $\phi(t)$ are varied slowly compared to $\omega_Q$, then this still holds at each point in time. Thus, if a pulse is sent (i.e. a signal that is finite in time) to the qubit of the form
+If the parameters $A(t)$ and $\phi(t)$ are varied slowly compared to $\omega_Q$, then this still holds at each point in time. Thus, if a pulse is sent (that is, a signal that is finite in time) to the qubit of the form
 
 $$
 s(t) = A(t) \cos(\omega_Q t + \phi)
@@ -74,11 +74,11 @@ $$
 
 Here $t_0$ is the time at which the pulse starts and $\tau$ is the duration of the pulse.
 
-In a typical Power Rabi Oscillations experiment, the shape and duration of the pulse $A(t)$ are fixed (e.g. a 20-nanosecond gaussian pulse) and only its amplitude is varied in order to get different rotation angles θ.
+In a typical Power Rabi Oscillations experiment, the shape and duration of the pulse $A(t)$ are fixed (for example, a 20-nanosecond gaussian pulse) and only its amplitude is varied in order to get different rotation angles θ.
 The experiment is performed by repeating the following basic sequence:
 
 1. Initialize the qubit to the ground state $\left|0\right>$.
-2. Apply a pulse with amplitude $a$ (e.g. $A(t)$ is a gaussian shaped pulse with peak amplitude $a$), which rotates the qubit by $\theta_a$ so that the qubit is in the state
+2. Apply a pulse with amplitude $a$ (for example, $A(t)$ is a gaussian shaped pulse with peak amplitude $a$), which rotates the qubit by $\theta_a$ so that the qubit is in the state
 
 $$
 \cos(\theta_a)\left| 0\right> + \sin(\theta_a)e^{i\phi}\left| 1\right>
@@ -86,7 +86,7 @@ $$
 
 3. Apply a resonant pulse to the readout resonator, and from the phase of the reflected pulse, deduce the state of the qubit.
 
-This basic sequence is repeated in the program for a varying of amplitudes $a$, where for each amplitude, it is repeated N times (i.e. N identical basic sequences with the same a).
+This basic sequence is repeated in the program for a varying of amplitudes $a$, where for each amplitude, it is repeated N times (that is, N identical basic sequences with the same a).
 N identical measurements are required because of quantum mechanical state collapsing.
 The outcome of each measurement is either 0 (qubit state $\left|0\right>$) or 1 (qubit state $\left|1\right>$), even if before the measurement the qubit was in a superposition of states.
 However, it can be shown that the averaged (over N identical sequences) transition probability $P_{\left|1\right>}(a)$ is equal to $\sin^2(\theta_a)$.
@@ -99,11 +99,11 @@ The results of the whole experiment can be summarized by plotting $P_{\left|1\ri
 </figure>
 
 We can use this to calibrate any single qubit rotation gate that rotates the qubit by an angle θ, around a rotation axis that is on the x-y plane and is rotated with an angle ϕ from the x-axis.
-Such a gate is denoted by $R_{\phi}(\theta)$. In fact, one of the typical goals of the Power Rabi Oscillations experiment is to calibrate the amplitude of a given pulse so that it performs a π-rotation (X-gate) or a π/2-rotation. However, ϕ cannot be determined from the Rabi oscillations and more complicated protocols have to be implemented (e.g. tomography).
+Such a gate is denoted by $R_{\phi}(\theta)$. In fact, one of the typical goals of the Power Rabi Oscillations experiment is to calibrate the amplitude of a given pulse so that it performs a π-rotation (X-gate) or a π/2-rotation. However, ϕ cannot be determined from the Rabi oscillations and more complicated protocols have to be implemented (for example, tomography).
 
 ## Implementation
 
-We now describe the implementation of the experiment from the software side, after having set up and characterized the system.
+After the system is set up and characterized, this section describes the implementation of the experiment from the software side.
 
 As explained earlier, the programming is done in Python using QM's package.
 However, it is crucial to keep in mind that in our case, Python is used as a "host" programming language in which we embed the QOP programming constructs.
@@ -123,7 +123,7 @@ The experiment is implemented on the QOP as follows:
 
 The configuration is a description of the physical elements present in our experimental setup and their properties, as well as the connectivity between the elements and the OPXs.
 
-The physical elements that are connected to the OPXs are denoted in the configuration as elements, which are discrete entities such as qubits, readout resonators, flux lines, gate electrodes, etc. Each of these has inputs and in some cases outputs, connected to the OPXs. The properties of the elements and their connectivity to the OPXs are used by the QOP to interpret and execute QUA programs correctly (e.g. a pulse played to a certain qubit is modulated by the OPX with the intermediate frequency defined for this element).
+The physical elements that are connected to the OPXs are denoted in the configuration as elements, which are discrete entities such as qubits, readout resonators, flux lines, gate electrodes, etc. Each of these has inputs and in some cases outputs, connected to the OPXs. The properties of the elements and their connectivity to the OPXs are used by the QOP to interpret and execute QUA programs correctly (for example, a pulse played to a certain qubit is modulated by the OPX with the intermediate frequency defined for this element).
 
 The pulses applied to the elements are also specified in the configuration, where each pulse is defined as a collection of temporal waveforms. For example, a pulse to an element with two analog inputs and one digital input will specify the two waveforms applied to the analog inputs of the element and the digital pulse applied to its digital input.
 
@@ -334,7 +334,7 @@ qm = qmm.open_qm(config)  # opens a quantum machine with the specified configura
 
 ### Writing the Program
 
-After having defined the configuration, write the QUA program. Here we show the power Rabi program, which is intuitive, while in the next section we describe in great detail the language, and list its commands:
+After defining the configuration, write the QUA program. Here we show the power Rabi program, while in the next section we describe the language in greater detail and list its commands:
 
 ```python
 with program() as powerRabiProg :
@@ -406,6 +406,6 @@ Read more on results fetching in the [stream processing guide](../Guides/stream_
     I = res_handles.get('I').fetch_all()  # will hold the results so far for I
     ```
 
-## Further examples
+## Further Examples
 
 You can find many more hands-on examples and tutorials in our [github library](https://github.com/qua-platform/qua-libs).

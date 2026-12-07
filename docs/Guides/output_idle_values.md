@@ -2,14 +2,14 @@
 
 When a Quantum Machine (QM) is open, the hardware holds defined *idle values* on its output channels between jobs.
 Understanding what these idle values are, when they apply, and how they interact with runtime changes is important for
-controlling DC biases (e.g. flux lines) and digital markers reliably across a multi-job workflow.
+controlling DC biases (for example, flux lines) and digital markers reliably across a multi-job workflow.
 
 ## What Are Idle Values?
 
 Idle values are the hardware state the QM enforces on output channels **between jobs**:
 
-- **Analog outputs** — the DC offset (volts) defined in the controller config under `analog_outputs[n]['offset']`.
-- **Digital outputs** — the polarity state set by the `'inverted'` flag in `digital_outputs[n]`. When `inverted: True`, the digital output holds **HIGH** between jobs (see [Inverted Digital Marker](features.md#inverted-digital-marker)).
+- **Analog outputs**: the DC offset (volts) defined in the controller config under `analog_outputs[n]['offset']`.
+- **Digital outputs**: the polarity state set by the `'inverted'` flag in `digital_outputs[n]`. When `inverted: True`, the digital output holds **HIGH** between jobs (see [Inverted Digital Marker](features.md#inverted-digital-marker)).
 
 === "OPX1000"
 
@@ -30,9 +30,9 @@ Idle values are the hardware state the QM enforces on output channels **between 
 
     Any of the following changes the *current* hardware value during a job, but **does not update the idle value**:
 
-    - `set_dc_offset(element, input, offset)` — called from inside a QUA program.
-    - `job.set_output_dc_offset_by_element(element, input, offset)` — called via the Job API.
-    - A controller config passed alongside a job at submission time (e.g. `qm.execute(prog, controller_config=...)`): the offset in that config applies **only for that job**.
+    - `set_dc_offset(element, input, offset)`—called from inside a QUA program.
+    - `job.set_output_dc_offset_by_element(element, input, offset)`—called via the Job API.
+    - A controller config passed alongside a job at submission time (for example, `qm.execute(prog, controller_config=...)`): the offset in that config applies **only for that job**.
 
     When the job ends the hardware reverts to the idle value that was in effect before the job started.
 
@@ -86,7 +86,7 @@ Idle values are the hardware state the QM enforces on output channels **between 
 
 **When a job finishes, is the DC offset on the channel maintained?**
 
-Yes — on the OPX1000 ({{ requirement("QOP","3.5") }}) the channel reverts to its idle value, which is the offset defined in the controller config (or last set via `qm.update_config()`).
+Yes. On the OPX1000 ({{ requirement("QOP","3.5") }}) the channel reverts to its idle value, which is the offset defined in the controller config (or last set via `qm.update_config()`).
 On the OPX+ the offset set via `qm.set_output_dc_offset_by_element()` persists between jobs.
 
 **What happens to the DC offset when the QM is closed?**
@@ -95,7 +95,7 @@ By default, closing the QM resets hardware DC offsets to zero (both OPX1000 and 
 
 **I used `job.set_output_dc_offset_by_element()` during a job. Which offset will be present after the job ends?**
 
-The original idle value (from the controller config, or from the last `qm.update_config()` call) — not the value you set during the job.
+The original idle value (from the controller config, or from the last `qm.update_config()` call), not the value you set during the job.
 This API is OPX1000/QOP 3.x only.
 
 **How do I permanently change the DC offset without re-opening the QM?**

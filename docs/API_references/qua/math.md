@@ -3,6 +3,6 @@ search:
   boost: 2.0
 ---
 
-# Math functions
+# Math Functions
 
 ::: qm.qua.lib.Math

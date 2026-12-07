@@ -9,7 +9,7 @@ Writing QUA programs around sweeps usually means the same boilerplate every time
 
 The iterables and auto-streaming APIs replace those pieces. An iterable describes a sweep axis in one expression. {{f("qm.qua.declare_with_stream")}} ties a QUA variable to a stream and handles the save, the buffer, and (if you ask) the average automatically.
 
-## At a glance
+## At a Glance
 
 The same experiment, written both ways:
 
@@ -64,7 +64,7 @@ The same experiment, written both ways:
                 )
     ```
 
-## Why this is simpler
+## Why This Is Simpler
 
 Both programs run the same experiment. The auto-streaming version is shorter, but the bigger win is how it reads.
 
@@ -77,13 +77,13 @@ Concretely, the auto-streaming version drops:
 - The manual loop variable declarations
 - The stream declarations and `save()` calls
 - The whole `stream_processing()` block
-- The `N_freq = len(range(...))` axis-size computation, which is easy to get out of sync with the loop bounds
+- The `N_freq = len(range(...))` axis-size computation, which can drift out of sync with the loop bounds
 
 Instead you write one named iterable per sweep and one `declare_with_stream` per output.
 
 The trade-off is flexibility. Auto-streaming assumes the result layout matches the loop layout. For anything outside that pattern (arithmetic between streams, histograms, non-aligned zips), you drop back to manual {{f("qm.qua.stream_processing")}}.
 
-## When to use this
+## When to Use This
 
 Use these APIs when the result layout follows the loop structure. Common cases: measurements inside `frequency × shots`, parameter sweeps with averaged repetitions, multi-element scans.
 
@@ -153,9 +153,9 @@ for element in PythonIterable("element", ["q1", "q2"]):
     play("x180", element)
 ```
 
-## Combining iterables
+## Combining Iterables
 
-### `QuaProduct`: nested loops in a flat list
+### `QuaProduct`: Nested Loops in a Flat List
 
 {{f("qm.qua.extensions.qua_iterators.QuaProduct")}} expands a list of iterables into nested loops, similar to Python's `itertools.product`. List order is loop nesting order: the first iterable becomes the outermost loop. Reordering the list changes the nesting and the auto-buffer axis order without rewriting nested `for` blocks.
 
@@ -172,7 +172,7 @@ for args in QuaProduct(
 
 This keeps the body flat and lets you reorder sweeps by editing the list.
 
-### `QuaZip`: aligned iteration
+### `QuaZip`: Aligned Iteration
 
 {{f("qm.qua.extensions.qua_iterators.QuaZip")}} combines iterables position-by-position. All iterables in a single zip must be of the same kind:
 
@@ -211,7 +211,7 @@ for args in QuaProduct(
     wait(args.drive.tau)
 ```
 
-## Auto-streaming with `declare_with_stream`
+## Auto-Streaming with `declare_with_stream`
 
 {{f("qm.qua.declare_with_stream")}} creates a QUA variable and attaches the matching save logic in a single call. Any value written into that variable (assignments, loop updates, measurement outputs) is saved automatically to the named stream.
 
@@ -277,6 +277,6 @@ with program() as prog:
 !!! Note
     `average_axes` can only reference QUA loop names, and averaged axes must be outermost in the loop nesting order. Once a non-averaged QUA axis is kept, later inner QUA axes cannot be averaged.
 
-### Stream names inside Python iterables
+### Stream Names Inside Python Iterables
 
 When `declare_with_stream` runs with `auto_buffer=True` inside a Python iterable, the Python iteration index is appended to the stream name. A stream named `I` inside `PythonIterable("element", ["q1", "q2"])` produces two result handles, `I_0` and `I_1`. Each Python-side position gets its own handle, and the raw value (which might be a non-numeric label like `"q1"`) does not end up in the result name.

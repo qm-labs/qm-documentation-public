@@ -12,7 +12,7 @@ programs written in [NVIDIA CUDA-Q](https://developer.nvidia.com/cuda-q) on a
 OPX1000 controller. It implements Quantum Machines' side of
 [NVIDIA NVQLink](https://www.nvidia.com/en-us/solutions/quantum-computing/nvqlink/), the
 open architecture for real-time orchestration between quantum and classical
-computing resources — see the
+computing resources—see the
 [Quantum Machines NVQLink integration announcement](https://www.quantum-machines.co/press-release/quantum-machines-announces-nvidia-nvqlink-integration-extending-real-time-quantum-classical-computing-solution/)
 for background on the partnership.
 
@@ -41,10 +41,10 @@ link.](assets/nvqlink_cudaq_flow.svg)
 
 !!! Note "Relation to the OPNIC Hybrid Link"
     QM Backend's CUDA-Q path (publish config → submit program → transpile → run) does
-    **not** go through the OPNIC link — `cudaq-frontend` talks directly to the
+    **not** go through the OPNIC link—`cudaq-frontend` talks directly to the
     OPX1000 controller. The OPNIC link is exercised at runtime when a kernel
     uses `cudaq::device_call` to invoke classical compute on the accelerator
-    server — see [Device Call](#device-call) below and the
+    server—see [Device Call](#device-call) below and the
     [OPNIC Hybrid Link Guide](OPNIC_Guide.md).
 
 ## Roles
@@ -97,7 +97,7 @@ instructions that come with the deployment package.
 
 ## Usage
 
-### Create and publish config (calibrator)
+### Create and Publish Config (Calibrator)
 
 Run from the **calibrator machine**, which needs `quam` and
 `quam_config_generator` installed. Publishing pushes a QUAM
@@ -110,7 +110,7 @@ supply the gate macros) to fully automated.
     [QuAM documentation](https://qua-platform.github.io/quam/) on macros). Use the
     **`HLSWQuam`** class as your machine's root (or mirror its structure) so it
     serializes/loads the way `config-server` and `ir-transpiler` expect, then push it
-    **as-is** — no gate injection, so you control exactly which gate each qubit/pair
+    **as-is**—no gate injection, so you control exactly which gate each qubit/pair
     implements:
 
     ```python
@@ -126,7 +126,7 @@ supply the gate macros) to fully automated.
 ??? "2. From an existing QUAM state, injecting default gates"
 
     `generate_and_push` reads a **QUAM root** and adds the **default gate
-    implementations to every active qubit and pair** — no hand-authored macros
+    implementations to every active qubit and pair**—no hand-authored macros
     needed (the simplest path):
 
     ```python
@@ -137,7 +137,7 @@ supply the gate macros) to fully automated.
     ```
 
     `quam_config_generator` also ships a **CLI** wrapping this same path (generate +
-    push from a QUAM root, no code) — the `qm-config-push` console script:
+    push from a QUAM root, no code)—the `qm-config-push` console script:
 
     ```bash
     qm-config-push --quam-root /path/to/QUAM_ROOT --store-url http://<host>:8050 --profile default
@@ -145,7 +145,7 @@ supply the gate macros) to fully automated.
     # --watch keeps it running, re-pushing on every source-file change (see method 3)
     ```
 
-    **Expected QUAM-root structure** — one **profile** per device (e.g. `default`):
+    **Expected QUAM-root structure**—one **profile** per device (for example, `default`):
 
     ```
     <quam_root>/
@@ -159,25 +159,25 @@ supply the gate macros) to fully automated.
         └── <your_pkg>/…            # importable package with your custom QuAM classes
     ```
 
-    - **`config/<profile>/state.json` (+ `wiring.json`)** — your device's QuAM state.
+    - **`config/<profile>/state.json` (+ `wiring.json`)**—your device's QuAM state.
       Its top-level `"__class__"` names your custom QuAM **root class**, which
       subclasses `quam.core.QuamRoot` and declares `active_qubit_names` /
-      `active_qubit_pair_names` — the qubits/pairs the default gates are applied to.
-    - **`quam_classes/<profile>/<your_pkg>/`** — an importable package providing that
+      `active_qubit_pair_names`—the qubits/pairs the default gates are applied to.
+    - **`quam_classes/<profile>/<your_pkg>/`**—an importable package providing that
       root class + any custom components the state references. `generate_and_push` adds
       it to the import path for you (from `<quam_root>/quam_classes`, overridable via
       `QUAM_CLASSES`).
-    - **`gates/<profile>/*.py`** — the default gate macros: each a subclass of
+    - **`gates/<profile>/*.py`**—the default gate macros: each a subclass of
       `SingleQubitGate` / `TwoQubitGate` (from `quam_config_generator.gates.gate_base`)
       with a `name` and an `apply()` that emits QUA.
 
 ??? "3. Watch & auto-push on change (`watch_generate_and_push`)"
 
-    Same as (2) — **same QUAM-root structure** — but it **keeps the server in sync
+    Same as (2)—**same QUAM-root structure**—but it **keeps the server in sync
     while you work**: it pushes once on start, then polls the profile's `config/` +
     `gates/` dirs every `poll_interval` seconds (default 60) and re-runs
     `generate_and_push` whenever a source file changes. It runs on a background
-    daemon thread and returns a `ConfigWatcher` — call `.stop()` to end it.
+    daemon thread and returns a `ConfigWatcher`—call `.stop()` to end it.
 
     ```python
     from quam_config_generator import watch_generate_and_push
@@ -199,26 +199,26 @@ curl -o /dev/null -w "%{http_code}\n" \
      "http://<host>:8050/quam/config_and_gates?profile=default"   # -> 200 (what ir-gw fetches)
 ```
 
-### Generate and run classical kernels (accelerator server)
+### Generate and Run Classical Kernels (Accelerator Server)
 
 **This only applies if you intend to use `cudaq::device_call`.** Run from the
 **accelerator server**:
 
-**1. CUDA/C++ Device Calls** — author or select the classical kernel(s) which
-invokes a decoder, or any classical routine.
+**1. CUDA/C++ Device Calls**—author or select the classical kernels that
+invoke a decoder, or any classical routine.
 
 #### Device Call
 
 A kernel can call out to a classical compute RPC handler running on the
 OPNIC bridge daemon.
 
-> `cudaq::device_call` is only supported from **C++** — there is no Python
+> `cudaq::device_call` is only supported from **C++**—there is no Python
 > equivalent.
 
 ??? "Device Call"
 
-    The client-side kernel chains two `device_call`s — for example, an
-    increment, then an add — into the RPC handlers registered above.
+    The client-side kernel chains two `device_call`s—for example, an
+    increment, then an add—into the RPC handlers registered above.
 
     Compile and run on a running client container:
 
@@ -235,7 +235,7 @@ OPNIC bridge daemon.
 
     **1. Install the Dev Containers extension** in VS Code.
 
-    **2. Make sure the client container is running** — either your
+    **2. Make sure the client container is running**—either your
     already-running container, or start one yourself (a
     CUDA-Q client image):
 
@@ -245,69 +245,68 @@ OPNIC bridge daemon.
 
     **3. Attach to it.** Open the Command Palette (`F1`) → **Dev Containers:
     Attach to Running Container…** and pick the client container. VS Code
-    opens a window running *inside* it; use **File → Open Folder** (e.g.
+    opens a window running *inside* it; use **File → Open Folder** (for example,
     `/tmp` or `/work`) and the integrated terminal to edit and `python3
     your_program.py` right there.
 
     > If the client container shares a Docker network with `cudaq-frontend`,
-    > reach it by service name (e.g. `http://cudaq-frontend:8000`);
+    > reach it by service name (for example, `http://cudaq-frontend:8000`);
     > otherwise use `http://<host>:8000`.
 
     Notes:
 
     - **Publish the profile's config first** (see
-      [Create and publish config](#create-and-publish-config-calibrator)) —
-      otherwise the frontend returns HTTP 500 (no `SystemData` to transpile
+      [Create and publish config](#create-and-publish-config-calibrator))—otherwise the frontend returns HTTP 500 (no `SystemData` to transpile
       against).
     - `executor="sim"` (the default) uses the gateway's pulse-level
       simulator; it returns well-formed readout but doesn't model gate
       logic, so treat the histogram as a path/shape check, not a physical
-      distribution. Set `executor="qpu"` to run on actual hardware instead
-      — see the `set_target` options table in
+      distribution. Set `executor="qpu"` to run on actual hardware
+      instead—see the `set_target` options table in
       [Run a CUDA-Q program](#run-a-cuda-q-program-client) below.
-    - `api_key` is omitted here — the frontend runs with
+    - `api_key` is omitted here—the frontend runs with
       `AUTHENTICATION_MODE=ALLOWED`, so no key is required (pass
       `api_key="…"` only if your frontend enforces it).
-    - The available qubits/gates come from the **published config** (e.g.
+    - The available qubits/gates come from the **published config** (for example,
       the `default` profile's `qP0…`), so the number of qubits your kernel
       allocates (`cudaq.qvector(n)`) must not exceed the qubits the device
       exposes.
 
-**2. Compile and test** — build against `cudaq-realtime`
+**2. Compile and test**—build against `cudaq-realtime`
 (`cmake -B build -G Ninja . && cmake --build build`) and run the executable
 standalone to confirm it behaves correctly before wiring it to `device_call`.
 
-**3. Generate the function table** — register the RPC handler(s) on the
+**3. Generate the function table**—register the RPC handlers on the
 accelerator server via the NVQLink framework and the OPNIC SDK, so
 `device_call` can dispatch to them.
 
-**4. Run classical kernels** — run the built executable **as root**, since
+**4. Run classical kernels**—run the built executable **as root**, since
 CUDA requires root to create the memory maps the OPNIC bridge uses:
 
 ```bash
 sudo ./build/<your_executable>
 ```
 
-### Run a CUDA-Q program (client)
+### Run a CUDA-Q Program (Client)
 
 Run from the **client machine**, which needs the CUDA-Q client installed. Point the target at the device's
 `cudaq-frontend`; the frontend transpiles the program (via `ir-transpiler`,
-using the config you published) and executes it on the device — from either
+using the config you published) and executes it on the device—from either
 **Python** or **C++**, below.
 
-**Target options** — same meaning whether set via Python's `set_target()`
+**Target options**—same meaning whether set via Python's `set_target()`
 keyword arguments or C++'s `--quantum_machines-<argument>` compiler flags:
 
 | Arg | Values | Meaning |
 |---|---|---|
-| `qubit_mapping_mode` | **`backend`** — qubits assigned by the backend at compile time · `local_get_latest` — the *default* if omitted; the client fetches the latest qubit map and maps locally · `local_file` — read a previously-fetched mapping from a local file | How logical qubits (`q[0]`, `q[1]`, …) map to physical device qubits. |
-| `executor` | **`sim`** / `simulator` — the *default* if omitted; runs on the gateway's pulse-level simulator · `qpu` — runs on the actual QPU/hardware · `mock` — a test-only path that doesn't reach the gateway at all | Whether the job actually executes on hardware. |
-| `simulator_duration` | an integer, e.g. `3000` | How long the simulated run lasts — only relevant when `executor="sim"`. |
+| `qubit_mapping_mode` | **`backend`**—qubits assigned by the backend at compile time · `local_get_latest`—the *default* if omitted; the client fetches the latest qubit map and maps locally · `local_file`—read a previously fetched mapping from a local file | How logical qubits (`q[0]`, `q[1]`, …) map to physical device qubits. |
+| `executor` | **`sim`** / `simulator`—the *default* if omitted; runs on the gateway's pulse-level simulator · `qpu`—runs on the actual QPU/hardware · `mock`—a test-only path that doesn't reach the gateway at all | Whether the job actually executes on hardware. |
+| `simulator_duration` | an integer, for example, `3000` | How long the simulated run lasts—only relevant when `executor="sim"`. |
 | `api_key` | a string | Only needed if your `cudaq-frontend` deployment enforces authentication. |
 
 #### Python
 
-Write the program to a **file** — `@cudaq.kernel` reads the kernel's source with
+Write the program to a **file**—`@cudaq.kernel` reads the kernel's source with
 `inspect`, so it must be an on-disk file (not stdin / `python -c`):
 
 ```python
@@ -354,8 +353,8 @@ def all_h() -> bool:
 cudaq.run(all_h).dump()   # one bool per shot, instead of a bitstring histogram
 ```
 
-Supported return types: `bool` and `list[bool]` (e.g. return every qubit's
-measurement) — with either `qubit_mapping_mode` (`backend`, or the client-side
+Supported return types: `bool` and `list[bool]` (for example, return every qubit's
+measurement)—with either `qubit_mapping_mode` (`backend`, or the client-side
 `local_get_latest`/`local_file` modes).
 
 #### C++
@@ -390,17 +389,16 @@ nvq++ --target quantum_machines \
 
 !!! Note
     `cudaq::device_call` (see [Device Call](#device-call)) is only supported
-    from C++ — there is no Python equivalent.
+    from C++—there is no Python equivalent.
 
 Notes:
 
 - **Publish the profile's config first** (see
-  [Create and publish config](#create-and-publish-config-calibrator)) —
-  otherwise the frontend returns HTTP 500 (no config to transpile against).
+  [Create and publish config](#create-and-publish-config-calibrator))—otherwise the frontend returns HTTP 500 (no config to transpile against).
 - The available qubits/gates come from the **published config**, so the
   number of qubits your kernel allocates must not exceed the qubits the
   device exposes.
-- **Results** — expected output types and the API for inspecting them:
+- **Results**—expected output types and the API for inspecting them:
   `cudaq.sample()` / `cudaq::sample()` return a `SampleResult` histogram
   (`.dump()`, `.count(bitstring)`, or iterate it directly, as shown above);
   `cudaq.run()` returns the raw per-shot return values instead (`bool` or
@@ -411,10 +409,10 @@ Notes:
 
 ## Troubleshooting & Logging
 
-### Inspect the service logs
+### Inspect the Service Logs
 
 When the frontend returns a 500 or a transpile fails, the cause is in the
-service logs **on the QM Backend host** (the client only sees an opaque error):
+service logs **on the QM Backend host** (the client receives only an opaque error):
 
 ```bash
 ssh root@<host> "journalctl -u cudaq-frontend -n 50 --no-pager"   # or config-server / irgwd / gwd
@@ -427,7 +425,7 @@ ssh root@<host> "journalctl -u config-server -u irgwd -u cudaq-frontend -n 200 -
 Note: the unit names are the **service** names (`cudaq-frontend`, `config-server`,
 `irgwd`), not the package names.
 
-### Logging the published gates
+### Logging the Published Gates
 
 All three push functions (`generate_and_push`, `generate_and_push_from_machine`,
 `watch_generate_and_push`, plus `generate_and_push_all`) take a
@@ -456,12 +454,12 @@ Same flag on the CLI: `qm-config-push ... --log-published-gates gates`.
 ## Examples
 
 Full worked example of the `cudaq::device_call` flow: a classical kernel on
-the accelerator server that registers two RPC handlers — an increment and an
-add — and a CUDA-Q client kernel that chains both through `device_call`.
+the accelerator server that registers two RPC handlers—an increment and an
+add—and a CUDA-Q client kernel that chains both through `device_call`.
 Matches [Generate and run classical kernels](#generate-and-run-classical-kernels-accelerator-server)
 and [Device Call](#device-call) above.
 
-#### GPU device call RPC handlers (accelerator server)
+#### GPU Device Call RPC Handlers (Accelerator Server)
 
 ??? "main.cu"
 
@@ -855,15 +853,15 @@ and [Device Call](#device-call) above.
     )
     ```
 
-Registers two RPC handlers with the dispatcher's function table —
-`rpc_add_one` (increment) and `rpc_add` (add) — then starts the dispatcher and
+Registers two RPC handlers with the dispatcher's function
+table—`rpc_add_one` (increment) and `rpc_add` (add)—then starts the dispatcher and
 runs until interrupted. The function table is also registered with the bridge
 via `opnic_set_function_table`, and the setup kernel's launch and execution
 errors are checked with `CUDA_CHECK`. Pass `-DCMAKE_PREFIX_PATH=<cudaq-realtime-path>`
 to CMake so `find_package(cudaq-realtime)` can locate it. This is the accelerator-side half of
 [Generate and run classical kernels](#generate-and-run-classical-kernels-accelerator-server).
 
-#### CPU device call RPC handlers (accelerator server)
+#### CPU Device Call RPC Handlers (Accelerator Server)
 
 CPU-only counterpart to `main.cu`: the same two RPCs (increment and add), but
 registered as `CUDAQ_DISPATCH_HOST_CALL` entries and driven by the CPU
@@ -1177,7 +1175,7 @@ the schema. The client-side kernel is the same
 [CUDA-Q client kernel](#cuda-q-client-kernel-client-machine) used with the GPU
 example.
 
-### CUDA-Q client kernel (client machine)
+### CUDA-Q Client Kernel (Client Machine)
 
 ??? "cudaq-side.cpp"
 
@@ -1237,13 +1235,13 @@ example.
     }
     ```
 
-The `simple` kernel chains two `device_call`s — first `rpc_add_one`
-(increment), then `rpc_add` (add) — matching the two handlers registered by
+The `simple` kernel chains two `device_call`s—first `rpc_add_one`
+(increment), then `rpc_add` (add)—matching the two handlers registered by
 `main.cu` above. This is the client-side half of [Device Call](#device-call).
 
 ---
 
-## Further resources
+## Further Resources
 
 - [NVIDIA NVQLink](https://www.nvidia.com/en-us/solutions/quantum-computing/nvqlink/)
 - [NVIDIA CUDA-Q documentation](https://nvidia.github.io/cuda-quantum/latest/)

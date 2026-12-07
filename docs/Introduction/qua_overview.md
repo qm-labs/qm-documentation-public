@@ -22,10 +22,10 @@ Thus, a QUA program also defines exactly the timing in which pulses are played, 
 The pulse syntax defines an implicit pulse dependency, which determines the order of pulse execution.
 The dependency can be summarized as follows:
 
-1. Each pulse is played immediately, unless dependent on a previous pulse, transformation or calculation.
+1. Each pulse is played immediately, unless dependent on a previous pulse, transformation, or calculation.
 2. Pulses applied to the same element are dependent on each other according to the order in which they are written in the program.
 
-This is a partial summary. For the complete set of dependency rules — including cross-element dependencies via `align()` and the implicit align triggered by flow control and feedback — see [Timing in QUA](../Guides/timing_in_qua.md).
+This is a partial summary. For the complete set of dependency rules—including cross-element dependencies via `align()` and the implicit align triggered by flow control and feedback—see [Timing in QUA](../Guides/timing_in_qua.md).
 
 We first describe in detail the pulses and measurement statements and their relation to the logical configuration and then list
 and specify the language statements and data types.
@@ -146,7 +146,7 @@ A pulse sent to such an element must be defined with two waveforms. For example:
 
 ### Mixed Inputs Element
 
-If the element has two inputs (i.e. two output ports of the OPX are connected to the element via an IQ mixer), a `mixer`
+If the element has two inputs (that is, two output ports of the OPX are connected to the element via an IQ mixer), a `mixer`
 and `lo_frequency` are also defined in the configuration. For example:
 
 ```python
@@ -255,7 +255,7 @@ update_correction('qubit', C_00, C_01, C_10, C_11)
 The dynamic correction parameters can of course be calculated in real time, based on, for example, the outcome of
 measurements.
 
-#### Amplitude transformations
+#### Amplitude Transformations
 
 The pulses amplitude can be changed via the `amp()` parameter inside the {{f("qm.qua.play")}} command:
 
@@ -279,7 +279,7 @@ For usage examples, see {{f("qm.qua.play")}}.
 
 ## Digital Waveform Manipulations
 
-To understand how digital signals are treated, we will consider the following example: We output an analog signal
+To understand how digital signals are treated, we will consider the following example: we output an analog signal
 to a `qubit`, and then perform a readout of the same pulse as it returns from the `qubit`. Both the input and output are
 gated by switches. This is shown in the figure below:
 
@@ -302,7 +302,7 @@ Each such digital input is called a **digital route**.
 !!! Note
     There is an intrinsic delay for the analog channels with respect to the digital channel.
 
-### Configuring a digital pulse
+### Configuring a Digital Pulse
 
 To define a digital input of an element the configuration must have the following three properties: `port`,
 `delay`, and `buffer`. `delay` represents the signal propagation time and `buffer` defines the broadening of the
@@ -344,7 +344,7 @@ as follows:
 }
 ```
 
-### Defining digital pulses
+### Defining Digital Pulses
 
 A pulse played to an element with a digital input, can include a single digital marker which points to a single digital waveform.
 For example:
@@ -404,7 +404,7 @@ In the example above a `play('pulse1', 'qubit')` command would play:
 
 Where 136 ns is an example for the intrinsic delay discussed above.
 
-### Digital markers and element readout
+### Digital Markers and Element Readout
 
 The output of an element can be read by the OPX. Returning to the example we considered above, the same effects
 of delay and dispersion can affect the readout. For this reason we configure the time-of-flight and smearing parameters,
@@ -418,12 +418,12 @@ This is a common pitfall when taking raw analog data. We emphasize this point:
     Even if a measurement is performed without the need of a digital channel, a digital marker MUST be defined if an ADC
     stream is required.
 
-## Frequency and phase transformations
+## Frequency and Phase Transformations
 
 In this section, we describe how to control the frequency/phase matrix in Eq. $\eqref{pulse_output_chain}$.
 A more detailed discussion on phase and frame can be found in [Phase and Frame in QUA](../Guides/phase_and_frame.md).
 
-### Updating the frequency
+### Updating the Frequency
 
 The frequency associated with an element can be updated using the {{f("qm.qua.update_frequency")}} function in the
 following way:
@@ -437,7 +437,7 @@ update_frequency('element_1', frequency)
 update_frequency('element_1', frequency, keep_phase=True)
 ```
 
-#### Sub-Hz resolution
+#### Sub-Hz Resolution
 
 In the configuration, the element's frequency is defined in units of Hz and with a type of `double`, allowing sub-Hz resolution.
 From QUA, Sub-Hz resolution can be achieved by setting the `Units` parameter to the desired resolution.
@@ -448,7 +448,7 @@ For example:
 update_frequency('element_1', 100755, units='mHz')  # will set the frequency to 100.755 Hz
 ```
 
-### Resetting the phase
+### Resetting the Phase
 
 One can reset the intermediate phase $\omega_{IF}t$ associated with a frequency using {{f("qm.qua.reset_if_phase")}}:
 
@@ -470,7 +470,7 @@ reset_global_phase()
     {{f("qm.qua.reset_global_phase")}} is a standalone global instruction, so it is not a drop-in replacement inside loops.
     For the detailed phase model and guidance on when to use each command, see [Phase and Frame in QUA](../Guides/phase_and_frame.md#global-phase).
 
-### Updating the frame phase
+### Updating the Frame Phase
 
 Adding a fixed phase $\phi_F$ is possible using the {{f("qm.qua.frame_rotation_2pi")}} function:
 
@@ -487,10 +487,10 @@ frame_rotation_2pi(phi, 'element_1')
 !!! Note
     The frame is accumulated with a resolution of 16 bit.
     Therefore, *N* changes to the phase can result in a phase and amplitude inaccuracy of about $N \cdot 2^{-16}$.
-    Angles that are exactly representable in 16 bit (e.g. 1, 1/2, 1/4 in `frame_rotation_2pi` units) don't accumulate this error.
+    Angles that are exactly representable in 16 bits (for example, 1, 1/2, 1/4 in `frame_rotation_2pi` units) don't accumulate this error.
     To null out this accumulated error, it is recommended to use {{f("qm.qua.reset_frame")}} from time to time.
 
-### Resetting the frame phase
+### Resetting the Frame Phase
 
 To reset the frame phase $\phi_F$ back to zero, the {{f("qm.qua.reset_frame")}} command can be used:
 
@@ -499,7 +499,7 @@ To reset the frame phase $\phi_F$ back to zero, the {{f("qm.qua.reset_frame")}} 
 reset_frame('element_1')
 ```
 
-## Measure statement
+## Measure Statement
 
 The measurement statement, {{f("qm.qua.measure")}}, is one of the most complex statements in QUA, and looks like this:
 
@@ -602,15 +602,15 @@ Further explanation can be found in the [dual demodulation](../Guides/demod.md#d
     w_{c/s}^{4i} = w_{c/s}^{4i} + w_{c/s}^{4i+1} + w_{c/s}^{4i+2} + w_{c/s}^{4i+3}
     $$
 
-## Multiple OPX timing and latencies
+## Multiple OPX Timing and Latencies
 
 When operating with multiple controllers, an additional latency due to communication overhead might occur. This happens
 in two cases:
 
 1. When aligning two elements which are on separate controllers, and it is impossible for the compiler
    to determine how long each of the elements will need to wait for the other (for example, due to a branching
-   in the code) — see [Timing in QUA — Deterministic vs. non-Deterministic Align](../Guides/timing_in_qua.md#deterministic-vs-non-deterministic-align).
+   in the code)—see [Timing in QUA—Deterministic vs. non-Deterministic Align](../Guides/timing_in_qua.md#deterministic-vs-non-deterministic-align).
 2. When performing a measurement on an element in one controller and using the result of that measurement
-   to affect the playing of an element in a different controller — see [Real-Time Communication and Feedback](../Guides/feedback.md).
+   to affect the playing of an element in a different controller—see [Real-Time Communication and Feedback](../Guides/feedback.md).
 
 When transferring arrays, the latency will also increase with the length of the array.

@@ -22,7 +22,7 @@ For the changes in each OPNIC software release, see [OPNIC Releases](../Releases
 !!! Warning
     Avoid running `sudo apt upgrade` on the server, as it may trigger unintended driver updates that are incompatible with the provided OPNIC drivers.
 
-## OPNIC Installation in the host server
+## OPNIC Installation in the Host Server
 
 Step 4 can be used to update the OPNIC firmware.
 If the system was previously configured, you can skip directly to step 4.
@@ -66,10 +66,10 @@ If the system was previously configured, you can skip directly to step 4.
 
     === "Release>=1.0.0"
 
-        Starting from OPNIC release 1.0.0, the package now includes an automatic installation script that installs all the necessary OPNIC drivers, services and components.
+        Starting from OPNIC release 1.0.0, the package now includes an automatic installation script that installs all the necessary OPNIC drivers, services, and components.
         Before installing, complete the server setup described in [Appendix 1](#appendix-1-server-installation).
 
-        1. Download the OPNIC software package from [OPNIC Releases](../Releases/opnic_releases.md), based on your server architecture and CUDA GPU support requirement. Copy the directory into the server and unzip it.
+        1. Download the OPNIC software package that matches your server architecture and CUDA GPU support requirement from [OPNIC Releases](../Releases/opnic_releases.md). Copy the directory into the server and unzip it.
 
         2. Enter the extracted release directory and add execute permissions to the scripts. Replace `<release_number>` with the downloaded release number:
 
@@ -132,7 +132,7 @@ If the system was previously configured, you can skip directly to step 4.
             ![OPNIC Connection](assets/OPNIC_Connected_QOPA2.png)
 
     === "Release<=0.9"
-        Starting from QOP 3.7 OPNIC is supported through QOPA2 and an automated service, enabling communication, synchronization and setup.
+        Starting from QOP 3.7 OPNIC is supported through QOPA2 and an automated service, enabling communication, synchronization, and setup.
 
         1. Download the OPNIC software package [here](https://qmpublic.s3.amazonaws.com/OPNIC/opnic_releases_0.9.zip). Copy the directory into the server and unzip it.
 
@@ -353,7 +353,7 @@ OPNIC host server minimal configuration:
 === "Ubuntu 24.04 **ARM64**"
     ??? "1. Linux installation"
         - Download and install Ubuntu 24.04 ARM64 Server from: [link](https://cdimage.ubuntu.com/ubuntu/releases/24.04/release/)
-        - Create a bootable USB drive (disk‑on‑key) and install the OS using a preferred USB imaging tool (e.g., Rufus or Ventoy).
+        - Create a bootable USB drive (disk‑on‑key) and install the OS using a preferred USB imaging tool (for example, Rufus or Ventoy).
 
     ??? "2. Install GCC13"
 
@@ -472,7 +472,7 @@ OPNIC host server minimal configuration:
 
     ??? "1. Linux installation"
         - Download and install Ubuntu 24.04.4 AMD64 Server from: [link](https://releases.ubuntu.com/noble/)
-        - Create a bootable USB drive (disk‑on‑key) and install the OS using a preferred USB imaging tool (e.g., Rufus or Ventoy).
+        - Create a bootable USB drive (disk‑on‑key) and install the OS using a preferred USB imaging tool (for example, Rufus or Ventoy).
 
     ??? "2. Install GCC13"
 

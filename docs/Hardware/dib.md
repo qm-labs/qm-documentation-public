@@ -34,7 +34,7 @@ similarly to other channels. For example:
 When defining a digital input, several parameters needs to be defined:
 
 - `polarity` - Whether it is triggered when `RISING` (rising edge) or `FALLING` (falling edge)
-- `deadtime` - Minimal time between pulses in ns. e.g., If it is set to 16 ns, then only the 1st pulse out of two pulses 10 ns apart will be detected. 'deadtime' should be between 4 and 16 ns.
+- `deadtime` - Minimal time between pulses in ns. For example, if it is set to 16 ns, then only the first pulse out of two pulses 10 ns apart will be detected. `deadtime` should be between 4 and 16 ns.
 - `threshold` - Voltage threshold
 
 Once defined in the controller, it can be used in an element as follows:
@@ -83,7 +83,7 @@ measure([pulse], [element], [stream], counting.digital([counts], [max_time], [el
 - `max_time` gives the maximum time window, in ns, during which the statement waits for incoming pulses.
 - `element_outputs` **must** be defined if the `element` has more than one digital input. In this case, it is either a string indicating the output to be measured or a tuple with list of strings corresponding to the outputs to be measured. It can be left empty when the element has only one input (default is empty string).
 
-## Wait for trigger
+## Wait for Trigger
 
 It is possible for any element to wait until a pulse arrives at one of the OPD inputs. This is done with the {{f("qm.qua.wait_for_trigger")}} function.
 
@@ -93,7 +93,7 @@ wait_for_trigger(element_waiting, pulse_to_play=None, trigger_element=None)
 
 - `element_waiting` is the element waiting.
 - `pulse_to_play` is the name of the pulse to play on the element while waiting for the external trigger. Must be a constant pulse. Can be None to play nothing while waiting.
-- `trigger_element` is an element with digital inputs, when one of his digital inputs is triggered, the `element_waiting` will continue. If `trigger_element` has multiple digital inputs, a specific one **must** be chosen: `trigger_element` can be a tuple, with the 1st item being the element name and the 2nd item being the trigger input. If `trigger_element` is left empty, then it waits for the trigger input in the back panel of the OPX.
+- `trigger_element` is an element with digital inputs. When one of its digital inputs is triggered, the `element_waiting` will continue. If `trigger_element` has multiple digital inputs, a specific one **must** be chosen: `trigger_element` can be a tuple, with the first item being the element name and the second item being the trigger input. If `trigger_element` is left empty, then it waits for the trigger input in the back panel of the OPX.
 
 !!! Tip 
     See also the following guide on [external triggering](../Guides/external_trigger.md)

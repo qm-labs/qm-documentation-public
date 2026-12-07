@@ -13,7 +13,7 @@ The supported duration range depends on the platform, the command, and how the d
 
 ### OPX1000
 
-#### `wait()` duration
+#### `wait()` Duration
 
 The duration passed to `wait()` is specified in clock cycles, where one clock cycle is 4 ns. The supported range depends on whether the duration is specified using a QUA or Python integer.
 
@@ -22,11 +22,11 @@ The duration passed to `wait()` is specified in clock cycles, where one clock cy
 | QUA `int` | $[2,\ 2^{24} - 1]$ | [8 ns, ~67 ms] |
 | Python `int` | $[1,\ 2^{31} - 1]$ | [4 ns, ~8.6 s] |
 
-#### `play()` duration
+#### `play()` Duration
 
 A pulse duration can be specified either statically in the configuration or dynamically using the `duration` argument of `play()`.
 
-##### Static pulse duration
+##### Static Pulse Duration
 
 For a pulse whose duration is defined in the configuration, the pulse length is specified in nanoseconds.
 
@@ -35,7 +35,7 @@ For a pulse whose duration is defined in the configuration, the pulse length is 
 | Constant | [4 ns, ~2.14 s] |
 | Arbitrary | [4 ns, ~67 ms] |
 
-##### Dynamic pulse duration
+##### Dynamic Pulse Duration
 
 When the `duration` argument of `play()` is used, the duration is specified in clock cycles. The supported range depends on both the waveform type and whether the duration is specified using a Python or QUA integer.
 
@@ -140,15 +140,15 @@ For more information on how to use flags, see [compilation options](features.md#
 In addition to flow control branches, certain inter-core data transfer operations also trigger an implicit align of all cores involved:
 
 - **Broadcast operations** (`broadcast.and_()`, `broadcast.or_()`, `broadcast.xor_()`)
-- **Feedback variables** — any variable obtained from a `measure()` command that is subsequently read by a different core
+- **Feedback variables**—any variable obtained from a `measure()` command that is subsequently read by a different core
 
 !!! warning
 
     This implicit alignment **cannot be suppressed**. The `skip-add-implicit-align` flag only removes
-    implicit aligns added by flow control branches — it does not affect the alignment triggered by
+    implicit aligns added by flow control branches—it does not affect the alignment triggered by
     data transfers.
 
-See also: [Real-Time Communication and Feedback](feedback.md) for a worked broadcast/feedback example, and [QUA Language Features — Branching](features.md#branching) for `if_`/`switch_` syntax.
+See also: [Real-Time Communication and Feedback](feedback.md) for a worked broadcast/feedback example, and [QUA Language Features—Branching](features.md#branching) for `if_`/`switch_` syntax.
 
 ## Gaps in QUA
 
@@ -173,7 +173,7 @@ with strict_timing_():
 ```
 
 In the next example, the {{f("qm.qua.for_")}} loop is also inside the strict timing, which also requires that there will be no gaps between different iterations of the loop.
-i.e., this means that the following code will produce a chain of 200 pulses alternating between `x180` and `y90` with no gaps at all.
+That is, the following code will produce a chain of 200 pulses alternating between `x180` and `y90` with no gaps at all.
 
 ```python
 with strict_timing_():
@@ -182,7 +182,7 @@ with strict_timing_():
         play('y90', 'qubit')
 ```
 
-### Deterministic Vs. non-Deterministic Align
+### Deterministic vs. Non-Deterministic Align
 
 Generally, an align command requires the passage of information from one core to the other. When a core reaches its last instruction before an alignment,
 it sends a signal to all the other cores that participate in the alignment, also known as a "hardware sync".
@@ -190,9 +190,9 @@ This passage of information takes several clock cycles and introduces gaps to th
 In cases where the duration of the operation on all the elements is known during compilation (Deterministic case),
 the compiler optimizes the sequence and replaces the hardware sync with precalculated wait commands for each element.
 This optimization ensures that there are no gaps formed in a deterministic case. However, if the run-time of one of the elements is not known during compilation
-(non-Deterministic case), gaps will be formed. Any dependence on a QUA variable — for example a duration or a branch condition — is treated as non-deterministic, even if its value could in principle be inferred at compile time (e.g. a fixed-range loop with no feedback); the compiler does not attempt that resolution. See examples 3 and 4 below for more details. 
+(non-Deterministic case), gaps will be formed. Any dependence on a QUA variable—for example a duration or a branch condition—is treated as non-deterministic, even if its value could in principle be inferred at compile time (for example, a fixed-range loop with no feedback); the compiler does not attempt that resolution. See examples 3 and 4 below for more details. 
 
-The syncing duration also depends on the system topology, i.e. the relative location of the channels being aligned. 
+The syncing duration also depends on the system topology, that is, the relative location of the channels being aligned.
 When the channels are on the same module (either the same OPX+ or the same FEM of an OPX1000) the sync is fastest. 
 Synchronization across different FEMs within an OPX1000 introduces a slightly longer delay, while the longest delay occurs when syncing channels across different OPX chassis. 
 Therefore there might be different gaps in non-deterministic align depending on which channels are aligned. 
@@ -282,7 +282,7 @@ with program() as prog:
 
 While `t` is calculated in real-time.
 
-This is non-deterministic regardless of how `t` is derived — whether from a measurement result or from another QUA variable (e.g. a loop index) — since any dependence on a QUA variable is treated as non-deterministic.
+This is non-deterministic regardless of how `t` is derived—whether from a measurement result or from another QUA variable (for example, a loop index)—since any dependence on a QUA variable is treated as non-deterministic.
 
 <figure markdown>
   ![timing_example4](assets/timing_example4.PNG)

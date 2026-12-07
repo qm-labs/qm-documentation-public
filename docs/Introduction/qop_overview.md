@@ -12,7 +12,7 @@ The QOP is designed to meet the extremely demanding requirements of quantum cont
 
 A **Quantum Machine (QM)** is created with a **controller configuration**—a Python dictionary that defines the physical hardware resources such as controllers, octaves, and mixers, along with their associated idle values.
 This configuration determines which resources the QM will reserve. 
-Once opened, the QM locks these physical resources so no other QM can use them, enforces default output idle states (e.g. DC offsets, digital polarity) between jobs, and manages a job queue to prevent conflicts between concurrent executions.
+Once opened, the QM locks these physical resources so no other QM can use them, enforces default output idle states (for example, DC offsets and digital polarity) between jobs, and manages a job queue to prevent conflicts between concurrent executions.
 The idle values are loaded from the controller config when the QM is opened and restored to the hardware after every job completes.
 See the [Output Idle Values guide](../Guides/output_idle_values.md) for the full lifecycle.
 
@@ -45,7 +45,7 @@ The Python package is used by the quantum developer to:
 
 ## Multi Quantum Machine Orchestration
 
-As shown in the figure below, QOP can support many Quantum Machines in the same platform in a seamless way:
+As shown in the figure below, QOP can support many Quantum Machines on the same platform:
 
 The quantum machines create an abstraction layer, which allows QUA developers to send programs from any client computer to be executed on any of the quantum machines.
 Multiple QUA developers can work in parallel from one or more client interfaces.
@@ -61,7 +61,7 @@ Multiple OPXs can be connected to a single quantum system, to allow working with
 
 ## Stack Overview
 
-The execution of a program involves a seamless flow, starting from its definition on your lab PC, through the compilation in the OPX and ending in pulse transmission to the quantum hardware.
+Program execution follows a flow that starts with its definition on your lab PC, continues through compilation in the OPX, and ends with pulse transmission to the quantum hardware.
 This flow can be seen in the figure below.
 
 <figure markdown>
@@ -80,5 +80,5 @@ The pulses are converted to analog signals using DACs and output through the fro
 ### QPU to PC Flow
 
 In addition to pulse transmission, the system can measure and analyze incoming pulses from the quantum hardware.
-These pulses enter the analog input ports on the front panel and digitized by the ADCs. Then, a mathematical computation is performed on the signals and the relevant data, e.g., the demodulation results, is saved to the on-board memory.
+These pulses enter the analog input ports on the front panel and are digitized by the ADCs. Then, a mathematical computation is performed on the signals and the relevant data, for example, the demodulation results, is saved to the on-board memory.
 Furthermore, the measurement results can be sent to the stream processing module, on the SOM, for further data manipulation and in turn are sent to the client PC.
