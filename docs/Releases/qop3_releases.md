@@ -3,6 +3,15 @@
 Here you can find release notes and version files for the latest version of {{ requirement("OPX1000",3) }}
 
 
+## QOP 3.9.x
+
+- Latest version: **QOP 3.9.1**
+- Please see [the release notes page](../../hidden_pages/QOP39x.md) for more information about this version and for the download link.
+- [QOPA](qopa_releases.md) 2.2.0 (or later) must be installed before installing QOP 3.9.x.
+- If prompted, [QOPF](qopf_releases.md) 1.1.0 (or later) must be installed before installing QOP 3.9.x.
+- Use with `qm-qua>=1.5.0`.
+- LF-FEM analog output timing changed in this version. See [Timing changes](../../hidden_pages/QOP39x.md#timing-changes) before upgrading.
+
 ## QOP 3.8.x
 
 - Latest version: **QOP 3.8.1**

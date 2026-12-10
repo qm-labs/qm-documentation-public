@@ -24,7 +24,7 @@ All FEMs within a single OPX1000 chassis are automatically included in the clust
 
 The cluster can be managed and configured via the Admin Panel. Through the Admin Panel, one can check the cluster's health status and topology,
 restart the cluster, configure clock settings, access logs, and more. As detailed below, multiple clusters can exist in the same network and be managed by the Admin Panel.
-The Admin Panel can be accessed by navigating to the OPX1000's IP address in your preferred web browser
+The Admin Panel can be accessed by navigating to the OPX1000's IP address or hostname in your preferred web browser (see [OPX1000 Device Network Settings](network_and_router.md#opx1000-device-network-settings))
 
 ## Installation Procedure
 
@@ -467,7 +467,7 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
 ??? Information "Check Devices IP"
 
-    If your system does not include a QM router, the devices are connected to your own network. Check the DHCP leases on your network to find their IP addresses, or reach a device over its [link-local address or Recovery IP](network_and_router.md#recovering-access-via-a-link-local-address).
+    If your system does not include a QM router, the devices are connected to your own network. Check the DHCP leases on your network to find their IP addresses, reach a device by its `qm-<mac-address>` hostname, or reach it over its [link-local address or Recovery IP](network_and_router.md#recovering-access-via-a-link-local-address). See [Finding and Addressing a Device](network_and_router.md#finding-and-addressing-a-device).
 
     If your system includes a QM router, the devices' IP addresses can be listed from the router:
 
@@ -480,7 +480,7 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
 ??? Information "Configuring the Device's IP"
 
-    It is possible to change the IP addresses of the devices. If it is needed, please contact QM for assistance.
+    The IP address of an OPX1000 can be changed from DHCP to a static IP, and back, from the Admin Panel. See [Changing to a Static IP](network_and_router.md#changing-to-a-static-ip). Contact QM support if you need assistance.
 
     When choosing a static IP, do not use the link-local range `169.254.0.0/16`; see [Recovering Access via a Link-Local Address](network_and_router.md#recovering-access-via-a-link-local-address).
 

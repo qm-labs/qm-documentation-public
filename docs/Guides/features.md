@@ -1020,19 +1020,25 @@ play(ramp(0.0001),'qe1',duration=1000)
 The `slope` can either be a literal (as shown above) or a QUA variable or expression. For example, consider the following snippet.
 
 ```python
-d=1000
-max_v=0.35
-n=1000
+d = 1000  
+max_peak = 0.0175
+n_steps = 25
+
+start_slope = max_peak / (n_steps * d * 4)
+step_slope = max_peak / (n_steps * d * 4)
+stop_slope = max_peak / (d * 4)
+
 with program() as myFirstProgram:
     a = declare(fixed)
-    with for_(a, max_v/d/10, a <= max_v/d, a +max_v/d/n):
-        play(ramp(a/2), 'qe1', duration=d)
-        play(ramp(-a/2), 'qe1', duration=d)
+    with for_(a, start_slope, a <= stop_slope + step_slope / 2, a + step_slope):
+        play(ramp(a), 'qe1', duration=d)
+        ramp_to_zero('qe1', d)
 ```
 
 The element `qe1` is defined as a sticky pulse and the resulting waveform is therefore triangular in each loop step as is shown in the image below.
+The second half of each triangle uses {{f("qm.qua.ramp_to_zero")}} rather than `play(ramp(-a), 'qe1', duration=d)`: it ramps down over the same duration, but ends at exactly zero, so the small residuals caused by finite numerical precision do not accumulate between iterations.
 
-!!![ramp_pulse](assets/ramp_pulse.png)
+![ramp_pulse](assets/ramp_pulse.png)
 
 ## Frequency Chirp
 
@@ -1046,7 +1052,7 @@ play('pulse', 'qe', chirp=(rate, units))
 
 Because the supported chirp rate spans many orders of magnitude, from mHz/sec to GHz/sec, it is defined by both a `rate`
 numeric variable and a `units` string. Supported units are (exactly) one of the following: `'Hz/nsec'`, `'mHz/nsec'`, `'uHz/nsec'`,
-`'pHz/nsec'` or their equivalent rates per-second: `'GHz/sec'`, `'MHz/sec'`, `'KHz/sec'`, `'Hz/sec'`, `'mHz/sec'`. The rate itself is an integer,
+`'nHz/nsec'`, `'pHz/nsec'` or their equivalent rates per-second: `'GHz/sec'`, `'MHz/sec'`, `'KHz/sec'`, `'Hz/sec'`, `'mHz/sec'`. The rate itself is an integer,
 which can either be a QUA variable or a python literal.
 
 A spectrogram of a positive chirp rate followed by a negative rate is shown below. The chirp duration is defined by the duration of the used pulse.

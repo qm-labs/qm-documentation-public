@@ -33,21 +33,22 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
 
     **Network Setup:**  
    
-    1. Determine the IP requirements of your network, and set the devices' IPs accordingly. Contact QM support for assistance with changing IP addresses.
+    1. Determine the IP requirements of your network, and set the devices' IPs accordingly, as described in [OPX1000 Device Network Settings](#opx1000-device-network-settings).
        If a static IP is required, it must be provided by the institution's IT department.
        Do not assign a static IP in the link-local range `169.254.0.0/16`. This range is reserved for automatic self-assignment. If an OPX1000 has a static IP in this range, the Admin Panel may still be reachable, but other operations, such as connecting from Python and running programs, fail. See [Recovering Access via a Link-Local Address](#recovering-access-via-a-link-local-address).
        Note that this frequently requires whitelisting the MAC addresses of all QM devices in advance.
    
     Accessing the Admin Panel and connecting to the cluster using Python can be done in the following way:  
 
-    To access the Admin Panel, type any device's IP in a web browser to access all clusters using the same QOP version.
-    To find the IP of the devices, check the DHCP leases on your network, or reach a device over its [link-local address or Recovery IP](#recovering-access-via-a-link-local-address).
+    To access the Admin Panel, type any device's IP address or hostname in a web browser to access all clusters on the network.
+    To find the address of a device, see [Finding and Addressing a Device](#finding-and-addressing-a-device).
     
     To open a communication with the cluster in Python, use the following:
 
     ``` python
     qmm = QuantumMachinesManager(host='MAIN_OPX_IP') # Connect to a cluster by using the cluster's main OPX IP address
     qmm = QuantumMachinesManager(host='ANY_QM_OPX_IP', cluster_name='My_cluster_name') # Alternatively, you can type the IP of any OPX, and use the `cluster_name` argument
+    qmm = QuantumMachinesManager(host='qm-fa00e70104a0', cluster_name='My_cluster_name') # A device hostname can be used instead of its IP
     ```
 
 
@@ -119,7 +120,7 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
 
     Accessing the Admin Panel and connecting to the cluster using Python can be done in the following way:  
 
-    To access the Admin Panel, type any device's IP in a web browser to access all clusters using the same QOP version.
+    To access the Admin Panel, type any device's IP in a web browser to access all clusters on the network.
     To find the IP of the devices connected, follow the steps [below](#configuring-the-qm-router)
     
     To open a communication with the cluster in Python, use the following:
@@ -129,6 +130,56 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
     qmm = QuantumMachinesManager(host='ANY_QM_OPX_IP', cluster_name='My_cluster_name')
     ```
 
+## OPX1000 Device Network Settings
+
+This section describes the network settings of an OPX1000 on its 1 GbE port, which is the port used to access the Admin Panel and to connect to the cluster from Python.
+
+### Default IP Assignment
+
+By default, the OPX1000 gets its IP address from a DHCP server on your network.
+If no DHCP server responds, the device falls back to a link-local address, as described in [Recovering Access via a Link-Local Address](#recovering-access-via-a-link-local-address).
+The device IP can be changed to a static address from the Admin Panel, as described in [Changing to a Static IP](#changing-to-a-static-ip).
+
+### Finding and Addressing a Device
+
+Every OPX1000 has the hostname `qm-<mac-address>`, where `<mac-address>` is the MAC address of the 1 GbE port written as 12 hexadecimal digits without separators. For example, a device with the MAC address `fa:00:e7:01:04:a0` has the hostname `qm-fa00e70104a0`. The MAC address is printed on a sticker on the device.
+
+A device can be reached in the Admin Panel, or from Python, using any of the following addresses:
+
+| Address | Example | Condition |
+|---|---|---|
+| IP address | `192.168.37.10` | Always available. When the device uses DHCP, find its IP in the DHCP lease table of your network, by its MAC address or by its `qm-<mac-address>` hostname. |
+| Hostname | `qm-fa00e70104a0` | The device uses DHCP, and your network's DHCP server registers client hostnames in DNS. This depends on your network configuration; ask your IT department. With a static IP, the hostname resolves only if a DNS entry is added for it manually. |
+| mDNS hostname | `qm-fa00e70104a0.local` | Your network does not block mDNS, and your operating system supports it. |
+| Recovery IP or link-local address | `169.254.4.160` | For recovery and management access only. See [Recovering Access via a Link-Local Address](#recovering-access-via-a-link-local-address). |
+
+### Changing to a Static IP
+
+{{ requirement("QOPA", "2") }}
+
+To change the IP address of an OPX1000:
+
+1. Obtain the static IP address, netmask, gateway, and DNS servers from your institution's IT department.
+2. Open the Admin Panel in a web browser using the device's current address, and go to the **Devices** page in the left sidebar.
+3. Select the device in the table, and open its **Network Preferences**.
+4. Select a static IP, and enter the IP address, netmask, gateway, and DNS servers.
+5. Apply the change, and confirm it when prompted.
+6. Reconnect to the Admin Panel using the new IP address. The connection to the previous address is lost once the change takes effect.
+
+The following apply when changing the network settings:
+
+- Only IPv4 addresses are supported.
+- The network settings cannot be changed while a cluster operation or a device update is in progress.
+- The device does not reboot. Its network connection restarts with the new settings.
+- If the new settings are incorrect, the device may become unreachable. If a [Recovery IP](#recovery-ip-configurable-secondary-static-address) is enabled, you can use it to reach the device and correct the settings.
+- To switch the device back to DHCP, use the same **Network Preferences** page.
+
+Contact QM support if you need assistance with changing the device IP.
+
+### Multiple Clusters on the Network
+
+The Admin Panel discovers the QM devices and clusters on the network automatically.
+Accessing the Admin Panel through any device lists all the devices and clusters it discovers, so there is no need to know the address of each device.
 
 ## Recovering Access via a Link-Local Address
 
@@ -145,7 +196,7 @@ To connect to an OPX1000 over its link-local address:
 
     The device or your computer's network interface may need to be restarted for the link-local address to take effect. On Windows, you can release your computer's current DHCP lease by running `ipconfig /release`.
 
-2. Open the Admin Panel in a web browser, using either the device's link-local IP address or its mDNS hostname `qm-<mac-address>.local` (for example, `qm-d8b3770a1b2c.local`). Depending on your operating system, the `.local` suffix may or may not be required.
+2. Open the Admin Panel in a web browser, using either the device's link-local IP address or its mDNS hostname `qm-<mac-address>.local` (for example, `qm-fa00e70104a0.local`). Depending on your operating system, the `.local` suffix may or may not be required. See [Finding and Addressing a Device](#finding-and-addressing-a-device) for the hostname format.
 
 3. From the Admin Panel, set the device back to a valid IP address so it can be reached normally.
 
@@ -164,7 +215,7 @@ The secondary address is configurable:
 
 - The first two octets are fixed at `169.254`. The **third and fourth octets** can be changed.
 - The **netmask** is configurable; the default is `255.255.0.0` (a `/16`), with the first two octets fixed at `255.255`.
-- {{ requirement("BSP", "1.4.0") }} The default third and fourth octets are derived deterministically from the **fifth and sixth bytes** of the interface MAC address (converted from hexadecimal to decimal), so they are predictable per device while minimizing address collisions when multiple OPX1000 devices share a network. If a resulting octet would be a reserved link-local value (`0`, `1`, or `255`), it is incremented by 4, wrapping within the octet range—so `0` becomes `4`, `1` becomes `5`, and `255` becomes `3`.
+- {{ requirement("BSP", "1.4.0") }} The default third and fourth octets are derived deterministically from the **fifth and sixth bytes** of the interface MAC address (converted from hexadecimal to decimal), so they are predictable per device while minimizing address collisions when multiple OPX1000 devices share a network. If a resulting octet would be a reserved value (`0` or `1`), it is incremented by 4—so `0` becomes `4`, and `1` becomes `5`.
 
 For example, an OPX1000 with the MAC address `fa:00:e7:01:04:a0` is assigned the default secondary static IP `169.254.4.160` (`0x04` → `4`, `0xa0` → `160`). A MAC ending in `00:01` instead yields `169.254.4.5`, because the reserved values `0` and `1` are each incremented by 4.
 

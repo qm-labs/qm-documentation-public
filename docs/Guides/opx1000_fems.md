@@ -114,8 +114,15 @@ Pulse generation timing of analog output ports varies across FEM types and MW-FE
 
 Relative to an LF-FEM analog output port, the additional delay of an MW-FEM analog output port is approximately:
 
-* `155 ns` for Bands 1 and 3
-* `175 ns` for Band 2
+=== "QOP>=3.9.0"
+
+    * `139 ns` for Bands 1 and 3
+    * `159 ns` for Band 2
+
+=== "QOP<=3.8.1"
+
+    * `155 ns` for Bands 1 and 3
+    * `175 ns` for Band 2
 
 Therefore:
 
