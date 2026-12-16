@@ -22,7 +22,7 @@
         - This equipment is intended only for use in a restricted access area.
     3. Ventilation and Cooling
         - Operate the product only within its specified ambient temperature range of 10 °C to 35 °C.
-        - Keep all air inlets and outlets unobstructed. Do not block airflow on any side of the chassis, and leave clearance above and around the unit for warm air to exit.
+        - Keep all air inlets and outlets unobstructed. Do not block airflow on any side of the unit, and leave clearance above and around the unit for warm air to exit.
         - Do not operate the system with empty module slots. Install all modules or their blank fillers; open slots disrupt airflow and can cause overheating and automatic thermal shutdown.
         - If a cooling fan fails, keep it in place until a replacement is fitted, and replace it promptly, to avoid loss of airflow.
     4. Lifting and Handling

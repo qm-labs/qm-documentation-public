@@ -3,7 +3,7 @@
 ## Possible Network Configurations
 
 OPXes & Octaves shipped before October 2026 included an external router for network management, pre-configured by QM (hereafter, the QM router).
-Starting from October 2026, the OPX1000 is no longer shipped with a QM router, and the network infrastructure is provided by the customer, with one Ethernet port per chassis.
+Starting from October 2026, the OPX1000 is no longer shipped with a QM router, and the network infrastructure is provided by the customer, with one Ethernet port per OPX1000.
 
 !!! Important
     A router provided by the customer is not a replacement for the QM router.
@@ -26,7 +26,7 @@ Option A applies to any system. Options B, C and D require a QM router, and are 
 === "Option A"
 
     In this scenario, no QM router is used, and all QM devices are connected directly to your own network (typically a router).
-    This is the configuration for OPX1000 systems that were shipped without a QM router, and it requires one Ethernet port per chassis.  
+    This is the configuration for OPX1000 systems that were shipped without a QM router, and it requires one Ethernet port per OPX1000.  
     
     !!! Note
         All QM devices shipped after June 2023 are configured to DHCP. Devices shipped before were configured with a static IP - 192.168.88.XXX.

@@ -364,7 +364,7 @@ To see how the internal mapping from OPX I&Q ports ot the relevant RF outputs of
 #### OPX1000 FEM-Using Element
 
 In the OPX1000, each port receives an address point in the format `(controller name, FEM number, port number)`. 
-For example, `("con1", 1, 2)` refers to port 2 on the FEM in slot 1 of controller 1 (chassis number 1).
+For example, `("con1", 1, 2)` refers to port 2 on the FEM in slot 1 of controller 1 (the first OPX1000).
 
 ##### LF-FEM
 

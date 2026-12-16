@@ -175,11 +175,11 @@ For details about simulating different OPX+ hardware configurations, see the [QO
 
 #### Simulation of Different OPX1000 Hardware Configurations
 
-To simulate an OPX1000 cluster, including multi-chassis clusters, call `qmm.simulate(config, prog, ...)` as usual.
+To simulate an OPX1000 cluster, including clusters of multiple OPX1000s, call `qmm.simulate(config, prog, ...)` as usual.
 The simulated cluster is built from the controllers and FEMs defined in the QUA configuration.
-For details, see the [QOP simulator guide](simulator.md#simulating-multi-chassis-opx1000-clusters).
+For details, see the [QOP simulator guide](simulator.md#simulating-multi-opx1000-clusters).
 
 !!! Note
-    An OPX1000 simulator instance has a default hardware setup of 5 OPX1000 chassis (`con1`–`con5`), each with LF-FEMs in slots 1-4 and MW-FEMs in slots 5-8.
+    An OPX1000 simulator instance has a default hardware setup of 5 OPX1000 controllers (`con1`–`con5`), each with LF-FEMs in slots 1-4 and MW-FEMs in slots 5-8.
     `qmm.open_qm(config)` validates the configuration against this setup, so opening a quantum machine fails if the configuration uses other FEM slots or more than 5 controllers.
     `qmm.simulate(config, prog, ...)` is not limited by this setup.

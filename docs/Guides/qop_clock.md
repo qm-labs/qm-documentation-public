@@ -13,7 +13,7 @@ When we want to synchronize two or more OPX modules to one clock or use a clock 
     The main OPX1000 can either use its own internal clock, or it can receieve an external clock.
     Setting the clock to be internal or external is done through the QM-APP exclusively on the cluster level.
 
-    A single OPX1000 can distribute the clock to up to four other systems. For clusters larger than five systems, the OPX1000 chassis must be connected in a tree topology—see the [Connectivity Scheme](../Hardware/OPX1000_installation.md#connectivity-scheme) in the OPX1000 installation guide for the connection details and diagrams.
+    A single OPX1000 can distribute the clock to up to four other systems. For clusters larger than five systems, the OPX1000s must be connected in a tree topology—see the [Connectivity Scheme](../Hardware/OPX1000_installation.md#connectivity-scheme) in the OPX1000 installation guide for the connection details and diagrams.
     
     If octaves are present in the cluster, connect their clock inputs to any OPX1000's clock outputs. If all OPX1000es' clock outputs have been used, and there are still unconnected Octaves, 
     then connect the Octave's clock input to other Octave's clock outputs.
@@ -67,11 +67,11 @@ When we want to synchronize two or more OPX modules to one clock or use a clock 
     
     This clock is then distributed to all other systems in the cluster.
 
-    !!! Warning "Clock Input Termination (Chassis Revision E and later)"
+    !!! Warning "Clock Input Termination (OPX1000 Chassis Revision E and later)"
         The OPX1000 has two external clock input ports (`Clock in1` and `Clock in2`).
         Only one clock input should be connected to a clock source that is currently transmitting at a time.
 
-        On chassis revision E and later (shipped with 50 Ω SMA terminators on the clock inputs),
+        On OPX1000 chassis revision E and later (shipped with 50 Ω SMA terminators on the clock inputs),
         a clock input that is not providing a clock signal **must not be left floating**.
         The inactive input must be either:
 
@@ -79,7 +79,7 @@ When we want to synchronize two or more OPX modules to one clock or use a clock 
         - Connected to a clock source that is not currently transmitting, provided that the source still presents an appropriate 50 Ω termination and does not leave the input high-impedance or floating while inactive.
 
         Failure to do so would cause an increased noise on the outputs.
-        This requirement does not apply to earlier chassis revisions (B and C).
+        This requirement does not apply to earlier OPX1000 chassis revisions (B and C).
 
 === "OPX+"
 

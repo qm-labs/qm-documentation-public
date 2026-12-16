@@ -71,7 +71,7 @@ The values it can take, in 1 dB granularity, are:
 ## Back Panel Description
 
 The back panel of the OPX1000 is the interface for control, power, and connectivity to other devices.
-The following section details the back panel of the OPX1000 chassis.
+The following section details the back panel of the OPX1000.
 
 ![OPX1000_back_panel](assets/OPX1000_back.png)
 
@@ -85,9 +85,9 @@ The following section details the back panel of the OPX1000 chassis.
 
 ### Boot Sequence
 
-🟢 Chassis LED
+🟢 OPX1000 Chassis LED
 
-* Blinks green when chassis is off
+* Blinks green when the OPX1000 is off
 * Solid green when booting
 
 🔵 FEM QM Logo - Solid blue once FEM boot begins
@@ -95,11 +95,11 @@ The following section details the back panel of the OPX1000 chassis.
 
 ### Error Indications
 
-🔴 Chassis Critical Error or Boot Failure
+🔴 OPX1000 Critical Error or Boot Failure
 
-* Chassis LED turns solid red
+* OPX1000 chassis LED turns solid red
 
-🔴 Chassis Warning - Chassis LED blinks red at 0.5 Hz
+🔴 OPX1000 Warning - OPX1000 chassis LED blinks red at 0.5 Hz
 
 * e.g.: missing fan, over‑voltage/current
 
@@ -107,11 +107,11 @@ The following section details the back panel of the OPX1000 chassis.
 
 🔄 QOP/Admin Update:
 
-* Chassis LED blinks twice
+* OPX1000 chassis LED blinks twice
 
 🔄 BSP Update:
 
-* Chassis LED flash twice every second during update.
+* OPX1000 chassis LED flash twice every second during update.
 
     Upon completion, LED will be constant
 
@@ -127,7 +127,7 @@ You can query controller health data from Python through `qmm.get_devices()`. Ea
 temperatures = qmm.get_devices().controllers["con1"].temperatures
 ```
 
-`temperatures` is a dictionary of readings for the FEMs (1–8), the chassis, the chassis CPU, and the power supplies (CRPS 1–3). For thermal protection and airflow guidance, see [Temperature Management](temperature_management.md).
+`temperatures` is a dictionary of readings keyed by sensor: `FEM 1`–`FEM 8`, `Chassis` (the OPX1000 board), `Chassis CPU` (the OPX1000 CPU), and `CRPS 1`–`CRPS 3` (the power supplies). For thermal protection and airflow guidance, see [Temperature Management](temperature_management.md).
 
 ### Resource Usage Metrics
 

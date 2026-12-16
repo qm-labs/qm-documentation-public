@@ -30,8 +30,6 @@ OPNIC supports a wide range of server architectures and can be deployed on moder
 
 *[Contact QM](https://www.quantum-machines.co/contact-us/) for a recommended supported server that would fit your needs.*
 
-The **DGX Quantum** platform introduced an OPX1000 controller interface with NVIDIA’s Grace Hopper 200 super-chip through the OPNIC card as the initial POC system. Many more server platforms are also supported.
-
 
 ## Setup and Installation
 Pre-requisites:
@@ -210,6 +208,7 @@ qm::sync(); // blocking call, will wait for the OPX1000 to initialize the stream
     ```python
     send_to_stream(outgoing_stream, outgoing_pkt)
     # Receiving a packet will block the PPU core until it is received.
+    # For a receive bounded to a fixed window, see Time-Bounded Receive below.
     receive_from_stream(incoming_stream, target_variable=incoming_pkt)
     ```
 - C++
@@ -250,6 +249,52 @@ qm::sync(); // blocking call, will wait for the OPX1000 to initialize the stream
         out_stream->send(outgoing_pkt);
     }
     ```
+
+### Time-Bounded Receive
+{{ requirement("QOP", "3.10") }} {{ requirement("QOPA", "2.3.0") }} {{ requirement("QUA", "1.6.0") }} {{ requirement("OPNIC", "1.1.0") }}
+
+By default, {{f("qm.qua.receive_from_stream")}} blocks the PPU core until a packet arrives, so the program timing depends on the server.
+A time-bounded receive waits a fixed window instead, and then reports whether a packet arrived.
+To use it, pass both `duration` and `is_valid`:
+
+| Parameter  | Type | Value | Behavior |
+|------------|------|-------|----------|
+| `duration` | Python `int`, not a QUA variable | 1000 to 2<sup>24</sup> − 1 clock cycles (4 µs to about 67 ms) | The receive always takes exactly `duration` clock cycles, even if no packet arrives. |
+| `is_valid` | QUA boolean, from `declare(bool)` | Set at the end of the window | `True` if a packet was received, `False` otherwise. |
+
+Rules:
+
+- Pass `duration` and `is_valid` together, or omit both for the blocking receive. A `duration` below 1000 fails compilation.
+- Time-bounded receive is supported only for OPNIC streams, not for client input streams.
+- Each receive reads at most one packet. If the server sends more than one packet, the first is received and the rest stay queued on the server for the next {{f("qm.qua.receive_from_stream")}} on that stream.
+- A packet that arrives after the window closes is not dropped: it stays queued on the server and the next receive on that stream reads it. The queue size is the buffer size set when declaring the stream on the server (for example, `BUFFER_SIZE` in `qm::IncomingStream`).
+- When `is_valid` is `False`, `target_variable` keeps its previous value. Use it only when `is_valid` is `True`.
+- No change is required on the server side.
+- To keep the rest of the program deterministic, make the branch that handles a valid packet and the branch that handles a missing packet take the same time, for example by padding them with `wait()`.
+
+Example:
+
+```python
+@qua_struct
+class Packet:
+    x: QuaArray[int, 1]
+
+with program() as stream_prog:
+    struct = declare_struct(Packet)
+    is_valid = declare(bool)
+    incoming_stream = declare_input_stream("opnic", 1, Packet)
+
+    # Wait exactly 1000 clock cycles (4 us) for a packet
+    receive_from_stream(incoming_stream, target_variable=struct, is_valid=is_valid, duration=1000)
+
+    # Use the packet only if it arrived within the window
+    with if_(is_valid):
+        assign(struct.x[0], struct.x[0] + 1)
+        wait(100)
+    with else_():
+        # No packet arrived: pad so both branches take the same time
+        wait(100)
+```
 
 ### Hello OPNIC Interface Quantum
 In this example, we will show how to declare a packet, initialize a stream,
@@ -523,3 +568,42 @@ send a variable from OPX1000 to the server, do something with it, and send it ba
         CUDA::cudart
     )
     ```
+
+## Multi-OPX1000 Support
+{{ requirement("QOP", "3.10") }} {{ requirement("QOPA", "2.3.0") }} {{ requirement("QUA", "1.6.0") }} {{ requirement("OPNIC", "1.1.0") }}
+
+Starting from QOP 3.10, QOPA 2.3.0, and qm-qua 1.6.0, a single OPNIC can exchange streams with a cluster of more than one OPX1000 chassis.
+Streams, packets, and the handshake work as described in [Basic Syntax and Examples](#basic-syntax-and-examples).
+QOPA shows the OPNIC connection to each OPX1000 in the cluster topology.
+
+For the optical connections between the OPNIC and the OPX1000s, see the [Cluster with OPNIC](../Hardware/OPX1000_installation.md#__tabbed_2_7) tab of the OPX1000 connectivity diagrams.
+
+## Appendix: Reducing Server-Side Jitter
+
+Latency between the OPX1000 and the server application depends on how fast the server reacts to incoming packets.
+On a general-purpose Linux host, the operating system can interrupt or slow down the application, which adds latency jitter.
+The following runtime settings reduce OS-induced jitter on Linux hosts. They don't require a reboot.
+
+!!! Warning
+    These settings change system-wide behavior and require root privileges.
+    Record the current value of every setting before you change it, and restore all settings when you finish running the latency-sensitive application.
+    Server-specific settings may vary by vendor and hardware configuration. When in doubt, consult the system vendor.
+
+1. **Dedicate a CPU core to the application.** Choose one physical core for the application, and take its hyper-thread sibling offline, so no other thread shares the core.
+2. **Disable real-time throttling.** By default, Linux pauses real-time processes for a short time every second. Disable this throttling (`kernel.sched_rt_runtime_us`) so a busy-polling application isn't paused.
+3. **Fix the CPU clock.** Set the CPU frequency governor of the dedicated core to `performance`, and disable turbo boost, so the clock frequency stays constant.
+4. **Disable deep C-states on the dedicated core only.** Waking from a deep idle state adds latency. Disable deep C-states only on the dedicated core: disabling them on all cores increases latency spikes.
+5. **Disable transparent hugepages.** Background memory compaction can stall the application.
+6. **Disable the NMI and soft-lockup watchdog.**
+7. **Steer interrupts away from the dedicated core.** Stop `irqbalance`, which would undo the change, and set the affinity of all IRQs to the other cores. Some kernel-managed IRQs can't be moved.
+8. **Run the application pinned, with real-time priority and locked memory.**
+    - Pin the application to the dedicated core, for example with `taskset`.
+    - Run it with a real-time scheduling policy, for example `chrt -f 80` (`SCHED_FIFO`, priority 80).
+    - Lock the application's memory by calling `mlockall(MCL_CURRENT | MCL_FUTURE)` in the application code.
+9. **Verify the settings on the running process.** Check its CPU affinity (`taskset -p`), scheduling policy (`chrt -p`), and locked memory (`VmLck` in `/proc/<pid>/status`).
+10. **Restore all settings** in reverse order when you finish.
+
+The following changes showed no measurable improvement: moving all other tasks and kernel threads off the dedicated core, restricting the kernel workqueue CPU mask, raising the minimum CPU frequency, and disabling NUMA balancing.
+
+The timer tick and RCU callbacks can still run on the dedicated core and cause remaining latency spikes of a few microseconds.
+The kernel boot options `isolcpus`, `nohz_full`, and `rcu_nocbs` address these sources, but they require changing the kernel command line and rebooting the server.

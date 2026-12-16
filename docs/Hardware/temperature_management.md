@@ -51,9 +51,9 @@ Choose the relevant hardware tab below.
 
     ### Airflow and Thermal Protection
 
-    The OPX1000 chassis is designed to minimize maintenance requirements. It does not use dense meshes or air filters, and its mechanical structure is designed to allow free airflow while limiting dust accumulation.
+    The OPX1000 is designed to minimize maintenance requirements. It does not use dense meshes or air filters, and its mechanical structure is designed to allow free airflow while limiting dust accumulation.
 
-    Air enters from the FEM side of the chassis and exits from the fan side. To keep the system stable and quiet, avoid blocking airflow on either side of the chassis.
+    Air enters from the FEM side of the OPX1000 and exits from the fan side. To keep the system stable and quiet, avoid blocking airflow on either side of the OPX1000.
 
     The system implements over-temperature shutdown logic to protect the hardware from permanent damage. Software alerts are raised before shutdown, allowing the user to correct the issue before the system reaches a protection limit.
 
@@ -65,16 +65,16 @@ Choose the relevant hardware tab below.
 
     Blocked airflow on either side of the system can reduce thermal performance.
 
-    - Check both the front and rear sides of the chassis for airflow obstructions.
-    - Pay particular attention to dense cable routing near the FEM front panel, for example SMA cables bundled too close to the chassis face.
+    - Check both the front and rear sides of the OPX1000 for airflow obstructions.
+    - Pay particular attention to dense cable routing near the FEM front panel, for example SMA cables bundled too close to the OPX1000 front panel.
     - Route cables up or down outside the system frame before routing them to the side.
-    - Do not operate the chassis with a missing FEM or a missing blank FEM, since open slots can disturb airflow, increase fan speed, and lead to thermal shutdown.
+    - Do not operate the OPX1000 with a missing FEM or a missing blank FEM, since open slots can disturb airflow, increase fan speed, and lead to thermal shutdown.
 
     #### Fan Failure
 
     Fan failure is reported in the QOPA web interface.
 
-    - The chassis has six fans and can continue operating with five.
+    - The OPX1000 has six fans and can continue operating with five.
     - Losing one fan does not degrade system functionality, but it can increase the noise emitted by the system.
     - Fans are hot-swappable, so they can be replaced without powering the system down.
     - Until a replacement fan is available, keep the faulty fan installed to avoid excessive airflow escape.
@@ -100,7 +100,7 @@ Choose the relevant hardware tab below.
     Additional cleaning guidance:
 
     - The internal structure is designed to be resilient to dust accumulation.
-    - Do not insert foreign objects into chassis slots in an attempt to clean them.
+    - Do not insert foreign objects into OPX1000 slots in an attempt to clean them.
     - Fan modules generally remain clean, but they can be inspected and cleaned with the same vacuum method while the system is powered down.
     - There is no need to remove FEM modules to inspect for dust contamination.
     - Do not tamper with any connectors during cleaning.
@@ -117,7 +117,7 @@ Choose the relevant hardware tab below.
 
     ### Airflow Guidelines
 
-    The Octave uses two software-controlled rear fans that draw air into the unit. Warm air exits through the front panel near the center of the chassis, in front of the up-converters.
+    The Octave uses two software-controlled rear fans that draw air into the unit. Warm air exits through the front panel near the center of the unit, in front of the up-converters.
 
     - Do not place equipment on top of the Octave.
     - Leave clearance above the unit to allow the warm air to exit. One rack unit of free space is recommended.

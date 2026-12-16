@@ -17,8 +17,8 @@ Here you can find release notes and version files for the latest version of QOP 
 
 *SHA-256 checksum:* `12c98219a3f388c66df81e287401f2028281d433bed920cb214a84b613440163`
 
-- Required for OPX1000 chassis revision E. Chassis revision E units ship with this version preinstalled.
-- Earlier chassis revisions can remain on QOPF 1.1.0 or update to 1.2.0.
+- Required for OPX1000 chassis revision E. OPX1000 chassis revision E units ship with this version preinstalled.
+- Earlier OPX1000 chassis revisions can remain on QOPF 1.1.0 or update to 1.2.0.
 
 ## QOPF 1.1.0
 

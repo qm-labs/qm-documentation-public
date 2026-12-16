@@ -24,10 +24,7 @@ For the changes in each OPNIC software release, see [OPNIC Releases](../Releases
 
 ## OPNIC Installation in the Host Server
 
-Step 4 can be used to update the OPNIC firmware.
-If the system was previously configured, you can skip directly to step 4.
-
-??? "Step 1: OPNIC Mechanical Assembly"
+??? "OPNIC Mechanical Assembly"
 
     1. Power down the server completely and disconnect it from all power sources, then install the OPNIC in the server's designated PCIe slot
         * Mechanical assembly manual example for tray-based riser server [OPNIC Assembly Guide](assets/opnic_installation_in_a_server.pdf)
@@ -39,300 +36,157 @@ If the system was previously configured, you can skip directly to step 4.
         * Run the following command: `sudo update-pciids`
         * Verify the OPNIC is properly recognized by running `lspci` and confirm you see the device listed as: **Serial controller: Quantum Machines OPNIC**
 
-??? "Step 2: OPNIC Connection Schema"
+??? "OPNIC Connection Schema"
 
-    OPNIC communication requires an Ethernet connection between the OPX1000 chassis and the server and an optical connection between the OPNIC and the OPX1000 chassis. Please follow these guidelines:
+    OPNIC communication requires an Ethernet connection between the OPX1000 and the server and an optical connection between the OPNIC and the OPX1000. Please follow these guidelines:
 
     * Make sure slot 1 is populated by an FEM or contact Quantum Machines support for an alternative connectivity configuration.
-    * Connect the 2 QSFP-MPO adapters to the relevant ports in the OPNIC.
-    * Connect the MPO optical cables from the OPNIC to the OPX1000 according to the diagram:
-
-        - **Make sure to connect Comm 4 to the OPNIC port 0 (closer to SMA, notice orientation according to the sketch).**
-
-        - **Make sure both MPO optical cables are identical and of the same length.**
-
-        ![OPNIC-OPX1000 Connection](assets/OPNIC_Connection.png)
-
-        !!! Note
-            The sketch illustrates the connection to a Rev. C chassis.
-
-            If the OPNIC is connected to a Rev. B chassis, use the provided [adapter kit](assets/OPX1000%20Chassis%20B%20to%20C%20adapter%20kit.pdf), or use a patched MPO optical cables, which are sometimes pink.
+    * Optical connection - connect the OPNIC to the OPX1000s according to the [Cluster with OPNIC](OPX1000_installation.md#__tabbed_2_7) tab of the OPX1000 connectivity diagrams, under the section for your number of OPX1000s.
 
     * Network Communication - Ethernet connections should be based on the specific site/IT connectivity guidelines.
 
         **Make sure you can ping the OPX1000 from the server. The easiest way is to ensure they are on the same subnet. Alternatively, routing can be defined, please contact your IT department for support.**
 
-??? "Step 3: OPNIC Drivers Installation and Update"
+### OPNIC Drivers Installation and Update
 
-    === "Release>=1.0.0"
+=== "Release>=1.1.0"
 
-        Starting from OPNIC release 1.0.0, the package now includes an automatic installation script that installs all the necessary OPNIC drivers, services, and components.
-        Before installing, complete the server setup described in [Appendix 1](#appendix-1-server-installation).
+    Starting from OPNIC release 1.1.0, the OPNIC software is installed from the QM package repository with `apt-get`. For a server without internet access, use the installation script from the release zip instead.
+    Before installing, complete the server setup described in [Appendix 1](#appendix-1-server-installation).
 
-        1. Download the OPNIC software package that matches your server architecture and CUDA GPU support requirement from [OPNIC Releases](../Releases/opnic_releases.md). Copy the directory into the server and unzip it.
+    1. If you are upgrading from OPNIC 1.0.x, remove the existing installation first, whichever installation method you use next. Skip this step for a new installation, or when upgrading from 1.1.0 or later.
 
-        2. Enter the extracted release directory and add execute permissions to the scripts. Replace `<release_number>` with the downloaded release number:
+        Run the uninstall script from the 1.0.x release package that you installed from. Replace `<release_number>` with that release number:
+
+        ```bash
+        cd opnic-release-<release_number>
+        sudo ./uninstall.sh
+        ```
+
+    2. Install the OPNIC software using one of the following methods. Both methods also install the OPNIC FPGA image, and flash it if the OPNIC runs a different version.
+
+        === "Server with internet access (recommended)"
+
+            Set up access to the QM package repository with the [setup script](../Releases/package_access.md#set-up-with-the-setup-script-linux), then install the OPNIC toolkit:
+
+            ```bash
+            sudo apt-get update
+            sudo apt-get install opnic-toolkit
+            ```
+
+            For a server without CUDA GPU support, install `opnic-toolkit-no-cuda` instead.
+
+        === "Server without internet access"
+
+            Download the release zip that matches your server architecture and CUDA GPU support requirement from [OPNIC Releases](../Releases/opnic_releases.md), copy it to the server, and unzip it.
+            Enter the extracted release directory and run the installer for your selected variant:
 
             ```bash
             cd opnic-release-<release_number>
-            chmod +x install.sh
-            chmod +x uninstall.sh
+            sudo ./install.sh            # CUDA variant
+            sudo ./install-no-cuda.sh    # No-CUDA variant
             ```
 
-            For the no-CUDA variant, also add execute permission to its installer:
+    3. Wait for the installation to finish, then update the PCI device database:
 
-            ```bash
-            chmod +x ./install-no-cuda.sh
-            ```
-
-        3. If your server already has an earlier OPNIC release installed, run the uninstall script from the new release package to remove the existing installation. Skip this step for a new installation:
-
-            ```bash
-            sudo ./uninstall.sh
-            ```
-        4. Run the installer for your selected variant:
-
-            **CUDA variant:**
-
-            ```bash
-            sudo ./install.sh
-            ```
-
-            **No-CUDA variant:**
-
-            ```bash
-            sudo ./install-no-cuda.sh
-            ```
-
-            Wait for the installation to finish, then update the PCI device database:
-
-            ```bash
-            sudo update-pciids
-            ```
-        5. Verify the installation by running:
-
-            ```bash
-            opnic -vv version
-            ```
-            Example output should look like:
-
-            ```bash
-            Cli Version: x.x.x.x
-            SDK Version: x.x.x.x
-            Service version: x.x.x.x
-            Driver version: x.x.x.x
-            FPGA version [OPNIC-262xyz]: x.x.x.x
-            PLL version [OPNIC-262xyz]: x.x.x.x
-            ```
-            Where `OPNIC-262xyz` is the OPNIC's serial number, used to  identify it for pairing with the OPX1000.
-
-        6. Pair the OPNIC via the Admin Panel - select the correct OPNIC from "Available devices" according to its S/N found in step 5, and click "Connect":
-            ![OPNIC Pairing](assets/OPNIC_Pair_QOPA2.png)
-        7. Pairing and synchronization complete automatically after the cluster restarts:
-            ![OPNIC Connection](assets/OPNIC_Connected_QOPA2.png)
-
-    === "Release<=0.9"
-        Starting from QOP 3.7 OPNIC is supported through QOPA2 and an automated service, enabling communication, synchronization, and setup.
-
-        1. Download the OPNIC software package [here](https://qmpublic.s3.amazonaws.com/OPNIC/opnic_releases_0.9.zip). Copy the directory into the server and unzip it.
-
-        2. Add execute permissions:
-
-            ```bash
-            cd opnic-driver/scripts
-            chmod +x install.sh
-            chmod +x uninstall.sh
-            cd ../..
-            ```
-
-        3. Install Driver:
-
-            ```bash
-            cd opnic-driver
-            make
-            sudo make install
-            cd ..
-            ```
-
-        4. Install SDK:
-
-            ```bash
-            sudo apt install libssl-dev
-            cd opnic-sdk
-            cmake --preset cuda
-            sudo cmake --build build -- install
-            cd ..
-            ```
-
-        5. Verify installation of opnic libraries:
-
-            ```bash
-            ls -la /usr/local/lib
-            ```
-            And verify that the following files are present: `libopnic.so`, `libopnic-cuda.so`.
-
-        6. Install cli service:
-
-            ```bash
-            cd opnic-service
-            pip install --break-system-packages ./opnic_cli-0.1.1-py3-none-any.whl
-            ```
-
-            Continue according to system architecture:
-
-            * ARM servers:
-
-            ```bash
-            cp ./opnic-service_0.1.0_arm64.deb /tmp/
-            cp ./opnic-service-systemd_0.1.0_arm64.deb /tmp/
-            sudo apt install /tmp/opnic-service_0.1.0_arm64.deb /tmp/opnic-service-systemd_0.1.0_arm64.deb
-            cd ..
-            ```
-
-            * x64 servers:
-
-            ```bash
-            cp ./opnic-service_0.1.0_amd64.deb /tmp/
-            cp ./opnic-service-systemd_0.1.0_amd64.deb /tmp/
-            sudo apt install /tmp/opnic-service_0.1.0_amd64.deb /tmp/opnic-service-systemd_0.1.0_amd64.deb
-            cd ..
-            ```
-
-        7. Install Avahi service and reboot your system:
-
-            ```bash
-            cd avahi-publisher
-            chmod +x install.sh
-            sudo ./install.sh
-            cd ..
-            sudo reboot now
-            ```
-
-        8. Check service is running and versions are up to date:
-
-            ```bash
-            systemctl status opnic
-            ```
-
-            response should look like this:
-
-            ```bash
-            ● opnic.service - Opnic service
-                Loaded: loaded (/usr/lib/systemd/system/opnic.service; enabled; preset: enabled)
-                Active: active (running) since Tue 2026-06-09 13:35:18 UTC; 11min ago
-            ```
-
-        9. Find your OPNIC S/N:
-
-            ```bash
-            opnic -vv version
-            ```
-
-            FPGA and PLL versions should show the S/N:
-
-            ```bash
-            Cli Version: x.x.x.x
-            SDK Version: x.x.x.x
-            Service version: x.x.x.x
-            Driver version: x.x.x.x
-            FPGA version [OPNIC-262xyz]: x.x.x.x
-            PLL version [OPNIC-262xyz]: x.x.x.x
-            ```
-
-        10. Validate the server is accessible: Run the following command from another machine in the same subnet. Fill in your server's IP address.
-
-            ```bash
-            curl -v http://<server-ip>:8080
-            ```
-
-            Response should resemble the following:
-
-            ```bash
-            *   Trying <server-ip>:8080...
-            * Connected to <server-ip> (<server-ip>) port 8080
-            > GET / HTTP/1.1
-            > Host: <server-ip>:8080
-            > User-Agent: curl/8.5.0
-            > Accept: */*
-            >
-            < HTTP/1.1 404 Not Found
-            < Content-Length: 15
-            < Server: Crow/master
-            < Connection: Keep-Alive
-            <
-            404 Not Found
-            * Connection #0 to host <server-ip> left intact
-            ```
-
-        11. Pair the OPNIC via the Admin Panel - select the correct OPNIC from "Available devices" according to it's S/N found in step 9, and click "Connect":
-            ![OPNIC Pairing](assets/OPNIC_Pair_QOPA2.png)
-        12. Following system restart - the opnic pairing and sync will automate:
-            ![OPNIC Connection](assets/OPNIC_Connected_QOPA2.png)
-
-
-
-??? "Step 4: OPNIC Firmware Update"
-
-    The OPNIC firmware consists of two separate images which can be updated using the OPNIC CLI tool:
-
-    **FPGA Image**: The bitfile that is loaded into the OPNIC FPGA. This image is responsible for the PCIe interface and the communication with the OPX.
-
-    **PLL configuration**: The OPNIC clock configuration, will rarely update.
-
-    1. Check the version by running:
-
+        ```bash
+        sudo update-pciids
         ```
+
+    4. Verify the installation by running:
+
+        ```bash
         opnic -vv version
         ```
+        Example output should look like:
 
-    2. Validate that the output indeed shows the latest FPGA and PLL images:
-
+        ```bash
+        Cli Version: x.x.x.x
+        SDK Version: x.x.x.x
+        Service version: x.x.x.x
+        Driver version: x.x.x.x
+        FPGA version [OPNIC-262xyz]: x.x.x.x
+        PLL version [OPNIC-262xyz]: x.x.x.x
         ```
-        Image version: 05.00.57
-        PLL Version: 0xac
-        ```
+        Where `OPNIC-262xyz` is the OPNIC's serial number, used to  identify it for pairing with the OPX1000.
 
-    3. Update by flashing the latest image when versions are outdated:
+    5. Pair the OPNIC via the Admin Panel - select the correct OPNIC from "Available devices" according to its S/N found in step 4, and click "Connect":
+        ![OPNIC Pairing](assets/OPNIC_Pair_QOPA2.png)
+    6. Pairing and synchronization complete automatically after the cluster restarts:
+        ![OPNIC Connection](assets/OPNIC_Connected_QOPA2.png)
 
-        ```
-        opnic flash --image <path_to_image>
-        opnic flash --pll <path_to_pll_file>
-        ```
+=== "Release 1.0.x"
 
-        !!! Note
-            Applicable when installing a new system or updating from a version earlier than *5.00.57*
+    Starting from OPNIC release 1.0.0, the package now includes an automatic installation script that installs all the necessary OPNIC drivers, services, and components.
+    Before installing, complete the server setup described in [Appendix 1](#appendix-1-server-installation).
 
-            while connected to the internet run:
-            ```
-            sudo update-pciids
-            ```
+    1. Download the OPNIC software package that matches your server architecture and CUDA GPU support requirement from [OPNIC Releases](../Releases/opnic_releases.md). Copy the directory into the server and unzip it.
 
-    4. Once the flash has ended, reset the card by running:
+    2. Enter the extracted release directory and add execute permissions to the scripts. Replace `<release_number>` with the downloaded release number:
 
-        ```
-        opnic reset-card
-        ```
-
-    5. Restart the server:
-
-        ```
-        sudo reboot
+        ```bash
+        cd opnic-release-<release_number>
+        chmod +x install.sh
+        chmod +x uninstall.sh
         ```
 
-    6. Firmware update is supported by new drivers.
+        For the no-CUDA variant, also add execute permission to its installer:
 
-        * Follow the driver installation steps described in Step 3.
-        * Repeat Firmware validation upon completion.
+        ```bash
+        chmod +x ./install-no-cuda.sh
+        ```
 
+    3. If your server already has an earlier OPNIC release installed, run the uninstall script from the new release package to remove the existing installation. Skip this step for a new installation:
+
+        ```bash
+        sudo ./uninstall.sh
+        ```
+    4. Run the installer for your selected variant:
+
+        **CUDA variant:**
+
+        ```bash
+        sudo ./install.sh
+        ```
+
+        **No-CUDA variant:**
+
+        ```bash
+        sudo ./install-no-cuda.sh
+        ```
+
+        Wait for the installation to finish, then update the PCI device database:
+
+        ```bash
+        sudo update-pciids
+        ```
+    5. Verify the installation by running:
+
+        ```bash
+        opnic -vv version
+        ```
+        Example output should look like:
+
+        ```bash
+        Cli Version: x.x.x.x
+        SDK Version: x.x.x.x
+        Service version: x.x.x.x
+        Driver version: x.x.x.x
+        FPGA version [OPNIC-262xyz]: x.x.x.x
+        PLL version [OPNIC-262xyz]: x.x.x.x
+        ```
+        Where `OPNIC-262xyz` is the OPNIC's serial number, used to  identify it for pairing with the OPX1000.
+
+    6. Pair the OPNIC via the Admin Panel - select the correct OPNIC from "Available devices" according to its S/N found in step 5, and click "Connect":
+        ![OPNIC Pairing](assets/OPNIC_Pair_QOPA2.png)
+    7. Pairing and synchronization complete automatically after the cluster restarts:
+        ![OPNIC Connection](assets/OPNIC_Connected_QOPA2.png)
 
 ## Appendix 1: Server Installation
 
 ### Minimum OPX1000 Configuration
 
-The OPX1000 requires both of the following minimum versions:
-
-* QOP: {{ requirement("QOP", "3.7") }} or later.
-* QOPA: {{ requirement("QOPA", "2.0.0") }} or later.
+For the minimum QOP, QOPA, and qm-qua versions that each OPNIC release requires, see the Compatibility section of that release in [OPNIC Releases](../Releases/opnic_releases.md).
 
 ### Minimum OPNIC Host Server Configuration
 

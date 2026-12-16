@@ -194,7 +194,7 @@ This optimization ensures that there are no gaps formed in a deterministic case.
 
 The syncing duration also depends on the system topology, that is, the relative location of the channels being aligned.
 When the channels are on the same module (either the same OPX+ or the same FEM of an OPX1000) the sync is fastest. 
-Synchronization across different FEMs within an OPX1000 introduces a slightly longer delay, while the longest delay occurs when syncing channels across different OPX chassis. 
+Synchronization across different FEMs within an OPX1000 introduces a slightly longer delay, while the longest delay occurs when syncing channels across different OPX1000s. 
 Therefore there might be different gaps in non-deterministic align depending on which channels are aligned. 
 
 !!! Note

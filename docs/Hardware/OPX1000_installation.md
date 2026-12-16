@@ -12,15 +12,15 @@ The rack, power, and network requirements can be found [here](assets/OPX1000%20S
 Instructions for rack mounting and grounding the OPX1000 can be found [here](assets/OPX1000%20Rack%20Mounting%20and%20Installation%20Guide.pdf).
 
 !!! Note
-    OPX1000 chassis shipped before May 2024 use an older rail revision that is not mechanically compatible with newer chassis.
-    If you are rearranging the rack and have older chassis, please keep each rail pair with its original chassis.
-    Do not leave rails installed in the rack and mount a different chassis generation on them.
+    OPX1000s shipped before May 2024 use an older rail revision that is not mechanically compatible with newer OPX1000s.
+    If you are rearranging the rack and have older OPX1000s, please keep each rail pair with its original OPX1000.
+    Do not leave rails installed in the rack and mount a different OPX1000 generation on them.
 
 ## Cluster
 
-A **cluster** is a synced, fully connected system of OPX1000 Chassis, Octaves, and other QM devices.
+A **cluster** is a synced, fully connected system of OPX1000s, Octaves, and other QM devices.
 A cluster can comprise one or more OPX1000 and may or may not include Octaves.
-All FEMs within a single OPX1000 chassis are automatically included in the cluster.
+All FEMs within a single OPX1000 are automatically included in the cluster.
 
 The cluster can be managed and configured via the Admin Panel. Through the Admin Panel, one can check the cluster's health status and topology,
 restart the cluster, configure clock settings, access logs, and more. As detailed below, multiple clusters can exist in the same network and be managed by the Admin Panel.
@@ -30,11 +30,11 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address or hos
 
 1. Verify you have all the [required components](#required-components-for-the-installation).
 2. Mount the system in its designated place. Instructions for rack mounting the OPX1000 can be found [here](#rack-mounting-and-grounding-installation-guide).
-3. Insert the FEMs into the chassis:
-    1. Ensure the chassis is powered off before inserting or removing a FEM. Inserting or removing a FEM while the chassis is powered on can damage the FEM or the chassis.
+3. Insert the FEMs into the OPX1000 chassis:
+    1. Ensure the OPX1000 is powered off before inserting or removing a FEM. Inserting or removing a FEM while the OPX1000 is powered on can damage the FEM or the OPX1000 chassis.
     2. To prevent static discharge that can damage the FEM, please use the provided ESD gloves before touching or handling the FEMs.
-    3. Slide FEM into an empty slot in the chassis.
-    4. Ensure that the FEM is fully inserted and that the FEM panel is flush with the chassis panel. If it is not, check that the captive screws or ejectors are not obstructing the insertion.
+    3. Slide FEM into an empty slot in the OPX1000 chassis.
+    4. Ensure that the FEM is fully inserted and that the FEM panel is flush with the OPX1000 chassis panel. If it is not, check that the captive screws or ejectors are not obstructing the insertion.
     5. Secure the FEM in place using the captive screws.
     6. Repeat for all FEMs, also install the provided blank FEMs in any remaining empty slots.
         1. Turning on the system without all the FEM installed, or the blank FEMs, can cause the system to overheat, which will increase fan speed and can cause the system to shut down to protect itself from damage.
@@ -46,15 +46,15 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address or hos
         2. Optional: Label each OPX1000 with its controller (con) number and IP address on both the front and back panels, to speed up connectivity and troubleshooting.
         3. QSync: Connect the others OPX1000's QSync port to the *main* OPX1000's QSync ports via the supplied QSync unshielded Ethernet cable. Please see the [connectivity scheme](#connectivity-scheme) for more details.
         4. Data: Connect the others OPX1000's Comm port to the *main* OPX1000's Comm ports via the supplied optical cables. Remove the connectors' protectors, if present, and press the optical cables firmly into the ports until a click is heard, ensuring a proper connection. Please see the [connectivity scheme](#connectivity-scheme) for more details.
-        5. Clock: Connect the others OPX1000's clock input to the *main* OPX1000's clock outputs via the supplied SMA cables. Make sure to use the QM-provided cables, or alternatively make sure to use cables of the same type and length, to keep the distributed clock aligned across the chassis. Please see the [connectivity scheme](#connectivity-scheme) for more details.
+        5. Clock: Connect the others OPX1000's clock input to the *main* OPX1000's clock outputs via the supplied SMA cables. Make sure to use the QM-provided cables, or alternatively make sure to use cables of the same type and length, to keep the distributed clock aligned across the OPX1000s. Please see the [connectivity scheme](#connectivity-scheme) for more details.
     2. Octaves:
-        1. If there are any Octaves, first connect the OPX1000 chassis clock, then connect the octave clock inputs to the lowest numbered available OPX1000 clock output, in order.
+        1. If there are any Octaves, first connect the OPX1000 clock, then connect the octave clock inputs to the lowest numbered available OPX1000 clock output, in order.
         2. If all OPX1000es' clock outputs have been used, and there are still unconnected Octaves, then connect the Octave's clock input to other Octave's clock outputs.
     3. Optional: Connect any of the *main* OPX1000 clock inputs to an external reference clock.
 
         !!! Note
             When connecting an external reference clock, only one clock input can be active at a time.
-            On chassis revision E and later, any unused clock input must be terminated with a 50 Ω SMA
+            On OPX1000 chassis revision E and later, any unused clock input must be terminated with a 50 Ω SMA
             terminator or connected to a non-transmitting source—it must not be left floating.
             See [Connecting External Clock](../Guides/qop_clock.md#connecting-external-clock) for details.
 
@@ -78,7 +78,7 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address or hos
       `cluster_name` is optional and only required for multiple clusters connected with a QM router (according to [network configuration](network_and_router.md#network-overview-and-configuration) B or D).
 
 !!! Important
-    When connecting SMA cables to the OPX1000 chassis or FEMs, always use a properly torqued wrench set to 0.3-0.6 Newton-meter (Nm). Applying excessive torque or over-tightening may damage the connectors.
+    When connecting SMA cables to the OPX1000 or FEMs, always use a properly torqued wrench set to 0.3-0.6 Newton-meter (Nm). Applying excessive torque or over-tightening may damage the connectors.
 
 !!! Note
     On the MW-FEM, the Analog Input ports protrude 0.75 mm more than the Analog Output ports. This difference is by design and does not affect functionality.
@@ -90,8 +90,8 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address or hos
 
 #### Power Consumption
 
-The chassis draws approximately 400W, and each FEM adds approximately 100-150W.
-A fully populated chassis draws up to 1.6kW.
+The OPX1000 chassis draws approximately 400W, and each FEM adds approximately 100-150W.
+A fully populated OPX1000 draws up to 1.6kW.
 All consumed power is dissipated as heat, so the same figures apply when planning cooling.
 
 The actual draw depends on the number of installed FEMs, the running program (mostly the outputs' duty cycle), and the output settings (for example, amplified vs. direct mode and how many output filters are used).
@@ -143,7 +143,7 @@ PSU power cables can be connected or disconnected while the system is running.
 
 ### Required Components for the Installation
 
-The network infrastructure is provided by the customer, with one Ethernet port per chassis.
+The network infrastructure is provided by the customer, with one Ethernet port per OPX1000.
 See the [network overview page](network_and_router.md#network-overview-and-configuration) for the available network configurations.
 
 !!! Note
@@ -159,7 +159,7 @@ See the [network overview page](network_and_router.md#network-overview-and-confi
 
 ### Adding FEMs to an Existing System
 
-To add one or more FEMs to an already-configured chassis:
+To add one or more FEMs to an already-configured OPX1000:
 
 1. Shut down the system.
 2. Remove the blank FEMs from the target slots, then install the new FEMs following the physical installation steps in the [installation procedure](#installation-procedure), including the ESD-handling precautions.
@@ -183,7 +183,7 @@ The *main* OPX1000 can be connected to an external reference clock.
 A single OPX1000 can distribute the clock for up to four additional OPX1000 and/or Octaves.
 
 If more than five OPX1000 are used, a tree-like connectivity is needed: the *main* OPX1000 distributes the clock to OPX1000 2-5.
-OPX1000 2-5 distributes the clock to additional OPX1000 units, etc. 
+OPX1000 2-5 distributes the clock to additional OPX1000 units, etc.
 See the tables below for more details.
 
 Please make sure to connect the OPX1000 to the clock output ports in order, starting from clock output port 1.
@@ -209,17 +209,22 @@ as shown below.
 
 Make sure to press the optical cables firmly into the ports until a click is heard, ensuring a proper connection.
 
+<strong style="color: #2e8b57;">OPNIC</strong>
+
+An [OPNIC](OPNIC_Installation.md) connects to the cluster with MPO optical cables.
+The connections differ with the number of OPX1000s; see the [Cluster with OPNIC](#__tabbed_2_7) tab below.
+
 !!! Note
 
-    Chassis with revision starting with `C` (or newer), such as `C00` are not compatible with revision `B`, such as `B05`.
-    To create a cluster with different chassis revisions, special adapters must be installed on all `B` chassis.
+    OPX1000 chassis with a revision starting with `C` (or newer), such as `C00` are not compatible with revision `B`, such as `B05`.
+    To create a cluster with different OPX1000 chassis revisions, special adapters must be installed on all revision `B` OPX1000 chassis.
     The adapter kit installation guide can be found [here](assets/OPX1000%20Chassis%20B%20to%20C%20adapter%20kit.pdf).
     Please contact QM support for more information.
-    The chassis revision can be found on the sticker on the back of the chassis, on the bottom left.
+    The OPX1000 chassis revision can be found on the sticker on the back of the OPX1000, on the bottom left.
 
 !!! Note
 
-    There is a minimal number of FEMs needed per Chassis, depending on the number of OPX1000 in the system:
+    There is a minimal number of FEMs needed per OPX1000, depending on the number of OPX1000 in the system:
 
     - For 2-3 OPX1000, each one needs to have at least one FEM installed in slot 1.
     - For 4-5 OPX1000, each one needs to have at least two FEMs installed in slots 1 and 5.
@@ -255,6 +260,10 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     |---------|-----------|---------|-----------|
     | 1       | 4         | 2       | 4         |
 
+    <strong style="color: #2e8b57;">OPNIC</strong>
+
+    For the OPNIC connections, see the [Cluster with OPNIC](#__tabbed_2_7) tab.
+
 
 === "3 OPX1000"
 
@@ -283,6 +292,10 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     | 1       | 4         | 2       | 4         |
     | 1       | 3         | 3       | 4         |
     | 2       | 3         | 3       | 3         |
+
+    <strong style="color: #2e8b57;">OPNIC</strong>
+
+    For the OPNIC connections, see the [Cluster with OPNIC](#__tabbed_2_7) tab.
 
 === "4 OPX1000"
 
@@ -316,6 +329,10 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     | 2       | 3         | 3       | 3         |
     | 2       | 2         | 4       | 3         |
     | 3       | 2         | 4       | 2         |
+
+    <strong style="color: #2e8b57;">OPNIC</strong>
+
+    For the OPNIC connections, see the [Cluster with OPNIC](#__tabbed_2_7) tab.
 
 === "5 OPX1000"
 
@@ -356,11 +373,15 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     | 3       | 1         | 5       | 2         |
     | 4       | 1         | 5       | 1         |
 
+    <strong style="color: #2e8b57;">OPNIC</strong>
+
+    For the OPNIC connections, see the [Cluster with OPNIC](#__tabbed_2_7) tab.
+
 === "6-9 OPX1000"
 
     All OPX1000s need to have at least four FEMs installed in slots 1-4.
 
-    An Optical Switch is needed for the communication connections.
+    A patch panel is needed for the communication connections.
 
     If using fewer than 9 OPX1000, omit the cables that are not needed.
 
@@ -399,8 +420,8 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
     <strong style="color: #1e3a8a;">Communication</strong>
 
-    | OPX1000 | Comm Port | Optical Switch Port |
-    |---------|-----------|---------------------|
+    | OPX1000 | Comm Port | Patch Panel Port |
+    |---------|-----------|------------------|
     | 1       | 3         |          1          |
     | 1       | 4         |          2          |
     | 2       | 3         |          3          |
@@ -420,14 +441,18 @@ Make sure to press the optical cables firmly into the ports until a click is hea
     | 9       | 3         |         17          |
     | 9       | 4         |         18          |
 
+    <strong style="color: #2e8b57;">OPNIC</strong>
 
-=== "10-32 OPX1000"
+    For the OPNIC connections, see the [Cluster with OPNIC](#__tabbed_2_7) tab.
+
+
+=== "10-72 OPX1000"
 
     All OPX1000s need to have at least four FEMs installed in slots 1-4.
 
-    An Optical Switch is needed for the communication connections.
+    A patch panel is needed for the communication connections.
 
-    If using fewer than 32 OPX1000, omit the cables that are not needed.
+    If using fewer than 72 OPX1000, omit the cables that are not needed.
 
     <strong style="color: #b8860b;">Clock</strong>
 
@@ -460,7 +485,72 @@ Make sure to press the optical cables firmly into the ports until a click is hea
 
     <strong style="color: #1e3a8a;">Communication</strong>
 
-    These configurations will be shipped with an Optical Switch that includes connection instructions.
+    These configurations will be shipped with a patch panel that includes connection instructions.
+
+=== "Cluster with OPNIC"
+
+    An [OPNIC](OPNIC_Installation.md) connects to the OPX1000s with MPO optical cables.
+    Clock, QSync, and the minimal number of FEMs follow the tab for your number of OPX1000s.
+
+    ??? "1 OPX1000"
+
+        - Make sure slot 1 is populated by an FEM, or contact Quantum Machines support for an alternative connectivity configuration.
+        - Connect a QSFP-MPO adapter to OPNIC port 0.
+        - **Connect an MPO optical cable from OPNIC port 0 to Comm 4 on the OPX1000. Port 0 is the port closer to the SMA connector; notice the orientation in the sketch.**
+        - **Make sure to follow the connection scheme.**
+
+        ![OPNIC-OPX1000 Connection](assets/OPNIC_Connection.png "OPNIC connection to a single OPX1000")
+
+        !!! Note
+            The sketch illustrates the connection to a Rev. C OPX1000 chassis.
+
+            If the OPNIC is connected to a Rev. B OPX1000 chassis, use the provided [adapter kit](assets/OPX1000%20Chassis%20B%20to%20C%20adapter%20kit.pdf), or use a patched MPO optical cables, which are sometimes pink.
+
+    ??? "2 OPX1000"
+
+        Connect Comm 3 of each OPX1000 directly to an OPNIC port.
+        Comm 4 of the two OPX1000s stays connected to each other, as in the [2 OPX1000](#__tabbed_2_1) tab.
+
+        ![OPNIC-2 OPX1000 Connection](assets/OPNIC_2_OPX1000_Connection.png "OPNIC connection to 2 OPX1000s")
+
+        | OPX1000 con | OPX Comm | OPNIC Port |
+        |-------------|----------|------------|
+        | con1        | 3        | 0          |
+        | con2        | 3        | 1          |
+
+    ??? "3-8 OPX1000"
+
+        A patch panel is required.
+        Connect the OPNIC and Comm 3 and Comm 4 of each OPX1000 to the patch panel according to this table, instead of the Communication table of the tab for your number of OPX1000s.
+        Patch panel ports 1 and 2 connect to the OPNIC, and ports 3-18 connect to OPX1000 con1 to con8.
+        If using fewer than 8 OPX1000s, omit the cables that are not needed.
+
+        ![OPNIC 3-8 OPX1000 Connectivity](assets/OPX1000_OPNIC_3to8_connectivity.png "OPNIC and 3-8 OPX1000 patch panel connectivity")
+
+        | Device       | Port | Patch Panel Port |
+        |--------------|------|------------------|
+        | OPNIC        | 0    | 1                |
+        | OPNIC        | 1    | 2                |
+        | OPX1000 con1 | 3    | 3                |
+        | OPX1000 con1 | 4    | 4                |
+        | OPX1000 con2 | 3    | 5                |
+        | OPX1000 con2 | 4    | 6                |
+        | OPX1000 con3 | 3    | 7                |
+        | OPX1000 con3 | 4    | 8                |
+        | OPX1000 con4 | 3    | 9                |
+        | OPX1000 con4 | 4    | 10               |
+        | OPX1000 con5 | 3    | 11               |
+        | OPX1000 con5 | 4    | 12               |
+        | OPX1000 con6 | 3    | 13               |
+        | OPX1000 con6 | 4    | 14               |
+        | OPX1000 con7 | 3    | 15               |
+        | OPX1000 con7 | 4    | 16               |
+        | OPX1000 con8 | 3    | 17               |
+        | OPX1000 con8 | 4    | 18               |
+
+    ??? "9-72 OPX1000"
+
+        Contact Quantum Machines to get the connection schema.
 
 
 ### Configuring OPX1000 and Octave
