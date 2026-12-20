@@ -15,14 +15,14 @@ You can install OPNIC in one of two ways:
 ## OPNIC 1.1.0
 
 !!! Note
-    When upgrading to 1.1.0 from an earlier release, first run `uninstall.sh` from the release package you installed from, whether you then install with `apt-get` or with the installation script.
+    When upgrading to 1.1.0 from OPNIC 1.0.x, first run `uninstall.sh` from the 1.0.x release package you installed from, whether you then install with `apt-get` or with the installation script.
     Upgrades from 1.1.0 and later do not need this step.
     See [OPNIC Drivers Installation and Update](../Hardware/OPNIC_Installation.md#opnic-drivers-installation-and-update) in the OPNIC Installation Guide.
 
 ### Download
 
 ??? Information "Download the release bundle manually"
-    Choose the bundle that matches your server architecture and CUDA GPU support requirement. The files are on packages.quantum-machines.co: sign in with your token, then open the link again, because the site doesn't return you to the file after sign-in.
+    Choose the bundle that matches your server architecture and CUDA GPU support requirement. The files are on [packages.quantum-machines.co](https://packages.quantum-machines.co). Sign in with your token, then open the link again, because the site does not return you to the file after sign-in.
 
     | Bundle | Architecture | CUDA GPU Support |
     |---|---|---|
@@ -51,7 +51,7 @@ The following changes are relative to OPNIC 1.0.1.
 
 **Added**
 
-- Added support for multiple OPX1000s: a single OPNIC can exchange streams with a cluster of up to 8 OPX1000s. More than 2 OPX1000s require a patch panel. See [Multi-OPX1000 Support](../Guides/OPNIC_Guide.md#multi-opx1000-support).
+- Added support for multiple OPX1000s: a single OPNIC can exchange streams with a cluster of OPX1000s. More than 2 OPX1000s require a patch panel, and for more than 8 OPX1000s, contact Quantum Machines for the connection scheme. See [Multi-OPX1000 Support](../Guides/OPNIC_Guide.md#multi-opx1000-support).
 - Added time-bounded receive from OPNIC streams. With `is_valid` and `duration`, `receive_from_stream()` waits a fixed number of clock cycles for a packet, and then sets `is_valid` to indicate whether a packet arrived, so the program timing stays deterministic. See [Time-Bounded Receive](../Guides/OPNIC_Guide.md#time-bounded-receive).
 - Added the OPNIC FPGA image (bitfile) to the release bundle. The installer copies the image to `/opt/qm/images/qm-<version>.bit` and points `/opt/qm/images/qm.bit` at it. If the OPNIC runs a different image version, the installer flashes the bundled image and then resets the cards. Use `--skip-flash` to install the image without flashing it, or `--skip-bitfile` to skip the image entirely.
 - The OPNIC service now checks the version of the loaded OPNIC driver on startup, and reports an incompatible driver in its status.
@@ -67,7 +67,7 @@ The following changes are relative to OPNIC 1.0.1.
 
 - Fixed corrupted and lost packets between the server and QUA, including with multiple outgoing streams. <!-- PB-1034, OPXK-29790 -->
 - Fixed OPNIC sync failures and hangs, including after a chip signature mismatch, a software reset, or a large packet burst. <!-- OPXK-30226, OPXK-30169, OPXK-31909 -->
-- Fixed a QUA program with OPNIC streams that compiled on one OPX1000 but not on another. <!-- PB-917 -->
+- Fixed QUA programs with OPNIC streams that compiled on one OPX1000 but failed on another. <!-- PB-917 -->
 - Fixed `opnic status` hanging, and permission errors right after installation or boot.
 
 **Known Issues**

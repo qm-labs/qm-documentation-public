@@ -572,7 +572,7 @@ send a variable from OPX1000 to the server, do something with it, and send it ba
 ## Multi-OPX1000 Support
 {{ requirement("QOP", "3.10") }} {{ requirement("QOPA", "2.3.0") }} {{ requirement("QUA", "1.6.0") }} {{ requirement("OPNIC", "1.1.0") }}
 
-Starting from QOP 3.10, QOPA 2.3.0, and qm-qua 1.6.0, a single OPNIC can exchange streams with a cluster of more than one OPX1000 chassis.
+Starting from QOP 3.10, QOPA 2.3.0, and qm-qua 1.6.0, a single OPNIC can exchange streams with a cluster of more than one OPX1000.
 Streams, packets, and the handshake work as described in [Basic Syntax and Examples](#basic-syntax-and-examples).
 QOPA shows the OPNIC connection to each OPX1000 in the cluster topology.
 

@@ -19,9 +19,6 @@ Software on the server consists of three open-source software components that ar
 
 For the changes in each OPNIC software release, see [OPNIC Releases](../Releases/opnic_releases.md).
 
-!!! Warning
-    Avoid running `sudo apt upgrade` on the server, as it may trigger unintended driver updates that are incompatible with the provided OPNIC drivers.
-
 ## OPNIC Installation in the Host Server
 
 ??? "OPNIC Mechanical Assembly"
@@ -40,7 +37,6 @@ For the changes in each OPNIC software release, see [OPNIC Releases](../Releases
 
     OPNIC communication requires an Ethernet connection between the OPX1000 and the server and an optical connection between the OPNIC and the OPX1000. Please follow these guidelines:
 
-    * Make sure slot 1 is populated by an FEM or contact Quantum Machines support for an alternative connectivity configuration.
     * Optical connection - connect the OPNIC to the OPX1000s according to the [Cluster with OPNIC](OPX1000_installation.md#__tabbed_2_7) tab of the OPX1000 connectivity diagrams, under the section for your number of OPX1000s.
 
     * Network Communication - Ethernet connections should be based on the specific site/IT connectivity guidelines.
@@ -49,7 +45,7 @@ For the changes in each OPNIC software release, see [OPNIC Releases](../Releases
 
 ### OPNIC Drivers Installation and Update
 
-=== "Release>=1.1.0"
+=== "Release 1.1.0 and higher"
 
     Starting from OPNIC release 1.1.0, the OPNIC software is installed from the QM package repository with `apt-get`. For a server without internet access, use the installation script from the release zip instead.
     Before installing, complete the server setup described in [Appendix 1](#appendix-1-server-installation).

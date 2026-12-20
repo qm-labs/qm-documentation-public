@@ -228,7 +228,7 @@ The connections differ with the number of OPX1000s; see the [Cluster with OPNIC]
 
     - For 2-3 OPX1000, each one needs to have at least one FEM installed in slot 1.
     - For 4-5 OPX1000, each one needs to have at least two FEMs installed in slots 1 and 5.
-    - For 6-32 OPX1000, each one needs to have at least four FEMs, installed in slots 1-4.
+    - For 6-72 OPX1000, each one needs to have at least four FEMs, installed in slots 1-4.
 
 !!! Note
 
@@ -497,14 +497,13 @@ The connections differ with the number of OPX1000s; see the [Cluster with OPNIC]
         - Make sure slot 1 is populated by an FEM, or contact Quantum Machines support for an alternative connectivity configuration.
         - Connect a QSFP-MPO adapter to OPNIC port 0.
         - **Connect an MPO optical cable from OPNIC port 0 to Comm 4 on the OPX1000. Port 0 is the port closer to the SMA connector; notice the orientation in the sketch.**
-        - **Make sure to follow the connection scheme.**
 
         ![OPNIC-OPX1000 Connection](assets/OPNIC_Connection.png "OPNIC connection to a single OPX1000")
 
         !!! Note
             The sketch illustrates the connection to a Rev. C OPX1000 chassis.
 
-            If the OPNIC is connected to a Rev. B OPX1000 chassis, use the provided [adapter kit](assets/OPX1000%20Chassis%20B%20to%20C%20adapter%20kit.pdf), or use a patched MPO optical cables, which are sometimes pink.
+            If the OPNIC is connected to a Rev. B OPX1000 chassis, use the provided [adapter kit](assets/OPX1000%20Chassis%20B%20to%20C%20adapter%20kit.pdf), or use patched MPO optical cables, which are sometimes pink.
 
     ??? "2 OPX1000"
 

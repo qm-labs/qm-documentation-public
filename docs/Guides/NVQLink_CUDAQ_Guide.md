@@ -69,7 +69,7 @@ config and gates from `config-server`) → the OPX1000 controller → QPU → re
   OPX1000 controller over the low-latency OPNIC link. Release 0.3 requires
   [OPNIC 1.1.0](../Releases/opnic_releases.md#opnic-110) or later.
 <!-- TODO: add the QUAM and quam_config_generator versions required on the calibrator machine for release 0.3. -->
-- A **QM Backend host** running Ubuntu 22.04 or later, with Python 3.11.
+- A **QM Backend host** running Ubuntu 22.04 or 24.04, with Python 3.11.
 - SSH access to the QM Backend host and to the accelerator server, for
   installing/deploying software and reading logs.
 - An access token for the QM package repository, provided by Quantum Machines.
@@ -100,7 +100,7 @@ See the [OPNIC Hybrid Link Guide](OPNIC_Guide.md) for the physical connection an
     1. Set up access to the QM package repository. You need an access token from Quantum Machines.
        [Installing QM Software Packages](../Releases/package_access.md) explains how to get a token, run the setup script, and install packages.
 
-    2. Make sure the host runs Ubuntu 22.04 or later and has Python 3.11 installed. Backend services are compiled for Python 3.11, so they need exactly this version, even if the host also has a newer Python. If Python 3.11 isn't installed, one way to get it is the deadsnakes PPA:
+    2. Make sure the host runs Ubuntu 22.04 or 24.04 and has Python 3.11 installed. Backend services are compiled for Python 3.11, so they need exactly this version, even if the host also has a newer Python. If Python 3.11 isn't installed, one way to get it is the deadsnakes PPA:
 
         ```bash
         sudo add-apt-repository ppa:deadsnakes/ppa
@@ -108,7 +108,7 @@ See the [OPNIC Hybrid Link Guide](OPNIC_Guide.md) for the physical connection an
         sudo apt install python3.11
         ```
 
-    3. Install the release. Each release has its own package, `nvqlink-be-<version>`, which installs the release's three services:
+    3. Install the release with the `nvqlink-be` package, which installs the release's three services:
 
         ```bash
         sudo apt update
@@ -174,9 +174,14 @@ See the [OPNIC Hybrid Link Guide](OPNIC_Guide.md) for the physical connection an
 
         Skip this step on a new installation.
 
-    4. Install the OPNIC bridge:
+    4. Install the OPNIC software, as described in the [OPNIC Installation Guide](../Hardware/OPNIC_Installation.md#opnic-drivers-installation-and-update):
 
-        <!-- TODO: confirm with R&D whether libopnic-cudaq-bridge-dev pulls in the OPNIC driver, SDK, service, and CLI (opnic-toolkit), or whether they must be installed separately first. -->
+        ```bash
+        sudo apt update
+        sudo apt install opnic-toolkit
+        ```
+
+    5. Install the OPNIC bridge:
 
         ```bash
         sudo apt update
@@ -185,7 +190,7 @@ See the [OPNIC Hybrid Link Guide](OPNIC_Guide.md) for the physical connection an
 
         The package installs the static library `/usr/lib/libopnic-cudaq-bridge.a`, which you link into your RPC application, and the provider library `/usr/lib/libcudaq-realtime-bridge-opnic.so`, which the [decoding server](#__tabbed_1_3) loads.
 
-    5. Check the OPNIC status:
+    6. Check the OPNIC status:
 
         ```bash
         opnic status
@@ -195,7 +200,7 @@ See the [OPNIC Hybrid Link Guide](OPNIC_Guide.md) for the physical connection an
 
         ```
         Service: Operational
-        =====OPNIC-2628e0=====
+        =====OPNIC-1234AB=====
         Status: Operational
         Device: Ready
         Cluster state: Operational
@@ -203,7 +208,7 @@ See the [OPNIC Hybrid Link Guide](OPNIC_Guide.md) for the physical connection an
 
         Right after the service starts, the device can show `Calibrating` and `Cluster state: Booting` for a minute or two. Then pair the OPNIC with the OPX1000 in the Admin Panel, as described in the [OPNIC Installation Guide](../Hardware/OPNIC_Installation.md#opnic-drivers-installation-and-update).
 
-    6. Install cudaq-realtime 0.17.0, following NVIDIA's [cudaq-realtime installation guide](https://nvidia.github.io/cuda-quantum/0.17.0/using/realtime/installation.html).
+    7. Install cudaq-realtime 0.17.0, following NVIDIA's [cudaq-realtime installation guide](https://nvidia.github.io/cuda-quantum/0.17.0/using/realtime/installation.html).
 
     **Calibrator machine**
 
@@ -325,7 +330,7 @@ supply the gate macros) to fully automated.
 ```bash
 curl "http://<host>:8050/version?profile=default"              # -> {"profile":"default","last_updated":…}
 curl -o /dev/null -w "%{http_code}\n" \
-     "http://<host>:8050/quam/config_and_gates?profile=default"   # -> 200 (what ir-gw fetches)
+     "http://<host>:8050/quam/config_and_gates?profile=default"   # -> 200 (what ir-transpiler fetches)
 ```
 
 ### 2. Run the Program (Client and Accelerator Server)
@@ -932,13 +937,91 @@ Run the steps of one flow in order. Don't start a step until the check of the pr
 ```text
 Using the NVQLink & CUDA-Q guide, generate the commands and code for the
 decoding server flow:
-- QM Backend host: 10.0.0.5. OPNIC service host: 10.0.0.6. OPNIC serial: OPN-1234.
+- QM Backend host: 10.0.0.5. OPNIC service host: 10.0.0.6. OPNIC serial: OPNIC-1234AB.
 - Config profile: default. QUAM root: /home/calibrator/quam_root.
 - Distance-3 memory experiment, 26 rounds, Z basis, pymatching decoder.
 - --bit-packed-bits=64, executor qpu, CUDA-Q client in the container cudaq-client.
 List the steps in order, with the machine each step runs on and the check
 that confirms it worked.
 ```
+
+---
+
+## Latency Test
+
+The latency test measures the round-trip time of a device call over the OPNIC.
+The OPX1000 sends a request to an echo handler on the accelerator server, the handler replies, and the OPX1000 timestamps both ends.
+The test runs 1000 device calls and prints the minimum, median, mean, P99, and maximum latency, in ns.
+
+Run the test on the accelerator server:
+
+1. Copy the test folder to a working folder, for example `~/test/latency`, and go to it.
+   The OPNIC bridge package installs the test in a read-only folder, `/usr/share/doc/opnic-cudaq-bridge/examples/device-call-latency/`, and the test writes its results next to the script:
+
+    ```bash
+    mkdir -p ~/test
+    cp -r /usr/share/doc/opnic-cudaq-bridge/examples/device-call-latency ~/test/latency
+    cd ~/test/latency
+    ```
+
+2. Install the Python prerequisites from `requirements.txt` in a virtual environment. The test needs Python 3.10 or later and qm-qua 1.x:
+
+    ```bash
+    python3 -m venv .venv
+    ./.venv/bin/pip install -r requirements.txt
+    ```
+
+3. Run the test with `sudo`, because the script needs to run the decoder server kernels:
+
+    ```bash
+    sudo ./.venv/bin/python3 ./device_call_latency.py
+    ```
+
+??? example "Example output"
+
+    ```text
+    found OPX <opx_ip> (cluster <cluster>) holding OPNIC-1234AB
+    using con1 FEM 1 (MW); OPNIC OPNIC-1234AB at <opnic_host>
+    [cpu] building and starting the rpc_latency_echo bridge on <opnic_host>
+    [cpu] wired {'h2q_2651261527': 1, 'q2h_2651261527': 1}; running 1001 device calls
+    [cpu] stopping the bridge
+
+    === NVQLink Round-Trip Latency: CPU ===
+
+      Packet size:          4 B
+      Payload errors:       0
+      Samples:              1000
+      Min:                  1716 ns
+      Median:               1716.0 ns
+      Mean:                 1754.3 ns
+      P99:                  2116 ns
+      Max:                  7652 ns
+      RESULT:               PASS
+    ...
+
+    === NVQLink Round-Trip Latency: GPU ===
+
+      Packet size:          4 B
+      Payload errors:       0
+      Samples:              1000
+      Min:                  2900 ns
+      Median:               3300.0 ns
+      Mean:                 3169.6 ns
+      P99:                  3300 ns
+      Max:                  3300 ns
+      RESULT:               PASS
+    ```
+
+
+The test writes the per-call CSV files to the `results` folder next to the script.
+
+| Option | Default | Description |
+|---|---|---|
+| `--help` | | Show all the options and their defaults |
+| `--opx-ip` | Found automatically | The OPX1000 IP address. By default, the OPX1000 whose cluster holds this server's OPNIC |
+| `--mode` | `both` | `cpu`, `gpu`, or `both`: which dispatch to measure. `both` prints one report for each |
+| `--packet-size` | `4` | Payload bytes per packet, a multiple of 4. The request and the reply are the same size |
+| `--repetitions` | `1000` | The number of measured device calls |
 
 ---
 
@@ -1020,19 +1103,12 @@ Each release installs the three QM Backend services, `config-server`, `ir-transp
 
 ### NVQLink 0.3.0
 
-#### Download
-
-From 0.3.0, the release is installed from the QM package repository as the `nvqlink-be-0.3.0` package.
-See [Installing QM Software Packages](../Releases/package_access.md) to set up access, and [Installation](#installation) for the install steps.
-
-<!-- TODO: add the link to the NVQLink repository on packages.quantum-machines.co (Cloudsmith) once it is published. -->
-
-Supported systems: Ubuntu 22.04 (jammy) and 24.04 (noble), on x86_64 (amd64) and ARM64.
-
 #### Compatibility
 
 * QOP: {{ requirement("QOP", "3.10") }} or later.
-* OPNIC: [1.1.0](../Releases/opnic_releases.md#opnic-110) or later.
+* OPNIC: {{ requirement("OPNIC", "1.1.0") }} or later.
+* OPNIC toolkit (`opnic-toolkit`): 1.1.0, on the accelerator server.
+* OPNIC bridge (`libopnic-cudaq-bridge-dev`): 0.3.1, on the accelerator server.
 * cudaq-realtime: 0.17.0, on the accelerator server.
 <!-- TODO: add the QUAM and quam_config_generator versions that NVQLink 0.3.0 requires. -->
 
@@ -1046,6 +1122,7 @@ The following changes are relative to NVQLink 0.2.0.
 - `cudaq::device_call` can call a function that returns two 32-bit words (`std::vector<std::uint32_t>` of size 2). A 64-bit value is passed and returned as two `uint32` words, low word first.
 - Added support for NVIDIA's CUDA-Q QEC decoding server over the OPNIC. A CUDA-Q kernel can send syndromes to the decoding server and read back corrections in real time. The server runs with podman or Docker. See [Decoding server](#__tabbed_1_3).
 - `cudaq-frontend` supports `cc.address_of`, so a vector literal can be used in a kernel.
+- Added a latency test, `device_call_latency.py`, that measures the round-trip time of a device call over the OPNIC. It measures CPU and GPU dispatch. See [Latency Test](#latency-test).
 
 **Changed**
 
