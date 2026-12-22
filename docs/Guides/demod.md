@@ -202,7 +202,18 @@ The length of the raw ADC data recording window is set by the length of the read
 
 !!! Note
     The minimal `time_of_flight` is 24 ns. When using [time tagging](../Guides/features.md#time-tagging), the minimal time is 36 ns.
-    The maximal `smearing` is `time_of_flight - 8 ns`.  
+
+    The maximal `smearing` depends on the platform:
+
+    === "OPX+"
+
+        The maximal `smearing` is `time_of_flight - 8 ns`.
+
+    === "OPX1000"
+
+        The maximal `smearing` is between `time_of_flight - 8 ns` and `time_of_flight`. The exact value depends on the configuration, such as the FEM types and the [compilation flags](features.md#compilation-options) in use. A `smearing` above the maximum causes an error when opening the QM or compiling the program.
+
+        A `smearing` of `time_of_flight - 8 ns` or less is valid in every configuration.
 
 ### Dual Demodulation
 
