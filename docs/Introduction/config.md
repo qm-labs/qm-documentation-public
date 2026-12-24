@@ -46,6 +46,16 @@ In the following tutorial, we describe the configuration components and the prin
     }
     ```
 
+    The controller config is given when opening the QM, and the logical config is given with each job, through the `config` argument of {{f("qm.api.v2.qm_api.QmApi.execute")}}, {{f("qm.api.v2.qm_api.QmApi.add_to_queue")}} or {{f("qm.api.v2.qm_api.QmApi.compile")}}:
+
+    ```python
+    qm = qmm.open_qm(controller_config)
+    job = qm.execute(program, config=logical_config)
+    ```
+
+    A job can also be given a full configuration, containing both parts, to override the controller config of the QM for that job only.
+    To change the controller config of an open QM for all later jobs, use {{f("qm.api.v2.qm_api.QmApi.update_config")}}.
+
 === "OPX+"
 
     The configuration is a crucial part of the QOP, letting you write advanced QUA protocols in 'human language.'
@@ -118,6 +128,8 @@ This is an example of QUA's 'set and forget' approach.
                                 'sampling_rate': 2e9, # Default sampling rate is 1e9
                                 'output_mode': 'amplified', # Default output_mode is 'direct'
                                 'upsampling_mode': 'pulse', # Default is 'mw'
+                                'min_voltage_limit': -0.3, # Optional, must be <= 0 V
+                                'max_voltage_limit': 2.1, # Optional, must be >= 0 V
                             },
                         },
                             'digital_outputs': {
@@ -140,7 +152,7 @@ This is an example of QUA's 'set and forget' approach.
 
         Each analog output port is defined with a `key:item` pair, where the key is the port number and the item is a Python dictionary
         holding some port-specific configuration. We can set an `'offset'`, a `'filter'`, `'delay'` to the port in units of ns.
-        Moreover, we can define LF-FEM specific parameters such as `'sampling_rate'`, `'output_mode'`, and `'upsampling_mode'`.
+        Moreover, we can define LF-FEM specific parameters such as `'sampling_rate'`, `'output_mode'`, `'upsampling_mode'`, and the output voltage limits `'min_voltage_limit'` and `'max_voltage_limit'`.
         For more information on the FEM-specific parameters, please refer to the [FEMs guide](../Guides/opx1000_fems.md).
 
         `offset` defines the channel's **idle value**: the DC voltage applied to the port between jobs.

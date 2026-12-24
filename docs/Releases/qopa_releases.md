@@ -3,6 +3,24 @@
 Here you can find release notes and version files for the latest version of QOP Admin (QOPA).
 Note that the admin was taken out of the QOP package and is a separate package starting from QOP 2.5 and QOP 3.3.
 
+## QOPA 2.3.0
+
+### Download
+
+[QOPA2.3.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1795764156-xiwpjg/QOPA2.3.0.tar.gz.age)
+
+*SHA-256 checksum:* `6d26a5811dd24e270dbca4116083b1a168a3a786db7deb449e3ec0c36266ca3f`
+
+### Release Notes
+
+**Added**
+
+- Added support for QOP 3.10.x
+
+**Changed**
+
+- Cluster cards are now clickable and open the cluster page.
+
 ## QOPA 2.2.0
 
 ### Download

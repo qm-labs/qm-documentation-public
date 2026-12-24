@@ -58,6 +58,53 @@ In both modes, the positive end of the range is excluded; see [Waveforms](../Int
     This delay can produce an IF-dependent phase offset in measurements that are sensitive to the relative phase of the output path.
     For demodulated measurements, compensate this phase offset by rotating the integration weights according to the intermediate frequency, as described in [Rotating the IQ plane](demod.md#rotating-the-iq-plane).
 
+### Output Voltage Limits
+{{ requirement("QOP", "3.10") }}
+
+Each LF-FEM analog output can be limited to a voltage range that you set, so that a bug or a wrong amplitude cannot apply a higher voltage than intended to the connected device.
+Set the limits in the config at the output port using the fields `min_voltage_limit` and `max_voltage_limit`, in units of volts:
+
+* `min_voltage_limit` must be less than or equal to 0 V.
+* `max_voltage_limit` must be greater than or equal to 0 V.
+* Both fields are optional and independent. If a field is not set, that side is not limited, and the output is bounded only by the range of the [output mode](#output-mode).
+* A limit outside the range of the output mode is rejected when the QM is opened.
+
+```python
+'analog_outputs': {
+    1: {
+        'offset': 0.0,
+        'output_mode': 'amplified',
+        'min_voltage_limit': -0.3,
+        'max_voltage_limit': 2.1,
+    },
+},
+```
+
+The limits are applied in the FPGA to the final output signal, after the DC offset, the [crosstalk](features.md#crosstalk-correction-matrix), and the [output filters](output_filter.md).
+Samples beyond a limit are clipped to the limit value.
+The limits also apply between jobs, including to the [idle value](output_idle_values.md) held on the port.
+Applying limits does not change the output latency.
+
+!!! Note
+    Voltage limits are supported on the LF-FEM analog outputs only. They are not supported on the MW-FEM.
+
+#### Changing the Limits
+
+* To change the limits of an open QM, call {{f("qm.api.v2.qm_api.QmApi.update_config")}} with a controller config that sets the new limits.
+  A limit that the update leaves out keeps its current value.
+* To change the limits for a single job, pass a full configuration with the new limits to `qm.execute(program, config=...)`.
+  The limits in that configuration apply only to that job, and the next job uses the limits of the QM again.
+
+#### Clipping Report
+
+A job whose output is clipped runs to completion, and its results are available as usual.
+The clipping is reported as a warning in the job's errors, which you read with `job.get_errors()` or `job.execution_report()` after the job ends:
+
+* [Error code 1003](error.md#error-code-1003) ("Voltage overflow"): an analog output exceeded its upper limit (`max_voltage_limit`).
+* [Error code 1004](error.md#error-code-1004) ("Voltage underflow"): an analog output went below its lower limit (`min_voltage_limit`).
+
+The warning is not printed when fetching results, and it does not say which output was clipped.
+
 ### Frequency Range
 
 The usable output bandwidth depends on the output mode:

@@ -32,7 +32,7 @@ Idle values are the hardware state the QM enforces on output channels **between 
 
     - `set_dc_offset(element, input, offset)`—called from inside a QUA program.
     - `job.set_output_dc_offset_by_element(element, input, offset)`—called via the Job API.
-    - A controller config passed alongside a job at submission time (for example, `qm.execute(prog, controller_config=...)`): the offset in that config applies **only for that job**.
+    - A controller config passed alongside a job at submission time, as part of a full configuration (for example, `qm.execute(prog, config=full_config)`): the offset in that config applies **only for that job**.
 
     When the job ends the hardware reverts to the idle value that was in effect before the job started.
 

@@ -92,6 +92,18 @@ Indicates if the value played to an analog output at any sample is outside the o
     It is possible for an overflow to occur with no indication. Therefore when in doubt, it always smart to double check
     using a scope or a simulation.
 
+### Error Code 1003
+
+The warning message says: "Voltage overflow: an analog output of job [JOB_ID] exceeded its configured upper voltage limit and was clipped. Check the output amplitudes and DC offsets against the configured voltage limits."
+An LF-FEM analog output went above its `max_voltage_limit` and was clipped; see [Output Voltage Limits](opx1000_fems.md#clipping-report).
+The job still completes, and its results are available.
+
+### Error Code 1004
+
+The warning message says: "Voltage underflow: an analog output of job [JOB_ID] went below its configured lower voltage limit and was clipped. Check the output amplitudes and DC offsets against the configured voltage limits."
+An LF-FEM analog output went below its `min_voltage_limit` and was clipped; see [Output Voltage Limits](opx1000_fems.md#clipping-report).
+The job still completes, and its results are available.
+
 ### Error Code 10201
 
 The error message says: "General error in inter-controller communication detected on the sending/receiving side in controller XXX - please gather logs and report to QM"
