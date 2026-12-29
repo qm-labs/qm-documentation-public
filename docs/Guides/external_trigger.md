@@ -11,17 +11,17 @@ The usage in QUA is via the {{f("qm.qua.wait_for_trigger")}} function. Basic usa
 wait_for_trigger(element)
 ```
 
-For example, if we want to play a pulse on `qe1` after a trigger input, we can write:
+For example, if we want to play a pulse on `el1` after a trigger input, we can write:
 
 ```python
-wait_for_trigger('qe1')
-play('qe1_pulse','qe1')
+wait_for_trigger('el1')
+play('el1_pulse','el1')
 ```
 
 We can also specify a constant pulse to be played while the element is waiting for trigger.
 
 ```python
-wait_for_trigger('qe1', 'wait_pulse')
+wait_for_trigger('el1', 'wait_pulse')
 ```
 
 The pulse 'wait_pulse' will be played continuously until the arrival of the trigger signal.
@@ -38,18 +38,18 @@ When we want to trigger multiple elements in the same controller, that is, with 
 {{f("qm.qua.wait_for_trigger")}} commands. For example:
 
 ```python
-wait_for_trigger('qe1', 'wait_pulse')
-wait_for_trigger('qe2', 'wait_pulse')
+wait_for_trigger('el1', 'wait_pulse')
+wait_for_trigger('el2', 'wait_pulse')
 ```
 
 Alternatively, and in case we don't want to play a wait pulse, we can use the {{f("qm.qua.align")}} command. For example:
 
 ```python
-wait_for_trigger('qe1')
-align('qe1', 'qe2', 'qe3')
-play('qe1_pulse','qe1')
-play('qe2_pulse','qe2')
-play('qe3_pulse','qe3')
+wait_for_trigger('el1')
+align('el1', 'el2', 'el3')
+play('el1_pulse','el1')
+play('el2_pulse','el2')
+play('el3_pulse','el3')
 ```
 
 In the example above, the three play commands will be executed together after the trigger.
@@ -58,7 +58,7 @@ Note that any of the three elements can be placed in the `wait_for_trigger` comm
 If we want to pause the entire program until the trigger arrives, we can place an empty align.
 
 ```python
-wait_for_trigger('qe1')
+wait_for_trigger('el1')
 align()
 ```
 

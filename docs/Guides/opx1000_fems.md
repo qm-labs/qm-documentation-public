@@ -25,7 +25,7 @@ The DACs and ADCs of the LF-FEM always operate at 2 GSa/s. The Pulse Processor U
 or 2 GSa/s, by setting the config field `sampling_rate` of an output/input port to be either `1e9` or `2e9`:
 
 * When the output port is set to `1e9`, which is the default value, the samples are generated at 1 GSa/s, and the PPU upsamples the output from 1 GSa/s to 2 GSa/s at which the DACs operate. This is controlled by an additional field `upsampling_mode`:
-    - `mw` - In this mode, the upsampling is done by passing the 1 GSa/s samples through a 14-tap Dolph-Chebyshev filter, which is optimized to reduce spurs and produce clean MW signals. This is the recommended mode whenever the output is expected to have an intermediate frequency larger than 100 MHz.
+    - `mw` - In this mode, the upsampling is done by passing the 1 GSa/s samples through a 14-tap Dolph-Chebyshev filter, which is optimized to reduce spurs and produce clean MW signals. This is the recommended mode whenever the output is expected to have an intermediate frequency larger than 100 MHz. The filter delays the output by about 3.5 ns compared with `pulse` mode. The simulator does not show this delay.
     - `pulse` - In this mode, the upsampling is done by doubling the 1 GSa/s samples (essentially, a 0-order interpolation filter), which produces a clean step response. This is the recommended mode whenever the output is **not** expected to have an intermediate frequency.
 * When the output port is set to `2e9`, the samples are generated at 2 GSa/s and the PPU passes them directly to the DACs.
 

@@ -11,6 +11,8 @@ Here you can find release notes and version files for the latest version of QOP 
 
 ## QOPF 1.2.0
 
+Released: July 2026
+
 ### Download
 
 [QOPF1.2.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPF/QOPF1.2.0/1783586854-x3z5lt/QOPF1.2.0.tar.gz.age)
@@ -22,8 +24,12 @@ Here you can find release notes and version files for the latest version of QOP 
 
 ## QOPF 1.1.0
 
+Released: November 2025
+
 ### Download
 [QOPF1.1.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPF/QOPF1.1.0/1762943732-tufky1/QOPF1.1.0.tar.gz.age)
+
+*SHA-256 checksum:* `ef6c8bf99b9b9f9eb76fa65e2caf156d6f70f54d433b21a8b52bf05662f4ace8`
 
 ### Release Notes
 

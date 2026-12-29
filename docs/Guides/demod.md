@@ -222,7 +222,7 @@ Using this feature, we can demodulate a complex signal given as an IQ pair, usin
 The syntax of a dual demodulation operation is as follows:
 
 ```python
-measure('meas_pulse', 'qe', dual_demod.full('integ_w1', 'integ_w2', demod_res),
+measure('meas_pulse', 'el', dual_demod.full('integ_w1', 'integ_w2', demod_res),
         adc_stream=adc_stream)
 ```
 
@@ -232,7 +232,7 @@ measure('meas_pulse', 'qe', dual_demod.full('integ_w1', 'integ_w2', demod_res),
     This is equivalent to:
 
     ```python
-    measure('meas_pulse', 'qe', dual_demod.full('integ_w1', 'out1', 'integ_w2', 'out2', demod_res),
+    measure('meas_pulse', 'el', dual_demod.full('integ_w1', 'out1', 'integ_w2', 'out2', demod_res),
             adc_stream=adc_stream)
     ```
 

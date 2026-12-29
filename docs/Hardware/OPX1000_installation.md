@@ -31,7 +31,7 @@ The Admin Panel can be accessed by navigating to the OPX1000's IP address or hos
 1. Verify you have all the [required components](#required-components-for-the-installation).
 2. Mount the system in its designated place. Instructions for rack mounting the OPX1000 can be found [here](#rack-mounting-and-grounding-installation-guide).
 3. Insert the FEMs into the OPX1000 chassis:
-    1. Ensure the OPX1000 is powered off before inserting or removing a FEM. Inserting or removing a FEM while the OPX1000 is powered on can damage the FEM or the OPX1000 chassis.
+    1. Ensure the OPX1000 is powered off before inserting or removing an FEM. Inserting or removing an FEM while the OPX1000 is powered on can damage the FEM or the OPX1000 chassis.
     2. To prevent static discharge that can damage the FEM, please use the provided ESD gloves before touching or handling the FEMs.
     3. Slide FEM into an empty slot in the OPX1000 chassis.
     4. Ensure that the FEM is fully inserted and that the FEM panel is flush with the OPX1000 chassis panel. If it is not, check that the captive screws or ejectors are not obstructing the insertion.

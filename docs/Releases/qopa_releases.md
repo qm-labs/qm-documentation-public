@@ -23,6 +23,8 @@ Note that the admin was taken out of the QOP package and is a separate package s
 
 ## QOPA 2.2.0
 
+Released: November 2026
+
 ### Download
 
 [QOPA2.2.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1793529747-0lxgv7/QOPA2.2.0.tar.gz.age)
@@ -48,6 +50,8 @@ Note that the admin was taken out of the QOP package and is a separate package s
 - Fixed the external clock frequency configuration not being displayed correctly for OPX+ clusters with Octave on QOP 2.5.0 and later.
 
 ## QOPA 2.1.0
+
+Released: August 2026
 
 ### Download
 
@@ -75,6 +79,8 @@ Note that the admin was taken out of the QOP package and is a separate package s
 
 ## QOPA 2.0.2
 
+Released: August 2026
+
 ### Download
 
 [QOPA2.0.2.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1786270700-7maeuy/QOPA2.0.2.tar.gz.age)
@@ -88,6 +94,8 @@ Note that the admin was taken out of the QOP package and is a separate package s
 - Added a fallback action to power down FEMs on system shutdown, to prevent rare voltage spikes.
 
 ## QOPA 2.0.1
+
+Released: July 2026
 
 ### Download
 
@@ -121,6 +129,8 @@ Note that the admin was taken out of the QOP package and is a separate package s
 - Discontinued Octave support for clusters >= QOP 3.8.x
 
 ## QOPA 2.0.0
+
+Released: May 2026
 
 This release is a complete redesign focused on improving the UX when managing clusters, especially for multi-cluster environments.
 
@@ -169,7 +179,11 @@ This release is a complete redesign focused on improving the UX when managing cl
 
 ## QOPA 1.6.1
 
+Released: June 2026
+
 QOPA 1.6.1 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/1782020467-ofhisn/QOPA1.6.1.tar.gz.age).
+
+*SHA-256 checksum:* `524b206bd6282d611dbe51b61456b85b7e99dbf3e54dc28c62237cdb0b260523`
 
 !!! important
     Since QOPA cannot be downgraded to an older version, please note that:
@@ -194,7 +208,11 @@ QOPA 1.6.1 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 
 ## QOPA 1.6.0
 
+Released: March 2026
+
 QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/1774364953-jjikqm/QOPA1.6.0.tar.gz.age).
+
+*SHA-256 checksum:* `c1479deca575770c1c1b20c7a7c7ecce10fe3082d7234343884082edbb5bf310`
 
 !!! important
     Since QOPA cannot be downgraded to an older version, please note that:
@@ -207,8 +225,12 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 
 ## QOPA 1.5.1
 
+Released: December 2025
+
 ### Download
 [QOPA1.5.1.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1766137065-lm2z6u/QOPA1.5.1.tar.gz.age)
+
+*SHA-256 checksum:* `2baf3265af4df778e414272f56163cd6da33cc63b872c47b18c60df3d3e41729`
 
 ### Release Notes
 
@@ -218,8 +240,12 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 
 ## QOPA 1.5.0
 
+Released: December 2025
+
 ### Download
 [QOPA1.5.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1764772641-fd38mr/QOPA1.5.0.tar.gz.age)
+
+*SHA-256 checksum:* `27c0d2cf9befd48c13dcdce18b7e52503e9fcc5ef558f36609ecc941e7aacb9e`
 
 ### Release Notes
 
@@ -244,8 +270,12 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 
 ## QOPA 1.4.1
 
+Released: November 2025
+
 ### Download
 [QOPA1.4.1.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1762876057-ida1o5/QOPA1.4.1.tar.gz.age)
+
+*SHA-256 checksum:* `e435d8f0d04a74af3cb933a7f6499cd7895d67bc9f0edc9a3bac92dfef5aa539`
 
 ### Release Notes
 
@@ -272,12 +302,18 @@ QOPA 1.6.0 can be downloaded from [here](https://qmpublic.s3.amazonaws.com/QOPA/
 
 ## QOPA 1.4.0
 
+Released: August 2025
+
 Please reach out to Quantum Machines support in order to get installation files and instructions
 
 ## QOPA 1.3.0
 
+Released: August 2025
+
 ### Download
 [QOPA1.3.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1754056874-g1p5lw/QOPA1.3.0.tar.gz.age)
+
+*SHA-256 checksum:* `88c2ba2630452db2c60b97fd6b12ba8bd5680760729c51055481d6dc4c4b6699`
 
 ### Release Notes
 
@@ -291,8 +327,12 @@ Please reach out to Quantum Machines support in order to get installation files 
 
 ## QOPA 1.2.2
 
+Released: June 2025
+
 ### Download
 [QOPA1.2.2.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1750000608-9bcu65/QOPA1.2.2.tar.gz.age)
+
+*SHA-256 checksum:* `f09e4bcda09d34c0961afcaed3014ee5fe2f1ab29463efd39723879f7ddf3d19`
 
 ### Release Notes
 
@@ -307,8 +347,12 @@ Please reach out to Quantum Machines support in order to get installation files 
 
 ## QOPA 1.2.1
 
+Released: April 2025
+
 ### Download
 [QOPA1.2.1.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1746012714-1363t6/QOPA1.2.1.tar.gz.age)
+
+*SHA-256 checksum:* `1cd1415661575e98c33869c6226ada47687c69e0554c4a83771f48d1c7d5b516`
 
 ### Release Notes
 
@@ -327,5 +371,9 @@ Please reach out to Quantum Machines support in order to get installation files 
 
 ## QOPA 1.0.0
 
+Released: March 2025
+
 ### Download
 [QOPA_1.0.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOPA/1741714454-j30f8h/QOPA_1.0.0.tar.gz.age)
+
+*SHA-256 checksum:* `0274ac4e4463eb0d902235b3b12d9a96ddb5f188b44ab12e48f23394a3cfb193`

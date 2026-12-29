@@ -14,6 +14,8 @@ You can install OPNIC in one of two ways:
 
 ## OPNIC 1.1.0
 
+Released: December 2026
+
 !!! Note
     When upgrading to 1.1.0 from OPNIC 1.0.x, first run `uninstall.sh` from the 1.0.x release package you installed from, whether you then install with `apt-get` or with the installation script.
     Upgrades from 1.1.0 and later do not need this step.
@@ -69,26 +71,32 @@ The following changes are relative to OPNIC 1.0.1.
 - Fixed OPNIC sync failures and hangs, including after a chip signature mismatch, a software reset, or a large packet burst. <!-- OPXK-30226, OPXK-30169, OPXK-31909 -->
 - Fixed QUA programs with OPNIC streams that compiled on one OPX1000 but failed on another. <!-- PB-917 -->
 - Fixed `opnic status` hanging, and permission errors right after installation or boot.
+- Fixed the first OPNIC sync failing after installing the OPNIC service with QOPA 2.x. Fixed in QOP 3.10.0. <!-- PB-1151 -->
 
 **Known Issues**
 
 - The first round-trip in a program is slower than the rest. Run a warm-up round-trip at the start of the program. <!-- PB-1166 -->
 - Installing a new QOP version disconnects a paired OPNIC. Pair it again after the installation. <!-- PB-1245 -->
 - Losing the Ethernet connection to the OPNIC host server for more than 1 second puts the cluster in a failed state. <!-- PB-1322 -->
+- OPNIC's server-side programs must be started before the QUA program. If the QUA program starts first, the handshake fails and the OPNIC pipeline can get stuck. Run `opnic clear` to clean the pipeline. <!-- NA -->
+- Streaming issues may occur between OPNIC's server and the QOP. <!-- PB-825 -->
+- A stream from OPNIC's server to the QOP recycles all values after the first 1,024 when the data struct has three or more fields. Use data structs with fewer than 1,024 values. <!-- PB-668 -->
 
 ## OPNIC 1.0.1
+
+Released: November 2026
 
 ### Download
 
 ??? Information "Download the release bundle manually"
     Choose the bundle that matches your server architecture and CUDA GPU support requirement:
 
-    | Bundle | Architecture | CUDA GPU Support |
-    |---|---|---|
-    | [opnic-release-v1.0.1-amd64-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-amd64-cuda.zip) | x86_64 | Yes |
-    | [opnic-release-v1.0.1-amd64-no-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-amd64-no-cuda.zip) | x86_64 | No |
-    | [opnic-release-v1.0.1-arm64-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-arm64-cuda.zip) | ARM64 | Yes |
-    | [opnic-release-v1.0.1-arm64-no-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-arm64-no-cuda.zip) | ARM64 | No |
+    | Bundle | Architecture | CUDA GPU Support | SHA-256 Checksum |
+    |---|---|---|---|
+    | [opnic-release-v1.0.1-amd64-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-amd64-cuda.zip) | x86_64 | Yes | `a484ed7aebfa926639afe1b4da02732dd735d33393fa3faf5b74b757c0c31684` |
+    | [opnic-release-v1.0.1-amd64-no-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-amd64-no-cuda.zip) | x86_64 | No | `167e2383d629402dd5e780541c4e66bd961bd1a23cf04bd39f4e76b2ba585032` |
+    | [opnic-release-v1.0.1-arm64-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-arm64-cuda.zip) | ARM64 | Yes | `cb85dbf93a910aa0ef363510ae9e4242cdac32bcf9a03724f7095778425c86cf` |
+    | [opnic-release-v1.0.1-arm64-no-cuda.zip](https://qmpublic.s3.us-east-1.amazonaws.com/OPNIC/opnic-release-v1.0.1-arm64-no-cuda.zip) | ARM64 | No | `adc1e7b6de5c7129db6c2ed0c088cc9d2456af9858018551dc78669c4c117e60` |
 
 ### Compatibility
 

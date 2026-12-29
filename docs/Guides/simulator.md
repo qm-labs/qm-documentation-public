@@ -12,7 +12,7 @@ The simulator returns the samples that will be played to the analog and digital 
     
     {{ requirement("QOP", "3.0") }}
 
-    Simulation of MW signals from a MW-FEM returns a complex signal of the I and Q quadratures, before the upconversion to GHz frequency.
+    Simulation of MW signals from an MW-FEM returns a complex signal of the I and Q quadratures, before the upconversion to GHz frequency.
 
 
 ## Usage
@@ -182,7 +182,7 @@ waveform_dict["analog_waveforms"][0]
     'timestamp': 232,  # The starting time of the pulse in ns
     'iq_info':  # The IQ information of this element
         {'isPartOfIq': True, 'iqGroupId': 0.0, 'isI': True, 'isQ': False}, 
-    'element': 'qe1', # The element to play to.
+    'element': 'el1', # The element to play to.
     'output_ports': [1],  # The OPX analog output port 
     'controller': 'con1',  # the controller number
     'pulser': {'controllerName': 'con1', 'pulserIndex': 0.0},  # The pulser that this waveform has been played from.
@@ -208,7 +208,7 @@ waveform_dict["digital_waveforms"][0]
     'timestamp': 320,
     'iq_info': 
         {'isPartOfIq': True, 'iqGroupId': 0.0, 'isI': True, 'isQ': False},
-    'element': 'qe1',
+    'element': 'el1',
     'output_ports': [1],
     'controller': 'con1',
     'pulser': {'controllerName': 'con1', 'pulserIndex': 0.0}
@@ -224,7 +224,7 @@ print(waveform_dict["adc_acquisitions"][0])
     'end_time': 1056,
     'process': 'DemodIntegration',  # The process that is executed.
     'pulser': {'controllerName': 'con1', 'pulserIndex': 0.0},
-    'quantum_element': 'qe1',
+    'quantum_element': 'el1',
     'adc_ports': [1],  # Ths input port
     'controller': 'con1'
 }

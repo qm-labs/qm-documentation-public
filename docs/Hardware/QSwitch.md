@@ -20,7 +20,9 @@ See the user manual for the full description of channels, contact configurations
 **Download**
 
 - [Windows firmware updater](https://qmpublic.s3.amazonaws.com/QSwitch/firmware-2.0/1790165373-chmrho/qswitch-fw-update_2.0.exe)
+    - *SHA-256 checksum:* `20ed2f54fd7a8cf9748e32e2d0a57ca2eccad3cc5fded0d7ad35f8ed8d570c21`
 - [Linux firmware updater](https://qmpublic.s3.amazonaws.com/QSwitch/firmware-2.0/1790165373-chmrho/qswitch-fw-update-linux_2.0)
+    - *SHA-256 checksum:* `d9acdbf1393dbb0dfe5df8bb399a7bdf44ef4f9815be603e755966ab70b71451`
 
 !!! Important
     Please follow the instructions in the user manual for performing a firmware update.

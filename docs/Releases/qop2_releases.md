@@ -2,10 +2,42 @@
 
 Here you can find release notes and version files for the latest version of {{ requirement("OPX+",2) }}
 
+## QOP 2.6.1
+
+Released: December 2026
+
+### Download
+[QOP2.6.1.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOP/QOP2.6.1/1798373204-gz54da/QOP2.6.1.tar.gz.age)
+
+*SHA-256 checksum:* `11827ef145cda41bdb6f747aa77bfcb5e9794e611910f2379f45b7bfa66aadfe`
+
+- Please follow the [QOP Installation Guide](qop_installation_guide.md).
+- Required to use with [QOPA 1.5.1](qopa_releases.md#qopa-151) or higher.
+- It is recommended to use with {{requirement("QUA", "1.2.4")}} or later.
+
+### Release Notes
+
+**Fixed**
+
+* Security update. All OPX+ users are advised to install this version.
+
+!!! note "Security update for all OPX+ users"
+    Install this update on every OPX+ cluster, including clusters that run an earlier QOP version:
+
+    1. Update QOPA to [QOPA 2.3.0](qopa_releases.md#qopa-230). If you prefer to stay on QOPA 1.x, use [QOPA 1.5.1](qopa_releases.md#qopa-151) or higher.
+    1. Install QOP 2.6.1.
+    1. Optional: reinstall the QOP version you used before, for example QOP 2.4.4. The security update stays in place.
+
+    For the installation steps, see the [QOP Installation Guide](qop_installation_guide.md#opx).
+
 ## QOP 2.6.0
+
+Released: December 2025
 
 ### Download
 [QOP2.6.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOP/QOP2.6.0/1766318308-7x9itz/QOP2.6.0.tar.gz.age)
+
+*SHA-256 checksum:* `944706b5e2c3ce6f792ab30d061ffe76e12f8a18993e9aed69274d404d83a344`
 
 - Please follow the [QOP Installation Guide](qop_installation_guide.md).
 - Required to use with [QOPA 1.5.1](qopa_releases.md#qopa-151) or higher.
@@ -27,8 +59,12 @@ Here you can find release notes and version files for the latest version of {{ r
 
 ## QOP 2.5.0
 
+Released: August 2025
+
 ### Download
 [QOP2.5.0.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOP/QOP2.5.0/1754209957-6wuxhq/QOP2.5.0.tar.gz.age)
+
+*SHA-256 checksum:* `0491ad05b959eee59b634b610f347f8b16930580a8716e2e516426a2d0baee3e`
 
 - Please follow the [QOP Installation Guide](qop_installation_guide.md).
 - It is recommended to use with {{requirement("QUA", "1.2.3")}} or later.
@@ -50,8 +86,12 @@ For an in-depth review of the version's new features and upgrades, please see [t
 
 ## QOP 2.4.4
 
+Released: March 2025
+
 ### Download
 [QOP2.4.4.tar.gz.age](https://qmpublic.s3.amazonaws.com/QOP/QOP2.4.4/1742888094-z7k1up/QOP2.4.4.tar.gz.age)
+
+*SHA-256 checksum:* `2ad92f14f608c49b76e469212e24fceab0a098ccf7894a82e9825d50a56b2a2c`
 
 - Please follow the [QOP Installation Guide](qop_installation_guide.md).
 
@@ -69,8 +109,12 @@ For an in-depth review of the version's new features and upgrades, please see [t
 
 ## QOP 2.2.2
 
+Released: October 2023
+
 ### Download
 [QOP222.tar.gz.age](https://qmachines-artifacts.s3.amazonaws.com/device-updates/QOP/QOP2.2.2/QOP222.tar.gz.age)
+
+*SHA-256 checksum:* `10b8ea615f66ab70b09b38ee97282c7c9d3162661185f2de09eaf6d399fb0289`
 
 - Please follow the [QOP Installation Guide](qop_installation_guide.md).
 
@@ -94,8 +138,12 @@ For an in-depth review of the version's new features and upgrades, please see [t
 
 ## QOP 2.2.0
 
+Released: August 2023
+
 ### Download
 [QOP220.tar.gz.age](https://qmachines-artifacts.s3.amazonaws.com/device-updates/versions/QOP220.tar.gz.age)
+
+*SHA-256 checksum:* `ea3c86416b80db4e8f04d71d00f4786ad99ab8b42de4b9fbf6d276833d4636c7`
 
 - Please follow the [QOP Installation Guide](qop_installation_guide.md).
 

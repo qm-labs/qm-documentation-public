@@ -428,11 +428,11 @@ Here, `op1` is played if `a` is larger than 1, `op2` is played if it's between -
 
 ```python
 with if_(a>1):
-    play('op1', 'qe')
+    play('op1', 'el')
 with elif_(a>=-1):
-    play('op2', 'qe')
+    play('op2', 'el')
 with else_():
-    play('op3', 'qe')
+    play('op3', 'el')
 ```
 
 #### Switch Case
@@ -444,11 +444,11 @@ Here, `op1` will be played if `a=1`, `op2` will be played if `a=2`, and `default
 ```python
 with switch_(a):
     with case_(1):
-        play('op1','qe')
+        play('op1','el')
     with case_(2):
-        play('op2','qe')
+        play('op2','el')
     with default_():
-        play('default_op','qe')
+        play('default_op','el')
 ```
 
 !!! tip
@@ -463,11 +463,11 @@ with for_(j, 0, j < 16, j + 1):
     ...
     with switch_(j):
         with case_(1):
-            play('op1', 'qe')
+            play('op1', 'el')
         with case_(2):
-            play('op2', 'qe')
+            play('op2', 'el')
         with case_(3):
-            play('op3', 'qe')
+            play('op3', 'el')
         ...
     ...
 ```
@@ -480,7 +480,7 @@ with for_(j, 0, j < 16, j + 1):
     with switch_(j):
         for i in range(16):
             with case_(i):
-                play(f'op{i}', 'qe')
+                play(f'op{i}', 'el')
     ...
 ```
 
@@ -511,7 +511,7 @@ with for_(j, 0, j < 16, j + 1):
     with switch_(j, unsafe=True):
         for i in range(16):
             with case_(i):
-                play(f'op{i}', 'qe')
+                play(f'op{i}', 'el')
     ...
 ```
     
@@ -522,7 +522,7 @@ The pulse would only be played if the condition is evaluated to `True`.
 This would result in a quicker evaluation of the condition, compared to using an `if_`, and can be used when feedback latency is critical.
 
 ```python
-play('op', 'qe', condition=a > 0)
+play('op', 'el', condition=a > 0)
 ```
 
 It is important to note that unlike the `if_` statement, the play command will take the same amount of time to execute regardless of the condition. This implies that a false condition will be equivalent to a wait command.
@@ -554,7 +554,7 @@ In the example below, the duration of the pulse will be `c` if `a > 0` otherwise
 
 ```python
 assign(b, Util.cond(a > 0, c, d))
-play('op', 'qe', duration=Util.cond(a > 0, c, d))
+play('op', 'el', duration=Util.cond(a > 0, c, d))
 ```
 
 ### Loops
@@ -568,7 +568,7 @@ duration.
 ```python
 t = declare(int)
 with for_(t, 10, t < 15, t+1):
-    play('pulse', 'qe', duration=t)
+    play('pulse', 'el', duration=t)
 ```
 
 #### For_Each
@@ -580,7 +580,7 @@ The QUA {{f("qm.qua.for_each_")}} loop scans the variable through a predefined v
 t_vec = [10, 15, 30]
 t = declare(int)
 with for_each_(t, t_vec):
-    play('pulse', 'qe', duration=t)
+    play('pulse', 'el', duration=t)
 ```
 
 It is possible to loop over a tuple of variables, similar to the `zip` style iteration in python:
@@ -591,7 +591,7 @@ a_vec = [0.25, 1.0, 0.5]
 t = declare(int)
 a = declare(fixed)
 with for_each_((t, a), (t_vec, a_vec)):
-    play('pulse' * amp(a), 'qe', duration=t)
+    play('pulse' * amp(a), 'el', duration=t)
 ```
 
 In both cases, `t_vec` and `a_vec` can also be QUA arrays
@@ -606,7 +606,7 @@ The {{f("qm.qua.while_")}} loop is executed for as long as the condition is `Tru
 ```python
 N = declare(int,value=0)
 with while_(N < 5):
-    play('pulse','qe')
+    play('pulse','el')
     assign(N, N + 1)
 ```
 
@@ -631,7 +631,7 @@ with program() as prog:
     with for_(N, 0, N < 100, N + 1):
         pause()
         assign(a, IO1)
-        play('pulse'*amp(a), 'qe')
+        play('pulse'*amp(a), 'el')
 ```
 
 When the `pause` command is encountered, the execution waits for a {{f("qm.jobs.running_qm_job.RunningQmJob.resume")}} command, with usage as shown below:
@@ -747,7 +747,7 @@ The following block of code demonstrates how to use the timestamp stream:
 ```python
 with program() as prog:
     # define timestamp streams 
-    play('pulse', 'qe', timestamp_stream='play_timestamps')
+    play('pulse', 'el', timestamp_stream='play_timestamps')
     measure('readout', 'readout_element', timestamp_stream='measure_timestamps')
     
 # retrieve the timestamp stream
@@ -764,7 +764,7 @@ with program() as prog:
     # define timestamp streams
     s_play = declare_output_stream()
     s_measure = declare_output_stream()
-    play('pulse', 'qe', timestamp_stream=s_play)
+    play('pulse', 'el', timestamp_stream=s_play)
     measure('readout', 'readout_element', timestamp_stream=s_measure)
     
     with stream_processing():
@@ -813,7 +813,7 @@ The following example shows the sticky element behavior.
 We first define the element as follows:
 
 ```python
-"qe1": {
+"el1": {
     "singleInput": {
         "port": ("con1", 1)
     },
@@ -828,7 +828,7 @@ We first define the element as follows:
         'pulse': "pulse",
     },
 },
-"qe2": {
+"el2": {
     "singleInput": {
         "port": ("con1", 1)
     },
@@ -841,19 +841,19 @@ We first define the element as follows:
 ```
 
 Note the `{'duration': 200}` which sets the ramp to zero duration, in clock cycles.
-We also define a second element `qe2` which is not sticky.
+We also define a second element `el2` which is not sticky.
 
 We can then run a simple program playing the same constant pulse twice, for the two different elements:
 
 ```python
 with program() as prog:
-    play('pulse','qe1')
-    wait(100,'qe1')
-    play('pulse','qe1')
-    wait(100,'qe2')
-    play('pulse','qe2')
-    wait(100,'qe2')
-    play('pulse','qe2')
+    play('pulse','el1')
+    wait(100,'el1')
+    play('pulse','el1')
+    wait(100,'el2')
+    play('pulse','el2')
+    wait(100,'el2')
+    play('pulse','el2')
 ```
 
 The resulting pulse sequence is shown below, where the sticky element is in blue and the non-sticky element is in orange.
@@ -872,15 +872,15 @@ with the sticky pulse also held between pulses.
 
 ### Voltage Easing
 
-A ramp to zero can be initiated on a sticky pulse at any point by calling the `ramp_to_zero(qe,duration)` function.
+A ramp to zero can be initiated on a sticky pulse at any point by calling the `ramp_to_zero(el,duration)` function.
 The duration parameter is optional and can be used to override the configuration value.
 The waveform below was generated by running this program:
 
 ```python
 with program() as prog:
-    play('pulse','qe1')
-    ramp_to_zero('qe1',100)
-    play('pulse','qe1')
+    play('pulse','el1')
+    ramp_to_zero('el1',100)
+    play('pulse','el1')
 ```
 
 ![ramp to zero 2 example](assets/ramp_to_zero_2.png)
@@ -1011,7 +1011,7 @@ It's possible to generate a voltage ramp by using the {{f("qm.qua.ramp")}} comma
 The `slope` argument is specified in units of `V/ns`. Usage of this feature is as follows:
 
 ```python
-play(ramp(0.0001),'qe1',duration=1000)
+play(ramp(0.0001),'el1',duration=1000)
 ```
 
 !!! Note
@@ -1031,12 +1031,12 @@ stop_slope = max_peak / (d * 4)
 with program() as myFirstProgram:
     a = declare(fixed)
     with for_(a, start_slope, a <= stop_slope + step_slope / 2, a + step_slope):
-        play(ramp(a), 'qe1', duration=d)
-        ramp_to_zero('qe1', d)
+        play(ramp(a), 'el1', duration=d)
+        ramp_to_zero('el1', d)
 ```
 
-The element `qe1` is defined as a sticky pulse and the resulting waveform is therefore triangular in each loop step as is shown in the image below.
-The second half of each triangle uses {{f("qm.qua.ramp_to_zero")}} rather than `play(ramp(-a), 'qe1', duration=d)`: it ramps down over the same duration, but ends at exactly zero, so the small residuals caused by finite numerical precision do not accumulate between iterations.
+The element `el1` is defined as a sticky pulse and the resulting waveform is therefore triangular in each loop step as is shown in the image below.
+The second half of each triangle uses {{f("qm.qua.ramp_to_zero")}} rather than `play(ramp(-a), 'el1', duration=d)`: it ramps down over the same duration, but ends at exactly zero, so the small residuals caused by finite numerical precision do not accumulate between iterations.
 
 ![ramp_pulse](assets/ramp_pulse.png)
 
@@ -1047,7 +1047,7 @@ This feature allows one to perform a linear sweep of the element's intermediate 
 Basic usage of this feature is performed as follows:
 
 ```
-play('pulse', 'qe', chirp=(rate, units))
+play('pulse', 'el', chirp=(rate, units))
 ```
 
 Because the supported chirp rate spans many orders of magnitude, from mHz/sec to GHz/sec, it is defined by both a `rate`
@@ -1060,8 +1060,8 @@ A spectrogram of a positive chirp rate followed by a negative rate is shown belo
 ```
 with program() as prog:
     chirp_rate = declare(int, value=25000)
-    play("pulse", "qe", chirp=(chirp_rate , 'Hz/nsec'))
-    play("pulse", "qe", chirp=(-25000, 'Hz/nsec'))
+    play("pulse", "el", chirp=(chirp_rate , 'Hz/nsec'))
+    play("pulse", "el", chirp=(-25000, 'Hz/nsec'))
 ```
 
 ![chirp_up_down](assets/chirp_up_down.png)
@@ -1072,10 +1072,10 @@ In this case each chirp section will have the same duration, equal to the total 
 ```
 with program() as prog:
     a = declare(int, value=[25000, 0, 50000, -30000, 80000])
-    play("pulse", "qe", chirp=(a, 'Hz/nsec'))
+    play("pulse", "el", chirp=(a, 'Hz/nsec'))
 # equivalent program:
 with program() as prog:
-    play("pulse", "qe", chirp=([25000, 0, 50000, -30000, 80000], 'Hz/nsec'))
+    play("pulse", "el", chirp=([25000, 0, 50000, -30000, 80000], 'Hz/nsec'))
 ```
 
 ![chirp_piecewise](assets/chirp_piecewise.png)
@@ -1089,7 +1089,7 @@ where the next chirp rate is set to start. This is shown in the example below:
 rates = [199, 550, -997, 1396]
 times =[0, 15196, 25397, 56925]
 with program() as prog:
-    play('pulse', 'qe', chirp=(rates,times, 'Hz/nsec'))
+    play('pulse', 'el', chirp=(rates,times, 'Hz/nsec'))
 ```
 
 ![chirp_piecewise_nonuniform](assets/chirp_piecewise_nonuniform.png)
@@ -1129,13 +1129,13 @@ To use, add to the `play` command the kwargs `continue_chirp=True`, such as in t
 
 ```python
 with program() as prog:
-    play("pulse", "qe", chirp=(-25000, 'Hz/nsec'), continue_chirp=True)
-    wait(100, "qe")  # Chirping continues in the background
-    play("pulse2", "qe")  # Chirping continues, but stops after this pulse ends
+    play("pulse", "el", chirp=(-25000, 'Hz/nsec'), continue_chirp=True)
+    wait(100, "el")  # Chirping continues in the background
+    play("pulse2", "el")  # Chirping continues, but stops after this pulse ends
 
-    play("pulse", "qe", chirp=(-25000, 'Hz/nsec'), continue_chirp=True)
-    play("pulse2", "qe", continue_chirp=True)  # Chirping continues
-    play("pulse3", "qe", chirp=(25000, 'Hz/nsec'))  # Chirping changes to the value given and will stop after this pulse ends
+    play("pulse", "el", chirp=(-25000, 'Hz/nsec'), continue_chirp=True)
+    play("pulse2", "el", continue_chirp=True)  # Chirping continues
+    play("pulse3", "el", chirp=(25000, 'Hz/nsec'))  # Chirping changes to the value given and will stop after this pulse ends
 ```
 
 This could be useful when combined with sticky elements, in which case the pulse will continue playing.
@@ -1515,7 +1515,7 @@ In addition, it is also possible to define two elements that [share an oscillato
 !!! Note
     Readout processes are an exception to the non-cumulative rule above.
     When multiple readout processes (integration, demod, dual_demod, time_tagging) run simultaneously, that is, within the same `measure()` call, the total number of required cores is the sum of the cores required by each individual process.
-    For example, executing `measure("op", "qel", demod.sliced(...), demod.sliced(...), integration.full(...))` on the LF-FEM with 2 GSPS requires 6 cores in total (3 readout processes x 2 cores each).
+    For example, executing `measure("op", "el", demod.sliced(...), demod.sliced(...), integration.full(...))` on the LF-FEM with 2 GSPS requires 6 cores in total (3 readout processes x 2 cores each).
 
 ### Sharing Cores
 
@@ -1525,19 +1525,19 @@ It is possible to assign elements to specific cores when defining them:
 config = {
     ...
     'elements': {
-        'qe1': {
+        'el1': {
             "core": "a",
             ...
         },
-        'qe2': {
+        'el2': {
             "core": "a",
             ...
         },
-        'qe3': {
+        'el3': {
             "core": "b",
             ...
         },
-        'qe4': {
+        'el4': {
             ...
         },
     }
@@ -1547,24 +1547,24 @@ config = {
 !!! Note
     In order for two elements to share the same core, they must be in the same controller and FEM.
 
-In the example above, "qe2" and "qe1" are assigned to core "a" and can never run at the same time. "qe3" is being assigned to core "b".
+In the example above, "el2" and "el1" are assigned to core "a" and can never run at the same time. "el3" is being assigned to core "b".
 Any element which does not have a core directly specified will have its own core.
 
 !!! Note
-    If "qe1" has two inputs (that is, an IQ pair), it will actually be assigned two cores.
-    If "qe2" has a single input, it will use one of the cores which is used by "qe1".
+    If "el1" has two inputs (that is, an IQ pair), it will actually be assigned two cores.
+    If "el2" has a single input, it will use one of the cores which is used by "el1".
 
-If "qe2" and "qe1" will be given a play command, they will be played one after the other and not at the same time. For example:
+If "el2" and "el1" will be given a play command, they will be played one after the other and not at the same time. For example:
 
 ```python
 with program() as prog:
-    play("pulse1", "qe1")
-    play("pulse2", "qe2")
-    play("pulse3", "qe3")
+    play("pulse1", "el1")
+    play("pulse2", "el2")
+    play("pulse3", "el3")
 ```
 
-In the example above, "qe1" will be played first and only when it is done "qe2" will be played.
-Because "qe3" is on another core, it will start immediately with "qe1". See examples [here](timing_in_qua.md#examples-for-timing-scenarios-in-qua)
+In the example above, "el1" will be played first and only when it is done "el2" will be played.
+Because "el3" is on another core, it will start immediately with "el1". See examples [here](timing_in_qua.md#examples-for-timing-scenarios-in-qua)
 
 !!! Note
     Assigning a core to an element which requires several cores (Higher sampling rate, mixed input, etc.) will automatically assign the required number of cores.

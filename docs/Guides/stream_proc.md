@@ -59,7 +59,7 @@ with program() as prog:
     a = declare(fixed)
     assign(a, 0.3)
     save(a, my_stream2)
-    measure('my_pulse', 'qe', adc_stream=my_stream1)
+    measure('my_pulse', 'el', adc_stream=my_stream1)
     with stream_processing():
         my_stream1.input1().with_timestamps().save('adc_results')
         my_stream2.save_all('a_results')
@@ -134,7 +134,7 @@ The following is a simple example of a program that acquires a single raw ADC tr
 ```python
 with program() as prog:
     adc_stream = declare_output_stream()
-    measure('my_pulse', 'qe', adc_stream=adc_stream)
+    measure('my_pulse', 'el', adc_stream=adc_stream)
 
     with stream_processing():
         adc_stream.input1().save('raw_adc')

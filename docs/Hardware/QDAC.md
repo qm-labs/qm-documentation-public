@@ -18,8 +18,11 @@ Below are links to the manuals and firmware updates for the QDAC-II, QDAC-II Com
     - [QDAC-II Compact Command Reference](assets/QDAC-II%20Compact%20Command%20Reference.pdf)
     - Firmware update version 14-1.70:
         - [Windows firmware updater*](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-14-1.70/1790165373-a10nd1/qdac2-fw-update_14-1.70.exe)
+            - *SHA-256 checksum:* `bd1f929b9e8878fe48c2c446a604bbd7506424e494ac00e3cc611ae8a5861f30`
         - [MacOS firmware updater*](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-14-1.70/1790165373-a10nd1/qdac2-fw-update-macos_14-1.70)
+            - *SHA-256 checksum:* `8f89e55dce728264446ef5dcbf6d1541ac1a540046ba429f20a0cc9110ebdcf5`
         - [Linux firmware updater*](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-14-1.70/1790165373-a10nd1/qdac2-fw-update-linux_14-1.70)
+            - *SHA-256 checksum:* `340112cc9b488a84d0a974df9c37bd08f1b31beadebc2c3f888eb25aee4d435c`
     - [Firmware release notes](assets/QDAC-II%20Firmware%20Release%20Notes.pdf)
     
     !!! Important
@@ -32,8 +35,11 @@ Below are links to the manuals and firmware updates for the QDAC-II, QDAC-II Com
     - [QDAC-I User Manual](assets/QDAC-I%20User%20Manual.pdf)
     - Firmware update version 1.07:
         - [Windows firmware updater](https://qmpublic.s3.us-east-1.amazonaws.com/QDAC/firmware-1.07/1765369755-gv9y4j/firmwareUpdaterWin_V_1.07.exe)
+            - *SHA-256 checksum:* `b80a51258cc60f280e8dff8279852783c8b61c61fd85f94e02444bd382bba567`
         - [MacOS firmware updater](https://qmpublic.s3.us-east-1.amazonaws.com/QDAC/firmware-1.07/1765369755-gv9y4j/firmwareUpdaterMac_V_1.07)
+            - *SHA-256 checksum:* `82b6a34c75a5ae86c07bc95a00e4f61952b43b3527a9ea8c9a8ff1923346f343`
         - [Linux firmware updater](https://qmpublic.s3.us-east-1.amazonaws.com/QDAC/firmware-1.07/1765369755-gv9y4j/firmwareUpdaterLin_V_1.07)
+            - *SHA-256 checksum:* `4a1300bf5bca2ca7bb6af2faef0e4f06306ce778a623e6430b1ee8d491e92c84`
     - [Firmware update instructions](https://qmpublic.s3.us-east-1.amazonaws.com/QDAC/firmware-1.07/1765369755-gv9y4j/Updating+the+QDAC+firmware.pdf)
     - [Firmware release notes](https://qmpublic.s3.us-east-1.amazonaws.com/QDAC/firmware-1.07/1765369755-gv9y4j/QDAC+firmware+release+notes+v1.07%2B1.06.pdf)
     
@@ -42,20 +48,32 @@ Below are links to the manuals and firmware updates for the QDAC-II, QDAC-II Com
 
     - 13-1.57
         - [Windows 13-1.57 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.57/1790165373-nokarr/qdac2-fw-update_13-1.57.exe)
+            - *SHA-256 checksum:* `b2abf1bd8b0ead51af6f21d34e2e783c43f0411e7ca77bb9208cb149e320051f`
         - [MacOS 13-1.57 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.57/1790165373-nokarr/qdac2-fw-update-macos_13-1.57)
+            - *SHA-256 checksum:* `04452e8e0a8d170c35f34313b662379259c3bada03be64539de916caad33c7b5`
         - [Linux 13-1.57 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.57/1790165373-nokarr/qdac2-fw-update-linux_13-1.57)
+            - *SHA-256 checksum:* `4badac115ace1418ee813ce8b4c311590c0577b98abb722259507bf8ecba1ed3`
     - 13-1.54
-        - [Windows 13-1.54 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.54/1790165373-12m8hs/qdac2-fw-update_13-1.54.exe) 
+        - [Windows 13-1.54 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.54/1790165373-12m8hs/qdac2-fw-update_13-1.54.exe)
+            - *SHA-256 checksum:* `3bcc389449e90e2acd9a3fbf05cd99f099d532419955ea16727c9828269a19c4`
         - [MacOS 13-1.54 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.54/1790165373-12m8hs/qdac2-fw-update-macos_13-1.54)
+            - *SHA-256 checksum:* `adb058094dc11ca48df567cbb289df3819f1f7f00a582aee6156142af68d437d`
         - [Linux 13-1.54 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-13-1.54/1790165373-12m8hs/qdac2-fw-update-linux_13-1.54)
+            - *SHA-256 checksum:* `5d0176fa936ec0f98fa84a68697c9636891db982fb33cf5b4e03ab30e784fbc2`
     - 11-1.21
         - [Windows 11-1.21 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-11-1.21/1790165373-wr2d16/qdac2-fw-update_11-1.21.exe)
+            - *SHA-256 checksum:* `731a5394fd85a42fb6379561acd1a4fb575527cbb8f2a7351959a419773a819b`
         - [MacOS 11-1.21 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-11-1.21/1790165373-wr2d16/qdac2-fw-update-macos_11-1.21)
+            - *SHA-256 checksum:* `95385ca5bb0c2139e7ef35495f5062e224c36648f9f248efa36cab31a6707aea`
         - [Linux 11-1.21 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-11-1.21/1790165373-wr2d16/qdac2-fw-update-linux_11-1.21)
+            - *SHA-256 checksum:* `3b9d8072849e2dc1ef04cc9ea4ad38fa166372593f965f894703dff38a630a79`
     - 7-0.17.5
         - [Windows 7-0.17.5 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-7-0.17.5/1790165373-qlllme/qdac2-fw-update_7-0.17.5.exe)
+            - *SHA-256 checksum:* `59cf3250898d3dca35cd69c7921151b46697a5bd4be49f9e0b79c719bae3847a`
         - [MacOS 7-0.17.5 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-7-0.17.5/1790165373-qlllme/qdac2-fw-update-macos_7-0.17.5)
+            - *SHA-256 checksum:* `185ce68e82a2f7dfd3cb73202b8f5123d29e11acecaa3f2504ca752f37926296`
         - [Linux 7-0.17.5 firmware updater](https://qmpublic.s3.amazonaws.com/QDAC_II/firmware-7-0.17.5/1790165373-qlllme/qdac2-fw-update-linux_7-0.17.5)
+            - *SHA-256 checksum:* `e19dcba2b265ea160d7c5aa8dd8e8b9354033d5b0071788c27561b38e54a33ad`
 
 
 ## Drivers and Code Examples

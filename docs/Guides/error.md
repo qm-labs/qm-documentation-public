@@ -187,7 +187,7 @@ This is a known false error and can be ignored. If you encounter in addition any
 
 % assign(x, 13.4)
 
-% play('pulse1' * amp(x), 'qe1')
+% play('pulse1' * amp(x), 'el1')
 
 %
 
